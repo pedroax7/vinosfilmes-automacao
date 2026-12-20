@@ -1,0 +1,70 @@
+"""Conversa com você pelo Telegram: manda os rascunhos e recebe suas aprovações."""
+
+import json
+import os
+from pathlib import Path
+
+import requests
+
+
+def _url(metodo: str) -> str:
+    return f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/{metodo}"
+
+
+def chat_id() -> str:
+    return str(os.environ.get("TELEGRAM_CHAT_ID", "")).strip()
+
+
+def _chamar(metodo: str, **kwargs) -> dict:
+    r = requests.post(_url(metodo), timeout=60, **kwargs)
+    dados = r.json()
+    if not dados.get("ok"):
+        raise RuntimeError(f"Telegram {metodo} falhou: {dados}")
+    return dados["result"]
+
+
+def mensagem(texto: str, para: str | None = None) -> None:
+    # o Telegram aceita no máximo 4096 caracteres por mensagem
+    _chamar("sendMessage", data={"chat_id": para or chat_id(), "text": texto[:4000]})
+
+
+def enviar_rascunho(id_rascunho: str, imagem: Path, legenda: str, cabecalho: str) -> int:
+    """Manda a imagem e a legenda com os botões. Devolve o id da mensagem da legenda."""
+    botoes = {
+        "inline_keyboard": [
+            [
+                {"text": "✅ Publicar", "callback_data": f"ok:{id_rascunho}"},
+                {"text": "🔄 Outra notícia", "callback_data": f"outra:{id_rascunho}"},
+            ],
+            [{"text": "🗑️ Descartar", "callback_data": f"nao:{id_rascunho}"}],
+        ]
+    }
+    with open(imagem, "rb") as f:
+        _chamar("sendPhoto", data={"chat_id": chat_id(), "caption": cabecalho[:1000]}, files={"photo": f})
+    # a legenda vai em mensagem separada porque a do Telegram é limitada a 1024 caracteres
+    enviada = _chamar(
+        "sendMessage",
+        data={"chat_id": chat_id(), "text": legenda[:4000], "reply_markup": json.dumps(botoes)},
+    )
+    return enviada["message_id"]
+
+
+def buscar_atualizacoes(offset: int) -> list[dict]:
+    return _chamar("getUpdates", data={"offset": offset, "timeout": 0})
+
+
+def responder_botao(callback_id: str, texto: str) -> None:
+    try:
+        _chamar("answerCallbackQuery", data={"callback_query_id": callback_id, "text": texto})
+    except RuntimeError:
+        pass  # o botão pode ter expirado; não é grave
+
+
+def remover_botoes(message_id: int) -> None:
+    try:
+        _chamar(
+            "editMessageReplyMarkup",
+            data={"chat_id": chat_id(), "message_id": message_id, "reply_markup": json.dumps({"inline_keyboard": []})},
+        )
+    except RuntimeError:
+        pass
