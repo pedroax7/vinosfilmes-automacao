@@ -8,7 +8,9 @@ import config
 
 LARGURA, ALTURA = 1080, 1350
 MARGEM = 80
-FONTES = Path(__file__).resolve().parent.parent / "assets" / "fonts"
+ASSETS = Path(__file__).resolve().parent.parent / "assets"
+FONTES = ASSETS / "fonts"
+LOGO = ASSETS / "logo_branca.png"
 
 
 def _fonte(nome: str, tamanho: int) -> ImageFont.FreeTypeFont:
@@ -50,14 +52,16 @@ def gerar(chapeu: str, titulo: str, fonte_noticia: str, destino: Path) -> Path:
     texto_cor = _rgb(config.COR_TEXTO)
 
     base = _degrade(_rgb(config.COR_FUNDO_1), _rgb(config.COR_FUNDO_2))
-    # detalhe decorativo: faixa de "película" no topo
-    d = ImageDraw.Draw(base)
-    for x in range(MARGEM, LARGURA - MARGEM - 20, 56):
-        d.rounded_rectangle([x, 70, x + 30, 92], radius=5, fill=(40, 40, 52))
     brilho = Image.new("RGB", (LARGURA, ALTURA), destaque)
     mascara = Image.new("L", (LARGURA, ALTURA), 0)
     ImageDraw.Draw(mascara).ellipse([-300, ALTURA - 500, 700, ALTURA + 400], fill=40)
     base = Image.composite(brilho, base, mascara.filter(ImageFilter.GaussianBlur(160)))
+
+    # logo no topo (versão com o texto branco, para o fundo escuro)
+    logo = Image.open(LOGO).convert("RGBA")
+    largura_logo = 340
+    logo = logo.resize((largura_logo, int(logo.height * largura_logo / logo.width)), Image.LANCZOS)
+    base.paste(logo, (MARGEM, 70), logo)
 
     d = ImageDraw.Draw(base)
     largura_texto = LARGURA - 2 * MARGEM

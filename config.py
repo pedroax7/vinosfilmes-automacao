@@ -14,7 +14,7 @@ ARROBA = "@vinosfilmes"
 # ---------------------------------------------------------------
 # Cores do card (formato hexadecimal, ex: "#E50914")
 # ---------------------------------------------------------------
-COR_DESTAQUE = "#F5C518"   # etiqueta e detalhes
+COR_DESTAQUE = "#FFEC00"   # amarelo da logo (etiqueta e detalhes)
 COR_FUNDO_1 = "#0B0B0F"    # degradê do fundo: cor de cima
 COR_FUNDO_2 = "#1C1C28"    # degradê do fundo: cor de baixo
 COR_TEXTO = "#FFFFFF"
