@@ -5,6 +5,9 @@ on:
     # a cada 15 minutos, das 8h à 1h no horário de Brasília (11h-04h UTC)
     - cron: "*/15 0-4,11-23 * * *"
   workflow_dispatch: {} # permite rodar manualmente pelo botão "Run workflow"
+  push: # roda na hora quando o Claude salva rascunhos novos
+    branches: [main]
+    paths: ["rascunhos/**"]
 
 # nunca roda duas vezes ao mesmo tempo
 concurrency:
