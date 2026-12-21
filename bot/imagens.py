@@ -11,6 +11,7 @@ import html
 import io
 import os
 import re
+import time
 
 import requests
 from PIL import Image
@@ -20,9 +21,21 @@ TMDB = "https://api.themoviedb.org/3"
 TMDB_IMG = "https://image.tmdb.org/t/p/original"
 
 
-def _baixar(url: str) -> Image.Image:
-    r = requests.get(url, headers=AGENTE, timeout=60)
+def _get(url: str, **kwargs) -> requests.Response:
+    """GET que espera e tenta de novo quando o site pede calma (erro 429)."""
+    kwargs.setdefault("headers", AGENTE)
+    kwargs.setdefault("timeout", 60)
+    for espera in (4, 10, 20, 0):
+        r = requests.get(url, **kwargs)
+        if r.status_code != 429 or not espera:
+            break
+        time.sleep(espera)
     r.raise_for_status()
+    return r
+
+
+def _baixar(url: str) -> Image.Image:
+    r = _get(url)
     return Image.open(io.BytesIO(r.content)).convert("RGB")
 
 
@@ -31,9 +44,7 @@ def _tmdb(caminho: str, **params) -> dict:
     token = os.environ.get("TMDB_TOKEN")
     if token:
         cabecalhos["Authorization"] = f"Bearer {token}"
-    r = requests.get(f"{TMDB}{caminho}", params=params, headers=cabecalhos, timeout=30)
-    r.raise_for_status()
-    return r.json()
+    return _get(f"{TMDB}{caminho}", params=params, headers=cabecalhos, timeout=30).json()
 
 
 def filme_ou_serie(busca: str, tipo: str = "filme", ano: int | None = None):
@@ -60,23 +71,19 @@ def _limpar(texto: str) -> str:
 
 def pessoa(nome: str):
     try:
-        r = requests.get(
+        r = _get(
             "https://en.wikipedia.org/w/api.php",
             params={"action": "query", "titles": nome, "prop": "pageimages", "piprop": "name",
                     "redirects": 1, "format": "json"},
-            headers=AGENTE, timeout=30,
         )
-        r.raise_for_status()
         paginas = r.json().get("query", {}).get("pages", {})
         arquivo = next((p.get("pageimage") for p in paginas.values() if p.get("pageimage")), None)
         if arquivo:
-            r = requests.get(
+            r = _get(
                 "https://commons.wikimedia.org/w/api.php",
                 params={"action": "query", "titles": f"File:{arquivo}", "prop": "imageinfo",
                         "iiprop": "url|extmetadata", "iiurlwidth": 1600, "format": "json"},
-                headers=AGENTE, timeout=30,
             )
-            r.raise_for_status()
             for p in r.json().get("query", {}).get("pages", {}).values():
                 info = (p.get("imageinfo") or [None])[0]
                 if not info:

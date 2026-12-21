@@ -54,7 +54,10 @@ def cmd_detalhes(numeros: list[str]) -> None:
         n = candidatas[int(num)]
         print(f"\n===== {num}. [{n['fonte']}] {n['titulo']} =====")
         print(f"Resumo: {n['resumo']}")
-        print(f"Texto: {n['conteudo'] or '(o feed não trouxe o texto completo)'}")
+        texto = n["conteudo"]
+        if len(texto) < 1500:
+            texto = noticias.texto_completo(n["link"]) or texto
+        print(f"Texto: {texto or '(não consegui o texto completo; use o título e o resumo)'}")
 
 
 def cmd_gerar(arquivo: str) -> None:

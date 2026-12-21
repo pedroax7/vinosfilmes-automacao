@@ -7,6 +7,7 @@ import time
 from dataclasses import dataclass
 
 import feedparser
+import requests
 
 import config
 
@@ -75,3 +76,18 @@ def novas(noticias: list[Noticia], links_usados: list[str]) -> list[Noticia]:
             vistos.add(n.link)
             resultado.append(n)
     return resultado
+
+
+
+def texto_completo(link: str) -> str:
+    """Abre a matéria e extrai só o texto principal (sem menus e propagandas)."""
+    import trafilatura
+
+    try:
+        r = requests.get(link, headers={"User-Agent": "Mozilla/5.0 (compatible; CinemaNewsBot/1.0)"}, timeout=30)
+        r.raise_for_status()
+    except Exception as erro:
+        print(f"[aviso] não consegui abrir a matéria: {erro}")
+        return ""
+    texto = trafilatura.extract(r.text, include_comments=False, include_tables=False) or ""
+    return re.sub(r"\s+", " ", texto).strip()[:8000]
