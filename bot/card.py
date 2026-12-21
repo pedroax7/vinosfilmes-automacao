@@ -47,11 +47,34 @@ def _quebrar(texto: str, fonte, largura_max: int, draw) -> list[str]:
     return linhas
 
 
+def _melhor_x(img: Image.Image) -> int:
+    """Escolhe o recorte horizontal com mais detalhes (bordas, rostos, objetos),
+    com uma leve preferência pelo centro."""
+    from PIL import ImageFilter as F
+
+    pequena = img.convert("L").resize((img.width // 8, img.height // 8))
+    bordas = pequena.filter(F.FIND_EDGES)
+    largura, altura = bordas.size
+    dados = bordas.load()
+    colunas = [sum(dados[cx, cy] for cy in range(altura)) for cx in range(largura)]
+    janela = LARGURA // 8
+    melhor, melhor_x = -1.0, (largura - janela) // 2
+    soma = sum(colunas[:janela])
+    for x0 in range(0, largura - janela + 1):
+        if x0:
+            soma += colunas[x0 + janela - 1] - colunas[x0 - 1]
+        centro = 1 - abs((x0 + janela / 2) - largura / 2) / largura  # 0.5..1
+        nota = soma * (0.7 + 0.3 * centro)
+        if nota > melhor:
+            melhor, melhor_x = nota, x0
+    return min(melhor_x * 8, img.width - LARGURA)
+
+
 def _cobrir(img: Image.Image, foco_topo: bool) -> Image.Image:
     """Recorta a foto para preencher o card inteiro sem distorcer."""
     escala = max(LARGURA / img.width, ALTURA / img.height)
     img = img.resize((int(img.width * escala) + 1, int(img.height * escala) + 1), Image.LANCZOS)
-    x = (img.width - LARGURA) // 2
+    x = _melhor_x(img) if img.width - LARGURA > 20 else (img.width - LARGURA) // 2
     y = 0 if foco_topo else (img.height - ALTURA) // 3
     return img.crop((x, y, x + LARGURA, y + ALTURA))
 
