@@ -101,7 +101,13 @@ def processar_telegram(estado: dict) -> None:
 
 
 def rodar() -> None:
+    import os
+
     from bot import telegram
+
+    if not os.environ.get("TELEGRAM_BOT_TOKEN"):
+        print("TELEGRAM_BOT_TOKEN ainda não configurado: nada a fazer por enquanto.")
+        return
 
     estado = est.carregar()
     try:
