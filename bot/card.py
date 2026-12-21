@@ -192,6 +192,41 @@ def _escurecer(base: Image.Image) -> Image.Image:
     return Image.composite(preto, base, sombra)
 
 
+def gerar_destaque(destino: Path, foto: Image.Image, credito: str | None = None,
+                   foco_topo: bool = False) -> Path:
+    """Formato "foto em destaque": a foto ocupa o card inteiro, sem título por cima.
+    Só a logo pequena no topo, o @ e o crédito da imagem embaixo."""
+    base = _com_foto(foto, foco_topo, limite_y=ALTURA - 160)
+
+    # sombras suaves só no topo (logo) e na base (@ e crédito)
+    sombra = Image.new("L", (LARGURA, ALTURA))
+    ds = ImageDraw.Draw(sombra)
+    for y in range(230):
+        ds.line([(0, y), (LARGURA, y)], fill=int(150 * (1 - y / 230) ** 1.6))
+    for y in range(ALTURA - 260, ALTURA):
+        t = (y - (ALTURA - 260)) / 260
+        ds.line([(0, y), (LARGURA, y)], fill=int(190 * t ** 1.4))
+    base = Image.composite(Image.new("RGB", (LARGURA, ALTURA), (8, 8, 10)), base, sombra)
+
+    logo = Image.open(LOGO).convert("RGBA")
+    largura_logo = 240
+    logo = logo.resize((largura_logo, int(logo.height * largura_logo / logo.width)), Image.LANCZOS)
+    base.paste(logo, (60, 55), logo)
+
+    d = ImageDraw.Draw(base)
+    f_arroba = _fonte("BebasNeue-Regular.ttf", 38)
+    d.text((60, ALTURA - 80), config.ARROBA.upper(), font=f_arroba, fill=_rgb(config.COR_DESTAQUE))
+    if credito:
+        f_credito = _fonte("BebasNeue-Regular.ttf", 24)
+        credito = credito[:90]
+        d.text((LARGURA - 60 - d.textlength(credito, font=f_credito), ALTURA - 70), credito,
+               font=f_credito, fill=(170, 170, 170))
+
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    base.save(destino, "JPEG", quality=92)
+    return destino
+
+
 def gerar(chapeu: str, titulo: str, fonte_noticia: str, destino: Path,
           foto: Image.Image | None = None, credito: str | None = None, foco_topo: bool = False) -> Path:
     destaque = _rgb(config.COR_DESTAQUE)

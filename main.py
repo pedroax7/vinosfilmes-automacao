@@ -37,6 +37,8 @@ def enviar_novos(estado: dict, reenviar: bool = False) -> None:
         cabecalho = (
             f"📰 {r['chapeu']} · Fonte: {r['fonte']}\n{r['titulo_original']}\n{r['link']}"
             + (f"\n\nPor que escolhi: {r['motivo']}" if r.get("motivo") else "")
+            + (f"\n\n📸 Foto em destaque. Se achar uma foto melhor: {r['sugestao_foto']}"
+               if r.get("formato") == "destaque" and r.get("sugestao_foto") else "")
         )
         legenda = estado["legendas_editadas"].get(id_r, r["legenda"])
         estado["enviados"][id_r] = telegram.enviar_rascunho(

@@ -6,6 +6,7 @@ Ferramentas que o Claude usa de manhã para preparar os posts do dia.
   python preparar.py detalhes 3 7 12       -> mostra o texto completo dessas notícias
   python preparar.py imagem filme "Dune: Part Two" [ano]   -> testa a busca de imagem
   python preparar.py imagem pessoa "Zendaya"                -> (tipos: filme, serie, pessoa)
+  python preparar.py imagem pessoa "Zendaya" destaque        -> testa no formato foto em destaque
   python preparar.py gerar posts.json      -> cria os cards e os rascunhos
 """
 
@@ -86,14 +87,23 @@ def cmd_gerar(arquivo: str) -> None:
             "titulo_card": post["titulo_card"],
             "legenda": f"{legenda}\n\n{tags}",
             "motivo": post.get("motivo", ""),
+            "formato": post.get("formato", "card"),
+            "sugestao_foto": post.get("sugestao_foto", ""),
         }
         achada = imagens.buscar(post.get("imagem"))
         foto, credito = achada if achada else (None, None)
         rascunho["credito_imagem"] = credito
-        card.gerar(
-            rascunho["chapeu"], rascunho["titulo_card"], n["fonte"], est.imagem_do_rascunho(rascunho),
-            foto=foto, credito=credito, foco_topo=(post.get("imagem") or {}).get("tipo") == "pessoa",
-        )
+        foco_topo = (post.get("imagem") or {}).get("tipo") == "pessoa"
+        if rascunho["formato"] == "destaque" and foto is None:
+            print(f"[aviso] post {ordem}: sem foto para o formato destaque; usei o card com título")
+            rascunho["formato"] = "card"
+        if rascunho["formato"] == "destaque":
+            card.gerar_destaque(est.imagem_do_rascunho(rascunho), foto, credito, foco_topo=foco_topo)
+        else:
+            card.gerar(
+                rascunho["chapeu"], rascunho["titulo_card"], n["fonte"], est.imagem_do_rascunho(rascunho),
+                foto=foto, credito=credito, foco_topo=foco_topo,
+            )
         est.salvar_rascunho(rascunho)
         criados.append(rascunho)
 
@@ -106,14 +116,19 @@ def cmd_gerar(arquivo: str) -> None:
 def cmd_imagem(args: list[str]) -> None:
     if len(args) < 2:
         sys.exit('Uso: python preparar.py imagem filme|serie|pessoa "nome" [ano]')
-    pedido = {"tipo": args[0], "busca": args[1], "ano": int(args[2]) if len(args) > 2 else None}
+    destaque = "destaque" in args[2:]
+    resto = [a for a in args[2:] if a != "destaque"]
+    pedido = {"tipo": args[0], "busca": args[1], "ano": int(resto[0]) if resto else None}
     achada = imagens.buscar(pedido)
     if not achada:
         print("Nenhuma imagem encontrada.")
         return
     foto, credito = achada
     destino = Path(__file__).resolve().parent / "teste_imagem.jpg"
-    card.gerar("TESTE", args[1], "Teste", destino, foto=foto, credito=credito, foco_topo=args[0] == "pessoa")
+    if destaque:
+        card.gerar_destaque(destino, foto, credito, foco_topo=args[0] == "pessoa")
+    else:
+        card.gerar("TESTE", args[1], "Teste", destino, foto=foto, credito=credito, foco_topo=args[0] == "pessoa")
     print(f"{credito} ({foto.width}x{foto.height}) -> card de teste em {destino}")
 
 

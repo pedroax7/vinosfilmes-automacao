@@ -24,6 +24,14 @@ Informativo e direto, mas com personalidade de quem ama cinema. Pode ter um toqu
 - Última linha antes das hashtags: `Fonte: <nome do site>`
 - De 4 a 8 hashtags no fim.
 
+## Post de foto em destaque (1 por dia)
+
+Inspirado na página A SHOT: a foto é a notícia. Funciona para momentos emocionais ou visuais (despedidas, homenagens, reencontros, bastidores, primeiras imagens).
+
+- O card é só a foto, sem título.
+- A legenda tem 1 ou 2 linhas, direta, dizendo quem, onde e o momento. Exemplo de tom: "Patrick Stewart e Florence Pugh no último dia de gravação dele em 'Vingadores: Doomsday'."
+- Sem pergunta no fim, no máximo 1 emoji, depois a linha `Fonte: X` e 3 a 5 hashtags.
+
 ## Exemplos de legendas da página
 
 (Cole aqui 2 ou 3 legendas que representem bem a página. O Claude usa só como referência de tom, nunca copia.)
