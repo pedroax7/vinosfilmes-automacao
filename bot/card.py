@@ -79,9 +79,104 @@ def _cobrir(img: Image.Image, foco_topo: bool) -> Image.Image:
     return img.crop((x, y, x + LARGURA, y + ALTURA))
 
 
-def _com_foto(foto: Image.Image, foco_topo: bool) -> Image.Image:
-    base = _cobrir(foto, foco_topo)
-    # escurece de cima para baixo, mais forte embaixo, para o título ficar legível
+# Região do card onde os rostos devem ficar (acima do título)
+ROSTO_CENTRO_Y = 360
+ROSTO_ALTURA_MAX = 340
+ROSTO_LARGURA_MAX = 880
+
+
+def _rostos(img: Image.Image) -> list[tuple[int, int, int, int]]:
+    """Encontra rostos de frente na foto. Devolve (x, y, largura, altura) na escala original."""
+    try:
+        import cv2
+        import numpy as np
+    except ImportError:
+        return []
+    fator = min(1.0, 900 / max(img.width, img.height))
+    pequena = img.convert("L").resize((int(img.width * fator), int(img.height * fator)))
+    detector = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+    minimo = max(24, int(min(pequena.size) * 0.06))
+    achados = detector.detectMultiScale(np.asarray(pequena), scaleFactor=1.1, minNeighbors=6, minSize=(minimo, minimo))
+    if len(achados) == 0:
+        return []
+    maior = max(w for _, _, w, _ in achados)
+    # ignora rostinhos bem menores que o principal (fundo, figurantes, falsos positivos)
+    return [tuple(int(v / fator) for v in r) for r in achados if r[2] >= maior * 0.45]
+
+
+def _fundo_desfocado(img: Image.Image) -> Image.Image:
+    fundo = _cobrir(img, False).filter(ImageFilter.GaussianBlur(40))
+    return Image.blend(fundo, Image.new("RGB", fundo.size, (8, 8, 10)), 0.45)
+
+
+def _colar(img: Image.Image, escala: float, px: int, py: int) -> Image.Image:
+    """Cola a foto redimensionada na posição (px, py); o que sobrar fica com fundo desfocado."""
+    foto = img.resize((max(1, int(img.width * escala)), max(1, int(img.height * escala))), Image.LANCZOS)
+    if px <= 0 and py <= 0 and foto.width + px >= LARGURA and foto.height + py >= ALTURA:
+        return foto.crop((-px, -py, -px + LARGURA, -py + ALTURA))
+    base = _fundo_desfocado(img)
+    mascara = Image.new("L", foto.size, 255)
+    dm = ImageDraw.Draw(mascara)
+    borda = 70
+    for i in range(borda):  # bordas suaves, para a foto se misturar ao fundo
+        v = int(255 * i / borda)
+        if px > 0:
+            dm.line([(i, 0), (i, foto.height)], fill=v)
+        if px + foto.width < LARGURA:
+            dm.line([(foto.width - 1 - i, 0), (foto.width - 1 - i, foto.height)], fill=v)
+        if py + foto.height < ALTURA:
+            dm.line([(0, foto.height - 1 - i), (foto.width, foto.height - 1 - i)], fill=v)
+    base.paste(foto, (px, py), mascara)
+    return base
+
+
+def _com_foto(foto: Image.Image, foco_topo: bool, limite_y: int) -> Image.Image:
+    """Monta o fundo com a foto. Se houver rostos, garante que fiquem acima de limite_y
+    (onde começa o título): primeiro só subindo a foto, depois aproximando um pouco
+    e, em último caso, diminuindo a foto."""
+    rostos = _rostos(foto)
+    if not rostos:
+        return _cobrir(foto, foco_topo)
+
+    x0 = min(x for x, _, _, _ in rostos)
+    x1 = max(x + w for x, _, w, _ in rostos)
+    y0 = min(y for _, y, _, _ in rostos)
+    y1 = max(y + h for _, y, _, h in rostos)
+    h = y1 - y0
+    topo_cabeca, queixo = y0 - 0.3 * h, y1 + 0.12 * h
+    centro_x = (x0 + x1) / 2
+    W, H = foto.width, foto.height
+
+    def posicao_x(escala: float) -> int:
+        largura = W * escala
+        if largura <= LARGURA:
+            return int((LARGURA - largura) / 2)
+        return -int(min(max(centro_x * escala - LARGURA / 2, 0), largura - LARGURA))
+
+    c = max(LARGURA / W, ALTURA / H)  # escala que cobre o card inteiro
+
+    # 1) mesma escala, só ajustando a altura do recorte
+    max_desloc = H * c - ALTURA
+    padrao = 0 if foco_topo else max_desloc / 3
+    padrao = min(padrao, max(0, topo_cabeca * c - 140))  # não corta a cabeça
+    necessario = queixo * c - limite_y
+    desloc = min(max(padrao, necessario, 0), max_desloc)
+    if queixo * c - desloc <= limite_y:
+        return _colar(foto, c, posicao_x(c), -int(desloc))
+
+    # 2) aproxima um pouco, com a foto encostada embaixo (o rosto sobe)
+    if H - queixo > 0:
+        s = (ALTURA - limite_y) / (H - queixo)
+        if s <= c * 1.35 and topo_cabeca * s - (H * s - ALTURA) >= 0:
+            return _colar(foto, s, posicao_x(s), -int(H * s - ALTURA))
+
+    # 3) diminui a foto, encostada em cima, com fundo desfocado embaixo
+    s = max(min(limite_y / max(queixo, 1), c), c * 0.6)
+    return _colar(foto, s, posicao_x(s), 0)
+
+
+def _escurecer(base: Image.Image) -> Image.Image:
+    """Escurece de cima para baixo, mais forte embaixo, para o título ficar legível."""
     sombra = Image.new("L", (LARGURA, ALTURA))
     ds = ImageDraw.Draw(sombra)
     for y in range(ALTURA):
@@ -102,8 +197,23 @@ def gerar(chapeu: str, titulo: str, fonte_noticia: str, destino: Path,
     destaque = _rgb(config.COR_DESTAQUE)
     texto_cor = _rgb(config.COR_TEXTO)
 
+    # Título: usa a maior fonte que caiba (com foto, ocupa menos espaço para a foto aparecer)
+    medidor = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    largura_texto = LARGURA - 2 * MARGEM
+    titulo = titulo.upper()
+    altura_max, tamanho_max = (520, 120) if foto is not None else (760, 160)
+    for tamanho in range(tamanho_max, 50, -4):
+        f_titulo = _fonte("Anton-Regular.ttf", tamanho)
+        linhas = _quebrar(titulo, f_titulo, largura_texto, medidor)
+        altura_linha = int(tamanho * 1.22)
+        if len(linhas) <= 6 and altura_linha * len(linhas) <= altura_max:
+            break
+    rodape_y = ALTURA - 110
+    y_titulo = rodape_y - 70 - altura_linha * len(linhas)
+    y_chapeu = y_titulo - 90
+
     if foto is not None:
-        base = _com_foto(foto, foco_topo)
+        base = _escurecer(_com_foto(foto, foco_topo, limite_y=y_chapeu - 30))
     else:
         base = _degrade(_rgb(config.COR_FUNDO_1), _rgb(config.COR_FUNDO_2))
         brilho = Image.new("RGB", (LARGURA, ALTURA), destaque)
@@ -118,27 +228,11 @@ def gerar(chapeu: str, titulo: str, fonte_noticia: str, destino: Path,
     base.paste(logo, (MARGEM, 70), logo)
 
     d = ImageDraw.Draw(base)
-    largura_texto = LARGURA - 2 * MARGEM
-
-    # Título: usa a maior fonte que caiba (com foto, ocupa menos espaço para a foto aparecer)
-    titulo = titulo.upper()
-    altura_max, tamanho_max = (520, 120) if foto is not None else (760, 160)
-    for tamanho in range(tamanho_max, 50, -4):
-        f_titulo = _fonte("Anton-Regular.ttf", tamanho)
-        linhas = _quebrar(titulo, f_titulo, largura_texto, d)
-        altura_linha = int(tamanho * 1.22)
-        if len(linhas) <= 6 and altura_linha * len(linhas) <= altura_max:
-            break
-
-    rodape_y = ALTURA - 110
-    bloco_altura = altura_linha * len(linhas)
-    y_titulo = rodape_y - 70 - bloco_altura
 
     # Etiqueta (chapéu)
     f_chapeu = _fonte("BebasNeue-Regular.ttf", 46)
     chapeu = chapeu.upper().strip()[:28]
     w = d.textlength(chapeu, font=f_chapeu)
-    y_chapeu = y_titulo - 90
     d.rectangle([MARGEM, y_chapeu, MARGEM + w + 36, y_chapeu + 58], fill=destaque)
     d.text((MARGEM + 18, y_chapeu + 6), chapeu, font=f_chapeu, fill=(15, 15, 15))
 
