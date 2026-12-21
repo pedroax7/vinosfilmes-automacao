@@ -1,0 +1,113 @@
+"""Busca imagens para o fundo do card.
+
+- Filmes e séries: TMDB (themoviedb.org) -> imagens de cena (backdrops) e pôsteres.
+- Pessoas (atores, diretores): foto principal da Wikipédia, que vem do Wikimedia Commons
+  (licença livre, com crédito do autor). Se não houver, tenta a foto do TMDB.
+
+Cada função devolve (imagem, crédito) ou None.
+"""
+
+import html
+import io
+import os
+import re
+
+import requests
+from PIL import Image
+
+AGENTE = {"User-Agent": "VinosFilmesCards/1.0 (cinema news cards)"}
+TMDB = "https://api.themoviedb.org/3"
+TMDB_IMG = "https://image.tmdb.org/t/p/original"
+
+
+def _baixar(url: str) -> Image.Image:
+    r = requests.get(url, headers=AGENTE, timeout=60)
+    r.raise_for_status()
+    return Image.open(io.BytesIO(r.content)).convert("RGB")
+
+
+def _tmdb(caminho: str, **params) -> dict:
+    cabecalhos = dict(AGENTE)
+    token = os.environ.get("TMDB_TOKEN")
+    if token:
+        cabecalhos["Authorization"] = f"Bearer {token}"
+    r = requests.get(f"{TMDB}{caminho}", params=params, headers=cabecalhos, timeout=30)
+    r.raise_for_status()
+    return r.json()
+
+
+def filme_ou_serie(busca: str, tipo: str = "filme", ano: int | None = None):
+    rota = "/search/tv" if tipo == "serie" else "/search/movie"
+    params = {"query": busca, "include_adult": "false"}
+    if ano:
+        params["first_air_date_year" if tipo == "serie" else "year"] = ano
+    resultados = _tmdb(rota, **params).get("results", [])
+    for item in resultados[:3]:
+        # prefere imagem de cena sem texto (idioma "nenhum"); senão, o pôster
+        imgs = _tmdb(f"/{'tv' if tipo == 'serie' else 'movie'}/{item['id']}/images",
+                     include_image_language="null,en,pt")
+        backdrops = sorted(imgs.get("backdrops", []), key=lambda b: (b.get("iso_639_1") is not None, -b.get("vote_average", 0)))
+        if backdrops:
+            return _baixar(TMDB_IMG + backdrops[0]["file_path"]), "Imagem: TMDB"
+        if item.get("poster_path"):
+            return _baixar(TMDB_IMG + item["poster_path"]), "Imagem: TMDB"
+    return None
+
+
+def _limpar(texto: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", texto or ""))).strip()
+
+
+def pessoa(nome: str):
+    try:
+        r = requests.get(
+            "https://en.wikipedia.org/w/api.php",
+            params={"action": "query", "titles": nome, "prop": "pageimages", "piprop": "name",
+                    "redirects": 1, "format": "json"},
+            headers=AGENTE, timeout=30,
+        )
+        r.raise_for_status()
+        paginas = r.json().get("query", {}).get("pages", {})
+        arquivo = next((p.get("pageimage") for p in paginas.values() if p.get("pageimage")), None)
+        if arquivo:
+            r = requests.get(
+                "https://commons.wikimedia.org/w/api.php",
+                params={"action": "query", "titles": f"File:{arquivo}", "prop": "imageinfo",
+                        "iiprop": "url|extmetadata", "iiurlwidth": 1600, "format": "json"},
+                headers=AGENTE, timeout=30,
+            )
+            r.raise_for_status()
+            for p in r.json().get("query", {}).get("pages", {}).values():
+                info = (p.get("imageinfo") or [None])[0]
+                if not info:
+                    continue  # não está no Commons (pode não ser livre): ignora
+                meta = info.get("extmetadata", {})
+                autor = _limpar(meta.get("Artist", {}).get("value", ""))[:40]
+                licenca = _limpar(meta.get("LicenseShortName", {}).get("value", ""))
+                credito = "Foto: " + " / ".join(x for x in (autor, licenca, "Wikimedia Commons") if x)
+                return _baixar(info.get("thumburl") or info["url"]), credito
+    except Exception as erro:
+        print(f"[aviso] Wikimedia falhou para {nome}: {erro}")
+
+    # plano B: foto da pessoa no TMDB
+    try:
+        for item in _tmdb("/search/person", query=nome).get("results", [])[:1]:
+            if item.get("profile_path"):
+                return _baixar(TMDB_IMG + item["profile_path"]), "Imagem: TMDB"
+    except Exception as erro:
+        print(f"[aviso] TMDB falhou para {nome}: {erro}")
+    return None
+
+
+def buscar(pedido: dict | None):
+    """pedido = {"tipo": "filme" | "serie" | "pessoa", "busca": "nome original", "ano": 2026 (opcional)}"""
+    if not pedido or not pedido.get("busca"):
+        return None
+    tipo = pedido.get("tipo", "filme")
+    try:
+        if tipo == "pessoa":
+            return pessoa(pedido["busca"])
+        return filme_ou_serie(pedido["busca"], tipo, pedido.get("ano"))
+    except Exception as erro:
+        print(f"[aviso] não achei imagem para {pedido}: {erro}")
+        return None

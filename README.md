@@ -86,7 +86,14 @@ No seu repositório, vá em **Settings → Secrets and variables → Actions →
 2. No Telegram, abra o seu bot e mande `/start`.
 3. Em **Actions → Automação de cinema → Run workflow**, rode a automação na hora. Em 1 ou 2 minutos, o bot te responde com o seu **chat id**. Salve esse número como `TELEGRAM_CHAT_ID` (passo 4).
 
-### 6. Tarefa agendada do Claude
+### 6. Fotos dos cards (TMDB e Wikimedia)
+
+- **Filmes e séries:** vêm do TMDB. Crie uma conta grátis em https://www.themoviedb.org, abra *Configurações → API* e peça uma chave (uso pessoal). Copie o **"Token de leitura da API"** (API Read Access Token), o texto longo que começa com `eyJ`.
+  - Esse token não vai no GitHub: quem usa é o Claude, de manhã. Ele vai te pedir o token num formulário seguro.
+- **Atores e diretores:** vêm do Wikimedia Commons (fotos com licença livre). Não precisa de conta. O crédito do fotógrafo sai automaticamente no card.
+- Se nenhuma imagem boa for encontrada, o card sai só com texto, com a logo e o fundo escuro.
+
+### 7. Tarefa agendada do Claude
 
 Essa parte o Claude configura com você numa conversa do Claude Code: ele cria uma tarefa diária que segue o arquivo `INSTRUCOES_CLAUDE.md`. Para mudar o horário ou pausar, peça na conversa.
 
@@ -99,6 +106,6 @@ Essa parte o Claude configura com você numa conversa do Claude Code: ele cria u
 
 ## Cuidados
 
-- **Direitos autorais:** a automação reescreve as notícias com outras palavras, cita a fonte e não usa as fotos dos sites. Mesmo assim, revise o texto antes de aprovar.
+- **Direitos autorais:** a automação reescreve as notícias com outras palavras, cita a fonte não usa as fotos dos sites de notícias e coloca o crédito das imagens do TMDB e do Wikimedia no card. Mesmo assim, revise o texto antes de aprovar.
 - **Confira os fatos:** a IA foi instruída a não inventar nada, mas pode errar. Você é o editor. Se precisar, use o link no rascunho para checar.
 - **Facebook e Instagram:** a Meta vê com desconfiança contas que postam de forma muito robotizada. Por isso, é bom manter a aprovação manual e postar em ritmo regular.

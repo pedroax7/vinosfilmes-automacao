@@ -47,15 +47,46 @@ def _quebrar(texto: str, fonte, largura_max: int, draw) -> list[str]:
     return linhas
 
 
-def gerar(chapeu: str, titulo: str, fonte_noticia: str, destino: Path) -> Path:
+def _cobrir(img: Image.Image, foco_topo: bool) -> Image.Image:
+    """Recorta a foto para preencher o card inteiro sem distorcer."""
+    escala = max(LARGURA / img.width, ALTURA / img.height)
+    img = img.resize((int(img.width * escala) + 1, int(img.height * escala) + 1), Image.LANCZOS)
+    x = (img.width - LARGURA) // 2
+    y = 0 if foco_topo else (img.height - ALTURA) // 3
+    return img.crop((x, y, x + LARGURA, y + ALTURA))
+
+
+def _com_foto(foto: Image.Image, foco_topo: bool) -> Image.Image:
+    base = _cobrir(foto, foco_topo)
+    # escurece de cima para baixo, mais forte embaixo, para o título ficar legível
+    sombra = Image.new("L", (LARGURA, ALTURA))
+    ds = ImageDraw.Draw(sombra)
+    for y in range(ALTURA):
+        t = y / ALTURA
+        if t < 0.18:
+            v = 150 - int(t / 0.18 * 90)          # topo escuro (logo)
+        elif t < 0.38:
+            v = 60
+        else:
+            v = 60 + int((t - 0.38) / 0.62 * 195)  # base bem escura (título)
+        ds.line([(0, y), (LARGURA, y)], fill=min(v, 245))
+    preto = Image.new("RGB", (LARGURA, ALTURA), (8, 8, 10))
+    return Image.composite(preto, base, sombra)
+
+
+def gerar(chapeu: str, titulo: str, fonte_noticia: str, destino: Path,
+          foto: Image.Image | None = None, credito: str | None = None, foco_topo: bool = False) -> Path:
     destaque = _rgb(config.COR_DESTAQUE)
     texto_cor = _rgb(config.COR_TEXTO)
 
-    base = _degrade(_rgb(config.COR_FUNDO_1), _rgb(config.COR_FUNDO_2))
-    brilho = Image.new("RGB", (LARGURA, ALTURA), destaque)
-    mascara = Image.new("L", (LARGURA, ALTURA), 0)
-    ImageDraw.Draw(mascara).ellipse([-300, ALTURA - 500, 700, ALTURA + 400], fill=40)
-    base = Image.composite(brilho, base, mascara.filter(ImageFilter.GaussianBlur(160)))
+    if foto is not None:
+        base = _com_foto(foto, foco_topo)
+    else:
+        base = _degrade(_rgb(config.COR_FUNDO_1), _rgb(config.COR_FUNDO_2))
+        brilho = Image.new("RGB", (LARGURA, ALTURA), destaque)
+        mascara = Image.new("L", (LARGURA, ALTURA), 0)
+        ImageDraw.Draw(mascara).ellipse([-300, ALTURA - 500, 700, ALTURA + 400], fill=40)
+        base = Image.composite(brilho, base, mascara.filter(ImageFilter.GaussianBlur(160)))
 
     # logo no topo (versão com o texto branco, para o fundo escuro)
     logo = Image.open(LOGO).convert("RGBA")
@@ -66,13 +97,14 @@ def gerar(chapeu: str, titulo: str, fonte_noticia: str, destino: Path) -> Path:
     d = ImageDraw.Draw(base)
     largura_texto = LARGURA - 2 * MARGEM
 
-    # Título: usa a maior fonte que caiba em até 6 linhas e ~760px de altura
+    # Título: usa a maior fonte que caiba (com foto, ocupa menos espaço para a foto aparecer)
     titulo = titulo.upper()
-    for tamanho in range(160, 50, -4):
+    altura_max, tamanho_max = (520, 120) if foto is not None else (760, 160)
+    for tamanho in range(tamanho_max, 50, -4):
         f_titulo = _fonte("Anton-Regular.ttf", tamanho)
         linhas = _quebrar(titulo, f_titulo, largura_texto, d)
         altura_linha = int(tamanho * 1.22)
-        if len(linhas) <= 6 and altura_linha * len(linhas) <= 760:
+        if len(linhas) <= 6 and altura_linha * len(linhas) <= altura_max:
             break
 
     rodape_y = ALTURA - 110
@@ -101,6 +133,16 @@ def gerar(chapeu: str, titulo: str, fonte_noticia: str, destino: Path) -> Path:
         font=f_rodape,
         fill=(190, 190, 190),
     )
+
+    if credito:
+        f_credito = _fonte("BebasNeue-Regular.ttf", 24)
+        credito = credito[:90]
+        d.text(
+            (LARGURA - MARGEM - d.textlength(credito, font=f_credito), rodape_y - 36),
+            credito,
+            font=f_credito,
+            fill=(150, 150, 150),
+        )
 
     destino.parent.mkdir(parents=True, exist_ok=True)
     base.save(destino, "JPEG", quality=92)

@@ -4,6 +4,8 @@ Ferramentas que o Claude usa de manhã para preparar os posts do dia.
 
   python preparar.py noticias              -> lista as notícias novas, numeradas
   python preparar.py detalhes 3 7 12       -> mostra o texto completo dessas notícias
+  python preparar.py imagem filme "Dune: Part Two" [ano]   -> testa a busca de imagem
+  python preparar.py imagem pessoa "Zendaya"                -> (tipos: filme, serie, pessoa)
   python preparar.py gerar posts.json      -> cria os cards e os rascunhos
 """
 
@@ -14,7 +16,7 @@ import uuid
 from pathlib import Path
 
 import config
-from bot import card, estado as est, noticias
+from bot import card, estado as est, imagens, noticias
 
 CACHE = Path(__file__).resolve().parent / ".candidatas.json"
 
@@ -82,14 +84,34 @@ def cmd_gerar(arquivo: str) -> None:
             "legenda": f"{legenda}\n\n{tags}",
             "motivo": post.get("motivo", ""),
         }
-        card.gerar(rascunho["chapeu"], rascunho["titulo_card"], n["fonte"], est.imagem_do_rascunho(rascunho))
+        achada = imagens.buscar(post.get("imagem"))
+        foto, credito = achada if achada else (None, None)
+        rascunho["credito_imagem"] = credito
+        card.gerar(
+            rascunho["chapeu"], rascunho["titulo_card"], n["fonte"], est.imagem_do_rascunho(rascunho),
+            foto=foto, credito=credito, foco_topo=(post.get("imagem") or {}).get("tipo") == "pessoa",
+        )
         est.salvar_rascunho(rascunho)
         criados.append(rascunho)
 
     for r in criados:
-        print(f"OK {r['id']}: {r['titulo_card']}  ->  {est.imagem_do_rascunho(r)}")
+        print(f"OK {r['id']}: {r['titulo_card']}  ->  {est.imagem_do_rascunho(r)}  [{r['credito_imagem'] or 'sem foto'}]")
     if len(criados) != config.POSTS_POR_DIA:
         print(f"[aviso] foram criados {len(criados)} posts (o esperado era {config.POSTS_POR_DIA})")
+
+
+def cmd_imagem(args: list[str]) -> None:
+    if len(args) < 2:
+        sys.exit('Uso: python preparar.py imagem filme|serie|pessoa "nome" [ano]')
+    pedido = {"tipo": args[0], "busca": args[1], "ano": int(args[2]) if len(args) > 2 else None}
+    achada = imagens.buscar(pedido)
+    if not achada:
+        print("Nenhuma imagem encontrada.")
+        return
+    foto, credito = achada
+    destino = Path(__file__).resolve().parent / "teste_imagem.jpg"
+    card.gerar("TESTE", args[1], "Teste", destino, foto=foto, credito=credito, foco_topo=args[0] == "pessoa")
+    print(f"{credito} ({foto.width}x{foto.height}) -> card de teste em {destino}")
 
 
 if __name__ == "__main__":
@@ -100,6 +122,8 @@ if __name__ == "__main__":
         cmd_noticias()
     elif comando == "detalhes":
         cmd_detalhes(args)
+    elif comando == "imagem":
+        cmd_imagem(args)
     elif comando == "gerar" and args:
         cmd_gerar(args[0])
     else:
