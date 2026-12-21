@@ -11,6 +11,10 @@ Todo dia de manhã, o **Claude (pelo seu plano Pro, sem chave paga)** lê as pri
 
 ## No dia a dia
 
+> **Modo manual (o atual):** enquanto as chaves da Meta não estiverem configuradas, a automação **não posta sozinha**. Ela te entrega no Telegram a arte (segure a imagem e toque em "Salvar") e a legenda (segure e toque em "Copiar"). Você posta no Instagram e no Facebook como já faz hoje. Depois toque em **✅ Postei** ou **🗑️ Não vou usar**: isso só serve para o Claude saber o que já saiu e não repetir assuntos.
+>
+> O texto abaixo descreve o modo automático, que passa a valer se um dia você configurar a Meta (passo 3).
+
 De manhã chegam 5 rascunhos no Telegram, cada um com a imagem, a fonte, o link original, o motivo da escolha e a legenda com dois botões:
 
 - **✅ Publicar**: posta no Facebook e no Instagram (em até ~15 minutos). Dá para aprovar todos de uma vez ou ir soltando ao longo do dia.
@@ -41,7 +45,7 @@ Você vai criar algumas "chaves" e guardar todas no GitHub. Separe uns 40 minuto
 3. O BotFather te dá um **token** (algo como `123456:ABC-...`). Guarde como **`TELEGRAM_BOT_TOKEN`**.
 4. O **`TELEGRAM_CHAT_ID`** você pega depois, no passo 5.
 
-### 3. Facebook e Instagram (a parte mais chata, mas é só uma vez)
+### 3. Facebook e Instagram (opcional: só para postar automaticamente)
 
 > Os menus da Meta mudam de nome com frequência. Se algo estiver diferente, me pergunte que eu te ajudo.
 

@@ -4,16 +4,25 @@ Programa que o GitHub roda a cada ~15 minutos. Não usa IA. Em cada rodada ele:
   2. lê as suas respostas (Publicar / Descartar / legenda editada);
   3. publica no Facebook e no Instagram o que você aprovou.
 
+Se as chaves da Meta (META_PAGE_TOKEN etc.) não estiverem configuradas, funciona no
+MODO MANUAL: você salva a arte, copia a legenda e posta sozinho. Os botões só servem para
+registrar o que foi postado (assim o Claude não repete assuntos).
+
 Comandos no Telegram:
   /start      -> mostra o seu "chat id" (usado na configuração)
   /pendentes  -> reenvia os rascunhos que ainda esperam resposta
 Para EDITAR a legenda: use "Responder" na mensagem da legenda e mande o texto novo.
 """
 
+import os
 import traceback
 from datetime import datetime
 
 from bot import estado as est
+
+
+def modo_manual() -> bool:
+    return not os.environ.get("META_PAGE_TOKEN")
 
 
 def enviar_novos(estado: dict, reenviar: bool = False) -> None:
@@ -30,7 +39,9 @@ def enviar_novos(estado: dict, reenviar: bool = False) -> None:
             + (f"\n\nPor que escolhi: {r['motivo']}" if r.get("motivo") else "")
         )
         legenda = estado["legendas_editadas"].get(id_r, r["legenda"])
-        estado["enviados"][id_r] = telegram.enviar_rascunho(id_r, est.imagem_do_rascunho(r), legenda, cabecalho)
+        estado["enviados"][id_r] = telegram.enviar_rascunho(
+            id_r, est.imagem_do_rascunho(r), legenda, cabecalho, manual=modo_manual()
+        )
 
 
 def publicar(estado: dict, rascunho: dict) -> None:
@@ -88,7 +99,14 @@ def processar_telegram(estado: dict) -> None:
             if not rascunho or id_r in estado["status"]:
                 telegram.responder_botao(cq["id"], "Esse rascunho já foi resolvido ou expirou.")
                 continue
-            if acao == "ok":
+            if acao == "ok" and modo_manual():
+                estado["status"][id_r] = "publicado"
+                estado["publicados"].append(
+                    {"titulo": rascunho["titulo_card"], "link": rascunho["link"],
+                     "data": datetime.now().isoformat(timespec="minutes")}
+                )
+                telegram.responder_botao(cq["id"], "Anotado como postado 👍")
+            elif acao == "ok":
                 telegram.responder_botao(cq["id"], "Publicando…")
                 try:
                     publicar(estado, rascunho)
@@ -101,8 +119,6 @@ def processar_telegram(estado: dict) -> None:
 
 
 def rodar() -> None:
-    import os
-
     from bot import telegram
 
     if not os.environ.get("TELEGRAM_BOT_TOKEN"):

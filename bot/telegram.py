@@ -28,13 +28,16 @@ def mensagem(texto: str, para: str | None = None) -> None:
     _chamar("sendMessage", data={"chat_id": para or chat_id(), "text": texto[:4000]})
 
 
-def enviar_rascunho(id_rascunho: str, imagem: Path, legenda: str, cabecalho: str) -> int:
-    """Manda a imagem e a legenda com os botões. Devolve o id da mensagem da legenda."""
+def enviar_rascunho(id_rascunho: str, imagem: Path, legenda: str, cabecalho: str, manual: bool = False) -> int:
+    """Manda a imagem e a legenda com os botões. Devolve o id da mensagem da legenda.
+    manual=True: você posta sozinho; os botões só registram o que foi usado."""
+    sim = "✅ Postei" if manual else "✅ Publicar"
+    nao = "🗑️ Não vou usar" if manual else "🗑️ Descartar"
     botoes = {
         "inline_keyboard": [
             [
-                {"text": "✅ Publicar", "callback_data": f"ok:{id_rascunho}"},
-                {"text": "🗑️ Descartar", "callback_data": f"nao:{id_rascunho}"},
+                {"text": sim, "callback_data": f"ok:{id_rascunho}"},
+                {"text": nao, "callback_data": f"nao:{id_rascunho}"},
             ],
         ]
     }
