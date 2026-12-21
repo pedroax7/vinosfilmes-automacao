@@ -278,7 +278,7 @@ def gerar(chapeu: str, titulo: str, fonte_noticia: str, destino: Path,
     d.line([(MARGEM, rodape_y), (LARGURA - MARGEM, rodape_y)], fill=destaque, width=3)
     f_rodape = _fonte("BebasNeue-Regular.ttf", 40)
     d.text((MARGEM, rodape_y + 22), config.ARROBA.upper(), font=f_rodape, fill=texto_cor)
-    fonte_txt = f"FONTE: {fonte_noticia.upper()}"
+    fonte_txt = f"FONTE: {fonte_noticia.upper()}" if fonte_noticia else ""
     d.text(
         (LARGURA - MARGEM - d.textlength(fonte_txt, font=f_rodape), rodape_y + 22),
         fonte_txt,

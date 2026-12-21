@@ -112,6 +112,9 @@ def buscar(pedido: dict | None):
         return None
     tipo = pedido.get("tipo", "filme")
     try:
+        if tipo == "arquivo":  # foto salva no computador (ex.: anexo de um email)
+            foto = Image.open(pedido["busca"]).convert("RGB")
+            return foto, pedido.get("credito") or None
         if tipo == "pessoa":
             return pessoa(pedido["busca"])
         return filme_ou_serie(pedido["busca"], tipo, pedido.get("ano"))

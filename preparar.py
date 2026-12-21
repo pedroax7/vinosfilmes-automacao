@@ -62,18 +62,23 @@ def cmd_detalhes(numeros: list[str]) -> None:
 
 
 def cmd_gerar(arquivo: str) -> None:
-    candidatas = _candidatas()
+    candidatas = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else []
     posts = json.loads(Path(arquivo).read_text(encoding="utf-8"))
-    obrigatorios = ("numero", "chapeu", "titulo_card", "legenda", "hashtags")
+    obrigatorios = ("chapeu", "titulo_card", "legenda", "hashtags")
     criados = []
     agora = time.time()
     for ordem, post in enumerate(posts):
         faltando = [c for c in obrigatorios if not post.get(c) and post.get(c) != 0]
         if faltando:
             sys.exit(f"Post {ordem}: faltam os campos {faltando}")
-        n = candidatas[int(post["numero"])]
+        if post.get("noticia"):  # notícia de fora dos sites (ex.: um email)
+            n = {"fonte": "", "link": "", "titulo": ""} | post["noticia"]
+        elif "numero" in post:
+            n = candidatas[int(post["numero"])]
+        else:
+            sys.exit(f"Post {ordem}: falta 'numero' (ou 'noticia')")
         legenda = post["legenda"].strip()
-        if "Fonte:" not in legenda:
+        if "Fonte:" not in legenda and n["fonte"]:
             legenda += f"\n\nFonte: {n['fonte']}"
         tags = " ".join("#" + str(t).lstrip("#").replace(" ", "") for t in post["hashtags"])
         rascunho = {
@@ -109,7 +114,7 @@ def cmd_gerar(arquivo: str) -> None:
 
     for r in criados:
         print(f"OK {r['id']}: {r['titulo_card']}  ->  {est.imagem_do_rascunho(r)}  [{r['credito_imagem'] or 'sem foto'}]")
-    if len(criados) != config.POSTS_POR_DIA:
+    if len(criados) != config.POSTS_POR_DIA and not any(p.get("noticia") for p in posts):
         print(f"[aviso] foram criados {len(criados)} posts (o esperado era {config.POSTS_POR_DIA})")
 
 
