@@ -34,9 +34,8 @@ def enviar_rascunho(id_rascunho: str, imagem: Path, legenda: str, cabecalho: str
         "inline_keyboard": [
             [
                 {"text": "✅ Publicar", "callback_data": f"ok:{id_rascunho}"},
-                {"text": "🔄 Outra notícia", "callback_data": f"outra:{id_rascunho}"},
+                {"text": "🗑️ Descartar", "callback_data": f"nao:{id_rascunho}"},
             ],
-            [{"text": "🗑️ Descartar", "callback_data": f"nao:{id_rascunho}"}],
         ]
     }
     with open(imagem, "rb") as f:

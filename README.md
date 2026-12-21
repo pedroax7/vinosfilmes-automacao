@@ -1,28 +1,32 @@
 # 🎬 Automação de notícias de cinema
 
-Busca as principais notícias de cinema (Deadline, The Hollywood Reporter, Variety, IndieWire, TheWrap e Collider), escolhe as mais relevantes, reescreve em português com o Claude, cria a imagem do post e **te manda no Telegram para aprovar**. Quando você toca em **✅ Publicar**, ela posta no Facebook e no Instagram.
+Todo dia de manhã, o **Claude (pelo seu plano Pro, sem chave paga)** lê as principais notícias de cinema (Deadline, The Hollywood Reporter, Variety, IndieWire, TheWrap e Collider), escolhe as 5 melhores, escreve as legendas em português e cria as imagens. Os rascunhos chegam no seu **Telegram**. Quando você toca em **✅ Publicar**, o post sai no **Facebook e no Instagram**.
 
-## Como funciona no dia a dia
+## Quem faz o quê
 
-Nos horários do `config.py` (por padrão 9h, 12h, 15h, 18h e 21h), você recebe no Telegram:
+| Quem | Quando | O que faz | Custo |
+|---|---|---|---|
+| Claude (tarefa agendada no Claude Code) | 1 vez por dia, de manhã | Escolhe as notícias, escreve as legendas, cria os cards e salva tudo no GitHub | Já incluso no Pro (usa parte do seu limite de uso) |
+| GitHub Actions (`main.py`, sem IA) | A cada 15 minutos | Manda os rascunhos para o Telegram, lê seus botões e publica | Grátis |
 
-1. a imagem do post, com a fonte, o link original e o motivo da escolha;
-2. a legenda pronta, com três botões:
-   - **✅ Publicar**: posta no Facebook e no Instagram;
-   - **🔄 Outra notícia**: descarta esta e prepara outra;
-   - **🗑️ Descartar**: descarta e espera o próximo horário.
+## No dia a dia
+
+De manhã chegam 5 rascunhos no Telegram, cada um com a imagem, a fonte, o link original, o motivo da escolha e a legenda com dois botões:
+
+- **✅ Publicar**: posta no Facebook e no Instagram (em até ~15 minutos). Dá para aprovar todos de uma vez ou ir soltando ao longo do dia.
+- **🗑️ Descartar**: não posta.
 
 Outras coisas que você pode fazer:
-- **Editar a legenda:** use "Responder" na mensagem da legenda e mande o texto novo. Depois toque em ✅ Publicar.
-- **Pedir um post fora de hora:** mande `/agora` para o bot.
+- **Editar a legenda:** use "Responder" na mensagem da legenda e mande o texto novo **completo**, com as hashtags. Depois toque em ✅ Publicar.
+- **`/pendentes`:** reenvia os rascunhos que ainda não foram respondidos.
 
-> ⏱️ A automação roda a cada 15 minutos. Por isso, depois que você aprova, o post pode levar até uns 15 minutos para sair.
+Rascunhos com mais de 7 dias são apagados automaticamente.
 
 ---
 
 ## Configuração (uma vez só)
 
-Você vai criar 4 "chaves" e guardar todas no GitHub. Separe uns 40 minutos.
+Você vai criar algumas "chaves" e guardar todas no GitHub. Separe uns 40 minutos.
 
 ### 1. GitHub (onde a automação mora e roda)
 
@@ -30,23 +34,14 @@ Você vai criar 4 "chaves" e guardar todas no GitHub. Separe uns 40 minutos.
 2. Crie um repositório novo e envie todos os arquivos desta pasta para ele.
    - **Público ou privado?** No repositório público, o GitHub Actions é grátis e ilimitado. As suas chaves continuam secretas, mas qualquer pessoa pode ver o código e os rascunhos. No privado, o plano grátis dá 2.000 minutos por mês, e esta automação usa algo perto disso. Se escolher o privado, acompanhe o uso em *Settings → Billing*.
 
-### 2. Chave do Claude (a IA que escreve)
-
-1. Entre em https://console.anthropic.com e crie uma conta. Ela é separada da assinatura do Claude.
-2. Em **Billing**, coloque créditos. Uns US$ 10 já dão para começar.
-3. Em **API Keys**, clique em **Create Key** e copie a chave (começa com `sk-ant-`).
-4. Guarde como **`ANTHROPIC_API_KEY`** (passo 5).
-
-💰 **Custo estimado:** uns US$ 0,05 a 0,10 por post preparado, ou seja, de US$ 10 a 20 por mês com 5 posts por dia. Para gastar cerca da metade, troque `MODELO_CLAUDE` no `config.py` para `"claude-sonnet-5-5"`.
-
-### 3. Bot do Telegram (onde você aprova)
+### 2. Bot do Telegram (onde você aprova)
 
 1. No Telegram, abra uma conversa com **@BotFather** e mande `/newbot`.
 2. Escolha um nome e um usuário para o bot (o usuário precisa terminar em `bot`).
 3. O BotFather te dá um **token** (algo como `123456:ABC-...`). Guarde como **`TELEGRAM_BOT_TOKEN`**.
-4. O **`TELEGRAM_CHAT_ID`** você pega depois, no passo 6.
+4. O **`TELEGRAM_CHAT_ID`** você pega depois, no passo 5.
 
-### 4. Facebook e Instagram (a parte mais chata, mas é só uma vez)
+### 3. Facebook e Instagram (a parte mais chata, mas é só uma vez)
 
 > Os menus da Meta mudam de nome com frequência. Se algo estiver diferente, me pergunte que eu te ajudo.
 
@@ -73,36 +68,34 @@ Você vai criar 4 "chaves" e guardar todas no GitHub. Separe uns 40 minutos.
 8. Agora consulte: `SEU_PAGE_ID?fields=instagram_business_account` (troque pelo número da página).
    - O `id` que aparece → guarde como **`META_IG_USER_ID`**
 
-### 5. Guarde as chaves no GitHub
+### 4. Guarde as chaves no GitHub
 
 No seu repositório, vá em **Settings → Secrets and variables → Actions → New repository secret** e crie um segredo para cada chave:
 
 | Nome | O que é |
 |---|---|
-| `ANTHROPIC_API_KEY` | chave do Claude |
 | `TELEGRAM_BOT_TOKEN` | token do BotFather |
-| `TELEGRAM_CHAT_ID` | o seu número no Telegram (passo 6) |
+| `TELEGRAM_CHAT_ID` | o seu número no Telegram (passo 5) |
 | `META_PAGE_TOKEN` | token da Página |
 | `META_PAGE_ID` | id da Página |
 | `META_IG_USER_ID` | id do Instagram |
-| `TMDB_API_KEY` | *(opcional, ver abaixo)* |
 
-### 6. Ligue e teste
+### 5. Ligue e teste
 
 1. No repositório, abra a aba **Actions** e, se o GitHub pedir, clique em **"I understand my workflows, go ahead and enable them"**.
 2. No Telegram, abra o seu bot e mande `/start`.
-3. Em **Actions → Automação de cinema → Run workflow**, rode a automação na hora. Em 1 ou 2 minutos, o bot te responde com o seu **chat id**. Salve esse número como `TELEGRAM_CHAT_ID` (passo 5).
-4. Mande `/agora` para o bot e rode o workflow de novo. Você deve receber o primeiro rascunho. 🎉
+3. Em **Actions → Automação de cinema → Run workflow**, rode a automação na hora. Em 1 ou 2 minutos, o bot te responde com o seu **chat id**. Salve esse número como `TELEGRAM_CHAT_ID` (passo 4).
+
+### 6. Tarefa agendada do Claude
+
+Essa parte o Claude configura com você numa conversa do Claude Code: ele cria uma tarefa diária que segue o arquivo `INSTRUCOES_CLAUDE.md`. Para mudar o horário ou pausar, peça na conversa.
 
 ---
 
 ## Personalizar
 
-Tudo fica no **`config.py`**: nome e @ da página, tom das legendas, exemplos de estilo, cores do card, horários e fontes de notícias.
-
-### Fotos de filmes no fundo do card (opcional)
-
-Sem configuração extra, o card usa um fundo com degradê. Se você criar uma chave gratuita do TMDB (https://www.themoviedb.org/settings/api) e salvar como `TMDB_API_KEY`, o card passa a usar uma imagem oficial do filme como fundo. Leia os termos de uso do TMDB, que pedem atribuição e têm regras para uso comercial.
+- **`config.py`:** nome e @ da página, cores do card, quantidade de posts por dia e fontes de notícias.
+- **`ESTILO.md`:** tom, assuntos preferidos, formato e exemplos de legendas. É texto normal; escreva como se explicasse para uma pessoa.
 
 ## Cuidados
 

@@ -1,112 +1,61 @@
 """
-Programa principal. O GitHub roda este arquivo a cada ~15 minutos. Em cada rodada ele:
-  1. lê suas respostas no Telegram (Publicar / Outra notícia / Descartar / legenda editada);
-  2. se chegou um dos horários do config.py, prepara um novo post e te manda para aprovar.
+Programa que o GitHub roda a cada ~15 minutos. Não usa IA. Em cada rodada ele:
+  1. manda para o seu Telegram os rascunhos novos que o Claude preparou;
+  2. lê as suas respostas (Publicar / Descartar / legenda editada);
+  3. publica no Facebook e no Instagram o que você aprovou.
 
-Comandos que você pode mandar para o bot no Telegram:
-  /agora   -> prepara um post na hora, fora dos horários
-  /start   -> mostra o seu "chat id" (usado na configuração)
-Para EDITAR a legenda: responda (arrastar para o lado / "Responder") a mensagem da legenda
-com o texto novo. A próxima rodada troca a legenda do rascunho.
-
-Teste local, sem Telegram nem Meta:
-  python main.py --teste
+Comandos no Telegram:
+  /start      -> mostra o seu "chat id" (usado na configuração)
+  /pendentes  -> reenvia os rascunhos que ainda esperam resposta
+Para EDITAR a legenda: use "Responder" na mensagem da legenda e mande o texto novo.
 """
 
-import sys
-import time
 import traceback
-import uuid
-from datetime import datetime, timedelta
-from pathlib import Path
-from zoneinfo import ZoneInfo
+from datetime import datetime
 
-import config
-from bot import card, estado as est, noticias, redator
-
-PASTA_RASCUNHOS = Path(__file__).resolve().parent / "rascunhos"
+from bot import estado as est
 
 
-# ------------------------------------------------------------------
-# Criar rascunho
-# ------------------------------------------------------------------
-def criar_rascunho(estado: dict, horario: str = "manual") -> dict | None:
+def enviar_novos(estado: dict, reenviar: bool = False) -> None:
     from bot import telegram
 
-    todas = noticias.buscar()
-    candidatas = noticias.novas(todas, estado["links_usados"])[:40]
-    if not candidatas:
-        telegram.mensagem("Não encontrei notícias novas agora. Tento de novo no próximo horário.")
-        return None
-
-    ultimos = [p["titulo"] for p in estado["publicados"][-15:]]
-    pendentes = [r["titulo_original"] for r in estado["rascunhos"].values() if r["status"] == "pendente"]
-    noticia, motivo = redator.escolher(candidatas, ultimos + pendentes)
-    post = redator.escrever(noticia)
-    legenda = redator.montar_legenda(post)
-
-    id_r = uuid.uuid4().hex[:8]
-    imagem = card.gerar(post.chapeu, post.titulo_card, noticia.fonte, PASTA_RASCUNHOS / f"{id_r}.jpg", post.obra)
-
-    cabecalho = (
-        f"📰 Rascunho {id_r} ({horario})\n"
-        f"Fonte: {noticia.fonte}\n{noticia.titulo}\n{noticia.link}\n\n"
-        f"Por que escolhi: {motivo}"
-    )
-    msg_id = telegram.enviar_rascunho(id_r, imagem, legenda, cabecalho)
-
-    rascunho = {
-        "id": id_r,
-        "status": "pendente",
-        "criado_em": time.time(),
-        "horario": horario,
-        "fonte": noticia.fonte,
-        "link": noticia.link,
-        "titulo_original": noticia.titulo,
-        "titulo": post.titulo_card,
-        "legenda": legenda,
-        "imagem": str(imagem.relative_to(Path(__file__).resolve().parent)),
-        "msg_legenda_id": msg_id,
-    }
-    estado["rascunhos"][id_r] = rascunho
-    estado["links_usados"].append(noticia.link)
-    return rascunho
+    for r in est.listar_rascunhos():
+        id_r = r["id"]
+        if id_r in estado["status"]:
+            continue
+        if id_r in estado["enviados"] and not reenviar:
+            continue
+        cabecalho = (
+            f"📰 {r['chapeu']} · Fonte: {r['fonte']}\n{r['titulo_original']}\n{r['link']}"
+            + (f"\n\nPor que escolhi: {r['motivo']}" if r.get("motivo") else "")
+        )
+        legenda = estado["legendas_editadas"].get(id_r, r["legenda"])
+        estado["enviados"][id_r] = telegram.enviar_rascunho(id_r, est.imagem_do_rascunho(r), legenda, cabecalho)
 
 
-# ------------------------------------------------------------------
-# Publicar
-# ------------------------------------------------------------------
 def publicar(estado: dict, rascunho: dict) -> None:
     from bot import meta, telegram
 
-    imagem = Path(__file__).resolve().parent / rascunho["imagem"]
-    foto_id, post_fb = meta.publicar_facebook(imagem, rascunho["legenda"])
-    rascunho["facebook_post"] = post_fb
+    legenda = estado["legendas_editadas"].get(rascunho["id"], rascunho["legenda"])
+    foto_id, _ = meta.publicar_facebook(est.imagem_do_rascunho(rascunho), legenda)
+    estado["status"][rascunho["id"]] = "publicado"
+    estado["publicados"].append(
+        {"titulo": rascunho["titulo_card"], "link": rascunho["link"], "data": datetime.now().isoformat(timespec="minutes")}
+    )
     try:
-        url = meta.url_da_foto(foto_id)
-        post_ig = meta.publicar_instagram(url, rascunho["legenda"])
-        rascunho["instagram_post"] = post_ig
-        telegram.mensagem(f"✅ Publicado no Facebook e no Instagram!\n{rascunho['titulo']}")
+        meta.publicar_instagram(meta.url_da_foto(foto_id), legenda)
+        telegram.mensagem(f"✅ Publicado no Facebook e no Instagram!\n{rascunho['titulo_card']}")
     except Exception as erro:
         telegram.mensagem(f"⚠️ Saiu no Facebook, mas o Instagram falhou:\n{erro}")
-    rascunho["status"] = "publicado"
-    estado["publicados"].append(
-        {"titulo": rascunho["titulo"], "link": rascunho["link"], "data": datetime.now().isoformat(timespec="minutes")}
-    )
 
 
-# ------------------------------------------------------------------
-# Ler o Telegram
-# ------------------------------------------------------------------
-def processar_telegram(estado: dict) -> bool:
-    """Devolve True se você pediu /agora."""
+def processar_telegram(estado: dict) -> None:
     from bot import telegram
 
-    pediu_agora = False
     meu_chat = telegram.chat_id()
-    atualizacoes = telegram.buscar_atualizacoes(estado["telegram_offset"])
+    rascunhos = {r["id"]: r for r in est.listar_rascunhos()}
 
-    for upd in atualizacoes:
+    for upd in telegram.buscar_atualizacoes(estado["telegram_offset"]):
         estado["telegram_offset"] = upd["update_id"] + 1
 
         if "message" in upd:
@@ -118,14 +67,14 @@ def processar_telegram(estado: dict) -> bool:
                 continue
             if chat != meu_chat:
                 continue  # ignora qualquer pessoa que não seja você
-            if texto.startswith("/agora"):
-                pediu_agora = True
+            if texto.startswith("/pendentes"):
+                enviar_novos(estado, reenviar=True)
             elif msg.get("reply_to_message") and texto:
                 alvo = msg["reply_to_message"]["message_id"]
-                for r in estado["rascunhos"].values():
-                    if r.get("msg_legenda_id") == alvo and r["status"] == "pendente":
-                        r["legenda"] = texto
-                        telegram.mensagem(f"✏️ Legenda do rascunho {r['id']} atualizada. Agora é só tocar em ✅ Publicar na mensagem original.")
+                for id_r, msg_id in estado["enviados"].items():
+                    if msg_id == alvo and id_r not in estado["status"]:
+                        estado["legendas_editadas"][id_r] = texto
+                        telegram.mensagem("✏️ Legenda atualizada. Agora é só tocar em ✅ Publicar na mensagem original.")
                         break
             continue
 
@@ -134,59 +83,23 @@ def processar_telegram(estado: dict) -> bool:
             if str(cq["message"]["chat"]["id"]) != meu_chat:
                 continue
             acao, _, id_r = cq.get("data", "").partition(":")
-            rascunho = estado["rascunhos"].get(id_r)
+            rascunho = rascunhos.get(id_r)
             telegram.remover_botoes(cq["message"]["message_id"])
-            if not rascunho or rascunho["status"] != "pendente":
-                telegram.responder_botao(cq["id"], "Esse rascunho já foi resolvido.")
+            if not rascunho or id_r in estado["status"]:
+                telegram.responder_botao(cq["id"], "Esse rascunho já foi resolvido ou expirou.")
                 continue
-
             if acao == "ok":
                 telegram.responder_botao(cq["id"], "Publicando…")
                 try:
                     publicar(estado, rascunho)
                 except Exception as erro:
-                    rascunho["status"] = "erro"
-                    telegram.mensagem(f"❌ Não consegui publicar o rascunho {id_r}:\n{erro}")
-            elif acao == "outra":
-                rascunho["status"] = "trocado"
-                telegram.responder_botao(cq["id"], "Buscando outra notícia…")
-                criar_rascunho(estado, rascunho["horario"])
+                    estado["status"][id_r] = "erro"
+                    telegram.mensagem(f"❌ Não consegui publicar \"{rascunho['titulo_card']}\":\n{erro}")
             elif acao == "nao":
-                rascunho["status"] = "descartado"
+                estado["status"][id_r] = "descartado"
                 telegram.responder_botao(cq["id"], "Descartado.")
-    return pediu_agora
 
 
-# ------------------------------------------------------------------
-# Horários
-# ------------------------------------------------------------------
-def horario_pendente(estado: dict) -> str | None:
-    agora = datetime.now(ZoneInfo(config.FUSO))
-    hoje = agora.strftime("%Y-%m-%d")
-    feitos = estado["horarios_feitos"].setdefault(hoje, [])
-    vencidos = []
-    for h in config.HORARIOS:
-        hora, minuto = map(int, h.split(":"))
-        momento = agora.replace(hour=hora, minute=minuto, second=0, microsecond=0)
-        if momento <= agora < momento + timedelta(hours=2) and h not in feitos:
-            vencidos.append(h)
-    if not vencidos:
-        return None
-    feitos.extend(vencidos)  # se perdeu algum horário, não manda vários de uma vez
-    return vencidos[-1]
-
-
-def limpar_rascunhos_velhos(estado: dict) -> None:
-    limite = time.time() - 3 * 24 * 3600
-    for id_r in list(estado["rascunhos"]):
-        r = estado["rascunhos"][id_r]
-        if r["criado_em"] < limite:
-            caminho = Path(__file__).resolve().parent / r["imagem"]
-            caminho.unlink(missing_ok=True)
-            del estado["rascunhos"][id_r]
-
-
-# ------------------------------------------------------------------
 def rodar() -> None:
     from bot import telegram
 
@@ -196,11 +109,9 @@ def rodar() -> None:
             print("TELEGRAM_CHAT_ID ainda não configurado: só vou responder ao /start.")
             processar_telegram(estado)
             return
-        pediu_agora = processar_telegram(estado)
-        horario = horario_pendente(estado)
-        if horario or pediu_agora:
-            criar_rascunho(estado, horario or "manual")
-        limpar_rascunhos_velhos(estado)
+        processar_telegram(estado)
+        enviar_novos(estado)
+        est.apagar_velhos()
     except Exception:
         erro = traceback.format_exc()
         print(erro)
@@ -213,22 +124,5 @@ def rodar() -> None:
         est.salvar(estado)
 
 
-def teste_local() -> None:
-    """Gera um post de exemplo no seu computador, sem mandar nada para lugar nenhum."""
-    todas = noticias.buscar()
-    print(f"{len(todas)} notícias encontradas nas últimas {config.IDADE_MAXIMA_HORAS}h")
-    if not todas:
-        return
-    noticia, motivo = redator.escolher(todas[:40], [])
-    print(f"\nEscolhida: [{noticia.fonte}] {noticia.titulo}\nMotivo: {motivo}\n")
-    post = redator.escrever(noticia)
-    destino = card.gerar(post.chapeu, post.titulo_card, noticia.fonte, PASTA_RASCUNHOS / "teste.jpg", post.obra)
-    print(redator.montar_legenda(post))
-    print(f"\nImagem salva em: {destino}")
-
-
 if __name__ == "__main__":
-    if "--teste" in sys.argv:
-        teste_local()
-    else:
-        rodar()
+    rodar()
