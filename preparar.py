@@ -8,6 +8,7 @@ Ferramentas que o Claude usa de manhã para preparar os posts do dia.
   python preparar.py imagem pessoa "Zendaya"                -> (tipos: filme, serie, pessoa)
   python preparar.py imagem pessoa "Zendaya" destaque        -> testa no formato foto em destaque
   python preparar.py gerar posts.json      -> cria os cards e os rascunhos
+  python preparar.py emails_usados         -> emails da pasta REDES SOCIAIS que já viraram rascunho
 """
 
 import json
@@ -20,6 +21,16 @@ import config
 from bot import card, estado as est, imagens, noticias
 
 CACHE = Path(__file__).resolve().parent / ".candidatas.json"
+EMAILS_USADOS = Path(__file__).resolve().parent / "redes_postados.json"
+
+
+def _emails_usados() -> list[dict]:
+    return json.loads(EMAILS_USADOS.read_text(encoding="utf-8")) if EMAILS_USADOS.exists() else []
+
+
+def cmd_emails_usados() -> None:
+    for e in _emails_usados()[-60:]:
+        print(f"- {e['email_id']} | {e['data']} | {e['titulo']}")
 
 
 def links_ja_usados(estado: dict) -> set[str]:
@@ -71,6 +82,9 @@ def cmd_gerar(arquivo: str) -> None:
         faltando = [c for c in obrigatorios if not post.get(c) and post.get(c) != 0]
         if faltando:
             sys.exit(f"Post {ordem}: faltam os campos {faltando}")
+        if post.get("email_id") and any(e["email_id"] == post["email_id"] for e in _emails_usados()):
+            print(f"[aviso] post {ordem}: esse email já virou rascunho; pulei")
+            continue
         if post.get("noticia"):  # notícia de fora dos sites (ex.: um email)
             n = {"fonte": "", "link": "", "titulo": ""} | post["noticia"]
         elif "numero" in post:
@@ -111,6 +125,11 @@ def cmd_gerar(arquivo: str) -> None:
             )
         est.salvar_rascunho(rascunho)
         criados.append(rascunho)
+        if post.get("email_id"):
+            usados = _emails_usados()
+            usados.append({"email_id": post["email_id"], "titulo": rascunho["titulo_card"], "rascunho": rascunho["id"],
+                           "data": time.strftime("%Y-%m-%dT%H:%M")})
+            EMAILS_USADOS.write_text(json.dumps(usados, ensure_ascii=False, indent=1), encoding="utf-8")
 
     for r in criados:
         print(f"OK {r['id']}: {r['titulo_card']}  ->  {est.imagem_do_rascunho(r)}  [{r['credito_imagem'] or 'sem foto'}]")
@@ -147,6 +166,8 @@ if __name__ == "__main__":
         cmd_detalhes(args)
     elif comando == "imagem":
         cmd_imagem(args)
+    elif comando == "emails_usados":
+        cmd_emails_usados()
     elif comando == "gerar" and args:
         cmd_gerar(args[0])
     else:
