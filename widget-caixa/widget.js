@@ -1,5 +1,5 @@
-// WhatsApp do J-Assessor, só números, com 55 e DDD ("5511999999999"). Vazio: o WhatsApp abre a lista e pergunta o contato.
-const NUMERO = "";
+// WhatsApp do Jota Contador, só números, com 55 e DDD ("5511999999999"). Vazio: o WhatsApp abre a lista e pergunta o contato.
+const NUMERO = "551140048006";
 const MOTIVOS = { entrada: ["Cliente", "Venda", "Serviço", "Reembolso"], saida: ["Padaria", "Mercado", "Transporte", "Contas"] };
 const VALE = 120000;   // depois de 2 minutos sem toque, o próximo valor começa do zero
 
@@ -84,7 +84,7 @@ widget = {
     if (f === "medium") return HStack({ ...root, spacing: 8 },
       coluna(visor(ctx, 50, 20), linha(tipos(ctx, 32, 13)), linha(trocaMeio(ctx, 32), enviar(ctx, 32))),
       VStack({ width: 168 }, teclado(ctx, 38)));
-    const escolhas = h => linha(tipos(ctx, h, 15), meios(ctx, h, 15)), envia = enviar(ctx, 44, "Enviar ao J-Assessor");
+    const escolhas = h => linha(tipos(ctx, h, 15), meios(ctx, h, 15)), envia = enviar(ctx, 44, "Enviar ao Jota Contador");
     if (f === "large") return VStack({ ...root, spacing: 8 }, visor(ctx, 77, 34, true), escolhas(36), teclado(ctx, 43), envia);
     if (f === "extraLarge") return VStack({ ...root, spacing: 8 }, visor(ctx, 96, 48, true), escolhas(40), motivos(ctx, 40), teclado(ctx, 68), envia);
     return HStack({ ...root, spacing: 32 }, coluna(visor(ctx, 130, 48, true), escolhas(40), motivos(ctx, 40), envia), coluna(teclado(ctx, 103)));

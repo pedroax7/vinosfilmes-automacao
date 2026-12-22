@@ -1,1 +1,26 @@
-{"skill": "0c962cd2.1355fea8", "harness": "1.1", "name": "Caixa Rápido", "prompt": "Um widget para a tela de início do iPhone para registrar entradas e saídas financeiras: marco se é entrada ou saída, digito o valor, escolho crédito ou Pix, só isso. Ao confirmar, o valor é enviado ao J-Assessor, um contato do meu WhatsApp.", "look": {"level": 3, "style": "Card terminal keypad", "idea": "The amount and whether it comes in or goes out", "hero": "The amount on the terminal's display", "archetype": "board", "palette": "black, yellow, green for in, coral for out", "type": "rounded, amount 34"}, "hosts": [], "location": false, "settings": [], "connector": null, "updates": [{"kind": "clock", "origin": "inferred", "every": 5}]}
+{
+ "skill": "0c962cd2.830f0cf9",
+ "harness": "1.1",
+ "name": "Caixa Rápido",
+ "prompt": "Um widget para a tela de início do iPhone para registrar entradas e saídas financeiras: marco se é entrada ou saída, digito o valor, escolho crédito ou Pix, só isso. Ao confirmar, o valor é enviado ao Jota Contador, um contato do meu WhatsApp.",
+ "look": {
+  "level": 3,
+  "style": "Card terminal keypad",
+  "idea": "The amount and whether it comes in or goes out",
+  "hero": "The amount on the terminal's display",
+  "archetype": "board",
+  "palette": "black, yellow, green for in, coral for out",
+  "type": "rounded, amount 34"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 5
+  }
+ ]
+}
