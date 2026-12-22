@@ -1,0 +1,8 @@
+{"level": 3, "use": "personal", "core": "Type an amount on a keypad, choose Entrada or Saída, choose Pix or Crédito, send the ready message to a WhatsApp contact", "asked": "only entry or exit, the amount, credit or Pix, nothing else", "theme": false, "build": "water",
+"things": ["cash register keys", "card terminal", "till receipt", "price tag", "cash drawer", "plus and minus signs"],
+"ideas": [
+{"name": "Card terminal keypad", "body": "a flat display strip over solid round-cornered keys", "holds": "the display shows the amount, its color shows in or out", "detail": "no card slot, no bevel", "own": false, "ground": "#0E3B2E, #17513F, #FFFFFF, #7BE0A8, dark #0A2A21", "type": "rounded", "rows": "keys in even rows", "fit": 5},
+{"name": "Till receipt", "body": "a white strip with a zigzag lower edge on a blue ground", "holds": "the strip shows type, amount and method as lines", "detail": "no texture", "own": false, "ground": "#1F4FD8, #FFFFFF, #10204A, dark #14307F", "type": "default", "rows": "label left, value right", "fit": 3},
+{"name": "Price tag", "body": "one flat tag with a hole, keys beside it", "holds": "the tag holds the amount", "detail": "no string", "own": false, "ground": "#FFFFFF, #E4572E, #1B1B1F, dark #17181C", "type": "rounded", "rows": "keys in a grid", "fit": 3},
+{"name": "Plain white pad", "body": "white ground, gray keys, one colored send bar", "holds": "the amount in large ink, the bar takes the color of in or out", "detail": "no object at all", "own": false, "ground": "#FFFFFF, #ECEEF2, #15171C, #0B7A4B, dark #15171C", "type": "default", "rows": "keys in a grid", "fit": 5, "calm": true}
+]}
