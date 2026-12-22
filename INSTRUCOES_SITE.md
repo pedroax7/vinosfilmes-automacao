@@ -72,7 +72,7 @@ Estas regras prevalecem sobre a estrutura padrão de resposta. Identifique o rem
 
 Livro de autor ou autora **brasileira** só recebe divulgação **publicitária (paga)**, a não ser que a pessoa seja **absurdamente famosa** (nível **Raphael Montes**). Na dúvida, trate como não famosa.
 
-- **Pastas SITE e Redes Sociais:** não publique o post nem crie card. Crie um rascunho de resposta oferecendo a divulgação do livro como **ação publicitária** (destaque no site ou vídeo nas redes, sem valores; ofereça enviar os formatos), registre o email como tratado com `python postar_site.py publicidade_registrar site|redes "<internetMessageId>" "Título do livro"` (e inclua o arquivo de registro no commit) e cite no resumo final, para o dono decidir se quer publicar mesmo assim.
+- **Pastas SITE e Redes Sociais:** não publique o post nem crie card. Crie um rascunho de resposta oferecendo a divulgação do livro como **ação publicitária** (destaque no site ou vídeo nas redes, sem valores; ofereça enviar os formatos; sem frase de reforço como "Só para alinhar: a divulgação é publicitária"), registre o email como tratado com `python postar_site.py publicidade_registrar site|redes "<internetMessageId>" "Título do livro"` (e inclua o arquivo de registro no commit) e cite no resumo final, para o dono decidir se quer publicar mesmo assim.
 - **Pastas Fora da Pauta e Eventos:** trate como tipo A (publicidade paga) ou, em evento de lançamento, tipo 4 (em BH) ou 3 (fora de BH). Não peça press kit nem proponha permuta.
 - Autor muito famoso: siga o fluxo normal da pasta.
 - As "Regras por remetente" (Espaço Z, Sinny, Weber Shandwick) continuam valendo: por exemplo, para a Sinny, deixe em aberto se seria pago ou orgânico.
