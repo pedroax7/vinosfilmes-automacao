@@ -18,6 +18,15 @@ O dono move para a pasta **Eventos** do Outlook os convites e as divulgações d
    Se o push for recusado, rode `git pull --rebase` e tente de novo.
 5. No resumo final, liste os rascunhos criados (pessoa + evento + qual tipo de resposta), e os eventos pulados.
 
+## O que você pode dizer sobre o Vi nos Filmes (fatos confirmados pelo dono)
+
+- O Vi nos Filmes fica em **Belo Horizonte (MG)** e faz **cobertura de festivais e eventos de cinema pelo Brasil todo**, como o **Festival de Gramado**, a **Mostra Internacional de Cinema de São Paulo** e o **Festival do Rio**, além de muitos eventos no eixo Rio–São Paulo.
+- **Ônibus** (ClickBus, Buser e similares): o dono viaja de ônibus **só entre Belo Horizonte, São Paulo e Rio de Janeiro**, e vai a muitos eventos nessas três cidades assim. Numa pauta de empresa de ônibus, use isso: "vamos a muitos eventos no Rio, em São Paulo e em BH de ônibus, então uma parceria com vocês faria todo o sentido". Não proponha viagens de ônibus para outros destinos.
+- **Avião** (companhias aéreas, agências, sites de passagens): para **qualquer outro estado** do Brasil, e para o exterior, o dono só viaja de avião. Numa pauta de companhia aérea ou agência, a parceria pode envolver qualquer destino no Brasil ou no mundo, e dá para citar a cobertura de festivais como Gramado.
+- Não cite outros festivais, eventos ou coberturas além desses, a não ser que o dono confirme.
+
+Na cobertura com viagem custeada (tipos 2 e 3), a viagem é de ônibus se o evento for no Rio ou em São Paulo, e de avião para qualquer outro estado ou para o exterior.
+
 ## Primeiro, classifique o evento
 
 | Tipo | Quando | O que a resposta diz |
