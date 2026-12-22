@@ -34,22 +34,24 @@ O dono move para a pasta **Redes Sociais** do Outlook os releases que quer ver c
    git push
    ```
    Se o push for recusado, rode `git pull --rebase` e tente de novo. O GitHub manda os rascunhos para o Telegram logo depois do push.
-8. No resumo final, liste os títulos dos cards criados.
+8. **Rascunho de resposta ao assessor (na mesma rodada):** para cada card criado, crie um rascunho de resposta ao email, seguindo a seção abaixo.
+9. No resumo final, liste os títulos dos cards criados e os rascunhos de resposta (assessor + obra).
 
-Nas rodadas automáticas, não responda a esses emails: a resposta só sai depois que o post estiver no ar (veja abaixo).
+## Rascunho de resposta ao assessor, com espaço para os links das redes
 
-## Resposta ao assessor com os links das redes (quando o dono mandar os links)
 **Antes de escrever, confira as seções "Regras por remetente" (Weber Shandwick, Espaço Z, Sinny) e "Livros de autores brasileiros" de `INSTRUCOES_SITE.md`**: elas prevalecem sobre este arquivo.
 
-Depois de postar, o dono manda na conversa os links do post no Instagram e/ou no Facebook, dizendo de qual release é (ex.: "Exorcista: https://www.instagram.com/p/... https://www.facebook.com/..."). Para cada release:
+O post ainda não está no ar quando você escreve (o dono publica depois de aprovar no Telegram), e você não tem como saber os links. Por isso o rascunho já sai pronto, só com um espaço marcado para o dono colar os links do Instagram e do Facebook antes de enviar.
 
-1. Ache o email na pasta **Redes Sociais** (busca do Outlook com `folderName: "Redes Sociais"`; confira pelo assunto e por `redes_postados.json`). Se houver dúvida sobre qual é o email, pergunte ao dono antes.
-2. Crie um **rascunho** de resposta com `outlook_create_reply_draft` (`messageId` = `id` do email, `bodyType: "html"`). **Nunca envie**: o dono revisa e envia pelo Outlook.
-3. Use a mesma estrutura e as mesmas regras da seção "Resposta ao assessor" de `INSTRUCOES_SITE.md` (o "verde" personalizado para aquele lançamento, os números das redes, sem números inventados, e a variação do texto para quem recebe muitas respostas), trocando o parágrafo 2 por:
+1. Crie o rascunho com `outlook_create_reply_draft` (`messageId` = `id` do email, `bodyType: "html"`). **Nunca envie**: o dono cola os links, revisa e envia pelo Outlook.
+2. Use a mesma estrutura e as mesmas regras da seção "Resposta ao assessor" de `INSTRUCOES_SITE.md` (cumprimento informal e variado, o "verde" personalizado para aquele lançamento, os números das redes, sem números inventados, sem valores, e a variação do texto para quem recebe muitas respostas), trocando o parágrafo 2 por exatamente isto:
    ```html
    <p>Obrigado pelo envio do release! O post já está no ar nas redes do <b>Vi nos Filmes</b>:<br>
-   Instagram: <a href="{link_instagram}">{link_instagram}</a><br>
-   Facebook: <a href="{link_facebook}">{link_facebook}</a></p>
+   Instagram: <b>[COLE AQUI O LINK DO INSTAGRAM]</b><br>
+   Facebook: <b>[COLE AQUI O LINK DO FACEBOOK]</b></p>
    ```
-   Se o dono mandar só um dos links, deixe só a linha dele. Como o post das redes é gratuito, o "verde" deve sugerir um formato a mais (Reel, vídeo, série de stories, campanha) para o mesmo lançamento.
-4. Responda ao dono com a lista dos rascunhos criados (assessor + obra).
+   Pode variar a frase de agradecimento, mas mantenha as duas linhas com os marcadores `[COLE AQUI O LINK DO INSTAGRAM]` e `[COLE AQUI O LINK DO FACEBOOK]` exatamente assim, em negrito, para o dono achar fácil.
+3. Como o post das redes é gratuito, o "verde" deve sugerir um formato a mais (Reel, vídeo, série de stories, campanha) para o mesmo lançamento. Se uma regra por remetente proibir oferecer conteúdo (ex.: Weber Shandwick), o rascunho fica só com o agradecimento e os links.
+4. Não crie rascunho para emails pulados ou para cards que falharam.
+
+Se, em vez disso, o dono mandar os links na conversa, ache o rascunho já criado para aquele release na pasta Rascunhos e troque os marcadores pelos links (com `outlook_update_draft`, cuidando para não apagar o resto do texto); se não houver rascunho, crie um novo já com os links.
