@@ -6,6 +6,8 @@ Ferramentas que o Claude usa para postar releases da pasta SITE do Outlook no si
   python postar_site.py imagem filme "Paper Tiger" 2026   -> testa a capa (salva teste_capa.jpg)
   python postar_site.py imagem arquivo /caminho/foto.jpg  -> (tipos: filme, serie, pessoa, arquivo, url)
   python postar_site.py postar post.json              -> publica e registra o email como postado
+  python postar_site.py fora_listados                 -> emails da pasta Fora de Pauta já respondidos
+  python postar_site.py fora_registrar "<email_id>" "Assunto"  -> marca um email como respondido
 """
 
 import io
@@ -20,6 +22,7 @@ from PIL import Image
 from bot import imagens, wordpress
 
 REGISTRO = Path(__file__).resolve().parent / "site_postados.json"
+FORA = Path(__file__).resolve().parent / "fora_de_pauta.json"
 
 
 def _registro() -> list[dict]:
@@ -91,6 +94,20 @@ def cmd_postar(arquivo: str) -> None:
     print(f"{criado['status'].upper()}: {criado['link']}")
 
 
+def cmd_fora(args: list[str]) -> None:
+    lista = json.loads(FORA.read_text(encoding="utf-8")) if FORA.exists() else []
+    if not args:
+        for e in lista[-60:]:
+            print(f"- {e['email_id']} | {e['data']} | {e['assunto']}")
+        return
+    if any(e["email_id"] == args[0] for e in lista):
+        sys.exit("Esse email já está registrado.")
+    lista.append({"email_id": args[0], "assunto": args[1] if len(args) > 1 else "",
+                  "data": datetime.now().isoformat(timespec="minutes")})
+    FORA.write_text(json.dumps(lista, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("Registrado.")
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -99,6 +116,10 @@ if __name__ == "__main__":
         cmd_postados()
     elif cmd == "imagem" and len(args) >= 2:
         cmd_imagem(args)
+    elif cmd == "fora_listados":
+        cmd_fora([])
+    elif cmd == "fora_registrar" and args:
+        cmd_fora(args)
     elif cmd == "postar" and args:
         cmd_postar(args[0])
     else:
