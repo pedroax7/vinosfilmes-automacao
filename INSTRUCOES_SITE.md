@@ -21,6 +21,7 @@ O dono do site (vinosfilmes.com.br, WordPress) move para a pasta **SITE** do Out
       }
       ```
    d. Rode `python postar_site.py postar post.json` e guarde o link que ele mostra.
+   e. Crie um **rascunho** de resposta ao email com `outlook_create_reply_draft` (`messageId` = o `id` do email, `bodyType: "html"`), usando o modelo da seção "Resposta ao assessor". **Nunca envie**: o dono revisa e envia pelo Outlook. Se o post falhou, não crie rascunho.
 5. Apague `post.json` e `teste_capa.jpg`, se existirem. Salve o registro no GitHub:
    ```
    git add site_postados.json
@@ -28,7 +29,7 @@ O dono do site (vinosfilmes.com.br, WordPress) move para a pasta **SITE** do Out
    git push
    ```
    Se o push for recusado, rode `git pull --rebase` e tente de novo. Não altere outros arquivos.
-6. Termine com a lista dos posts publicados (título + link) e dos emails pulados, com o motivo.
+6. Termine com a lista dos posts publicados (título + link), avisando que os rascunhos de resposta estão na pasta Rascunhos do Outlook, e dos emails pulados, com o motivo.
 
 ## Como escrever o post
 
@@ -58,3 +59,21 @@ A lista é tentada na ordem; a primeira que funcionar vira a capa. Ordem de pref
 3. **Pessoa** (diretor, ator, quando a notícia é sobre alguém ou a obra não está no TMDB): `{"tipo": "pessoa", "busca": "Nome como na Wikipédia em inglês"}`.
 
 Se nada servir, o post sai sem capa: avise no resumo final para o dono colocar uma imagem.
+
+## Resposta ao assessor (rascunho)
+
+Use exatamente este texto, trocando só o que está entre chaves:
+- `{nome}`: primeiro nome de quem enviou o email (campo `sender.name`);
+- `{link}` e `{titulo}`: o link e o título do post publicado;
+- `{obra}`: o assunto do release, por exemplo `"Tigre de Papel"` (com aspas), `a nova temporada de "The Pitt"`, `os projetos do Paulo Henrique`;
+- `{cliente}`: de quem são os próximos lançamentos, por exemplo `da Diamond Films`, `da HBO Max`, `da Universal`, `da plataforma`, `dos seus clientes` (quando a assessoria atende várias empresas).
+
+```html
+<p>Olá, {nome}, tudo bem?</p>
+<p>Obrigado pelo envio do release! A notícia já está no ar no <b>Vi nos Filmes</b>:<br>
+<a href="{link}">{titulo}</a></p>
+<p>Aproveito para contar que também produzimos conteúdo sob demanda para lançamentos. Hoje o Vi nos Filmes fala com <b>mais de 800 mil seguidores</b> nas redes (<b>759 mil no Facebook</b> e <b>60,6 mil no Instagram</b>, @vinosfilmes), e criamos <b>posts, Reels e campanhas em vídeo</b> sob medida para o nosso público de cinéfilos. Se fizer sentido para {obra} ou para os próximos lançamentos {cliente}, me avise que envio uma proposta com formatos e valores.</p>
+<p>Um abraço,<br>
+Pedro Gomes<br>
+Vi nos Filmes · <a href="https://vinosfilmes.com.br">vinosfilmes.com.br</a></p>
+```
