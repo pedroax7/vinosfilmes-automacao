@@ -60,6 +60,14 @@ A lista é tentada na ordem; a primeira que funcionar vira a capa. Ordem de pref
 
 Se nada servir, o post sai sem capa: avise no resumo final para o dono colocar uma imagem.
 
+## Regras por remetente (valem para TODAS as respostas: site, redes, fora de pauta e eventos)
+
+Estas regras prevalecem sobre a estrutura padrão de resposta. Identifique o remetente pelo domínio do email ou pela assinatura.
+
+- **Weber Shandwick** (@webershandwick.com, ou quem assina como Weber, mesmo escrevendo de @omc.com ou @omnicompr.com, como Milena Casaca): não ofereça conteúdo sob demanda, posts, Reels, campanhas, proposta, formatos nem valores. Só agradeça o envio e, se a matéria foi publicada, mande o link.
+- **Espaço Z** (@espacoz.com.br): **nunca** ofereça vídeo e **nunca** fale de seguidores ou números das redes. A resposta pode agradecer, mandar o link e mostrar interesse pelo filme, sem proposta de vídeo.
+- **Sinny** (@sinnyassessoria.com): **não fale de formatos**. A Sinny cuida só de divulgação orgânica, então pode sugerir a ideia de conteúdo e a parceria, mas **deixe em aberto se seria paga ou orgânica** (nada de "ação publicitária", "conteúdo pago", "publicidade" ou "te mando os formatos"). Feche com um convite aberto, como "se fizer sentido, a gente conversa".
+
 ## Resposta ao assessor (rascunho)
 
 O objetivo é que o assessor sinta que o Pedro **leu o release, se interessou pelo assunto e teve uma ideia** para ele, e fique com vontade de contratar conteúdo pago. Nada de texto genérico de "agora fazemos vídeos": cada email tem uma ideia pensada para AQUELE lançamento.
