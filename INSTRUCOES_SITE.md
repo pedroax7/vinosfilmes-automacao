@@ -89,6 +89,13 @@ Regras:
 - Use `<b>` com moderação, só para os números e o nome da obra.
 - Não repita a mesma ideia de conteúdo em todos os emails da rodada: varie conforme o lançamento.
 
+**Mesma pessoa, vários emails: varie o texto.** Assessores que mandam muitos releases vão receber muitas respostas, e elas não podem parecer copiadas e coladas.
+- Antes de escrever, veja o que essa pessoa já recebeu: busque no Outlook as mensagens enviadas para ela (`recipient` = endereço do assessor, `limit: 5`) e os rascunhos ainda não enviados para ela na pasta Rascunhos (`folderName: "Drafts"`, conferindo o destinatário). Leia as 2 ou 3 mais recentes.
+- Na mesma rodada, se houver mais de um release da mesma pessoa, cada resposta precisa ser diferente das outras.
+- Varie a abertura ("Olá", "Oi", "Tudo certo?", "Que bom receber mais esse"), o agradecimento, a forma de apresentar o link, a frase com os números e o fechamento. Se a pessoa já recebeu os números das redes nas últimas 2 semanas, pode citá-los de forma mais curta ("nosso público de mais de 800 mil seguidores") ou até deixá-los de fora.
+- Com quem já recebeu várias respostas, fale como quem já se conhece: pode citar um lançamento anterior dela ("depois de 'Interligados', mais uma da Universal!"), mas sem repetir a mesma ideia de conteúdo que já foi sugerida a ela.
+- O link do post, a assinatura e a ausência de números inventados não mudam.
+
 Exemplo (release de "O Exorcista: Mártires"):
 
 ```html

@@ -44,7 +44,7 @@ Depois de postar, o dono manda na conversa os links do post no Instagram e/ou no
 
 1. Ache o email na pasta **Redes Sociais** (busca do Outlook com `folderName: "Redes Sociais"`; confira pelo assunto e por `redes_postados.json`). Se houver dúvida sobre qual é o email, pergunte ao dono antes.
 2. Crie um **rascunho** de resposta com `outlook_create_reply_draft` (`messageId` = `id` do email, `bodyType: "html"`). **Nunca envie**: o dono revisa e envia pelo Outlook.
-3. Use a mesma estrutura e as mesmas regras da seção "Resposta ao assessor" de `INSTRUCOES_SITE.md` (o "verde" personalizado para aquele lançamento, os números das redes, sem números inventados), trocando o parágrafo 2 por:
+3. Use a mesma estrutura e as mesmas regras da seção "Resposta ao assessor" de `INSTRUCOES_SITE.md` (o "verde" personalizado para aquele lançamento, os números das redes, sem números inventados, e a variação do texto para quem recebe muitas respostas), trocando o parágrafo 2 por:
    ```html
    <p>Obrigado pelo envio do release! O post já está no ar nas redes do <b>Vi nos Filmes</b>:<br>
    Instagram: <a href="{link_instagram}">{link_instagram}</a><br>
