@@ -60,10 +60,15 @@ def enviar_imagem(foto: Image.Image, titulo: str, credito: str | None = None) ->
     return midia["id"]
 
 
+# categorias extras que o Claude pode usar além de Notícias (nome -> id no WordPress)
+CATEGORIAS_EXTRAS = {"cinema": 118, "series": 459}
+
+
 def criar_post(titulo: str, conteudo_html: str, imagem_id: int | None = None,
-               status: str = "publish", resumo: str = "") -> dict:
+               status: str = "publish", resumo: str = "", extras: list[str] | None = None) -> dict:
+    categorias = [CATEGORIA_NOTICIAS] + [CATEGORIAS_EXTRAS[c] for c in (extras or []) if c in CATEGORIAS_EXTRAS]
     dados = {"title": titulo, "content": conteudo_html, "status": status,
-             "categories": [CATEGORIA_NOTICIAS], "excerpt": resumo}
+             "categories": categorias, "excerpt": resumo}
     if imagem_id:
         dados["featured_media"] = imagem_id
     return _req("POST", "/posts", json=dados)

@@ -60,6 +60,9 @@ def cmd_imagem(args: list[str]) -> None:
 
 def cmd_postar(arquivo: str) -> None:
     post = json.loads(Path(arquivo).read_text(encoding="utf-8"))
+    invalidas = set(post.get("categorias") or []) - set(wordpress.CATEGORIAS_EXTRAS)
+    if invalidas:
+        sys.exit(f"Categorias desconhecidas: {invalidas}. Use: {list(wordpress.CATEGORIAS_EXTRAS)}")
     for campo in ("email_id", "titulo", "conteudo"):
         if not post.get(campo):
             sys.exit(f"Falta o campo '{campo}'")
@@ -79,7 +82,8 @@ def cmd_postar(arquivo: str) -> None:
         print("[aviso] post sem imagem de capa")
 
     criado = wordpress.criar_post(post["titulo"], post["conteudo"], imagem_id,
-                                  post.get("status", "publish"), post.get("resumo", ""))
+                                  post.get("status", "publish"), post.get("resumo", ""),
+                                  post.get("categorias"))
     registro = _registro()
     registro.append({"email_id": post["email_id"], "titulo": post["titulo"], "link": criado["link"],
                      "post_id": criado["id"], "data": datetime.now().isoformat(timespec="minutes")})

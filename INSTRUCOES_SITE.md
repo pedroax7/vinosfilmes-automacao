@@ -14,6 +14,7 @@ O dono do site (vinosfilmes.com.br, WordPress) move para a pasta **SITE** do Out
         "email_id": "<internetMessageId do email>",
         "titulo": "Título do post",
         "resumo": "Uma frase que resume a notícia",
+        "categorias": ["cinema"],
         "imagens": [{"tipo": "arquivo", "busca": "/caminho/do/anexo.jpg"},
                     {"tipo": "filme", "busca": "Paper Tiger", "ano": 2026}],
         "conteudo": "<h2>Linha fina</h2>\n\nParágrafo...\n\nhttps://www.youtube.com/watch?v=XXXX\n\nParágrafo..."
@@ -40,6 +41,13 @@ O dono do site (vinosfilmes.com.br, WordPress) move para a pasta **SITE** do Out
 - Reescreva com as suas palavras, em português do Brasil, mantendo todas as informações importantes. Pode manter as citações entre aspas exatamente como vieram.
 - **Use só fatos do release.** Não invente datas, números, nomes ou citações.
 - **Corte:** "Sobre a empresa X", contatos de imprensa, "você está recebendo este email", links de cancelamento, links de Google Drive e WeTransfer.
+
+## Categorias (campo `categorias`)
+
+Todo post entra em **Notícias** automaticamente. Acrescente também:
+- `"cinema"` para filmes (lançamentos, trailers, festivais, cineastas, streaming de filmes);
+- `"series"` para séries e TV;
+- os dois quando a notícia envolve filmes e séries (ex.: um diretor com filme premiado e série em produção).
 
 ## Imagem de capa (campo `imagens`)
 
