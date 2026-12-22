@@ -36,4 +36,19 @@ O dono move para a pasta **Redes Sociais** do Outlook os releases que quer ver c
    Se o push for recusado, rode `git pull --rebase` e tente de novo. O GitHub manda os rascunhos para o Telegram logo depois do push.
 8. No resumo final, liste os títulos dos cards criados.
 
-Não responda a esses emails e não crie rascunho de resposta para eles: as respostas aos assessores são só para os releases da pasta SITE.
+Nas rodadas automáticas, não responda a esses emails: a resposta só sai depois que o post estiver no ar (veja abaixo).
+
+## Resposta ao assessor com os links das redes (quando o dono mandar os links)
+
+Depois de postar, o dono manda na conversa os links do post no Instagram e/ou no Facebook, dizendo de qual release é (ex.: "Exorcista: https://www.instagram.com/p/... https://www.facebook.com/..."). Para cada release:
+
+1. Ache o email na pasta **Redes Sociais** (busca do Outlook com `folderName: "Redes Sociais"`; confira pelo assunto e por `redes_postados.json`). Se houver dúvida sobre qual é o email, pergunte ao dono antes.
+2. Crie um **rascunho** de resposta com `outlook_create_reply_draft` (`messageId` = `id` do email, `bodyType: "html"`). **Nunca envie**: o dono revisa e envia pelo Outlook.
+3. Use a mesma estrutura e as mesmas regras da seção "Resposta ao assessor" de `INSTRUCOES_SITE.md` (o "verde" personalizado para aquele lançamento, os números das redes, sem números inventados), trocando o parágrafo 2 por:
+   ```html
+   <p>Obrigado pelo envio do release! O post já está no ar nas redes do <b>Vi nos Filmes</b>:<br>
+   Instagram: <a href="{link_instagram}">{link_instagram}</a><br>
+   Facebook: <a href="{link_facebook}">{link_facebook}</a></p>
+   ```
+   Se o dono mandar só um dos links, deixe só a linha dele. Como o post das redes é gratuito, o "verde" deve sugerir um formato a mais (Reel, vídeo, série de stories, campanha) para o mesmo lançamento.
+4. Responda ao dono com a lista dos rascunhos criados (assessor + obra).
