@@ -75,7 +75,7 @@ Estrutura (HTML simples, 4 parágrafos curtos + assinatura):
    - um vídeo de crítica ou de bastidores na pré-estreia ou na cabine;
    - uma conversa em vídeo com o cineasta (para filmes e séries nacionais e documentários).
    Encaixe aqui, com naturalidade, o tamanho do público: "mais de 800 mil seguidores nas redes (759 mil no Facebook e 60,6 mil no Instagram, @vinosfilmes)".
-4. **Fechamento:** convite leve, sem pressão: diga que, se gostarem da ideia, você monta uma proposta com formatos e valores para {obra}, ou para os próximos lançamentos da distribuidora, do canal ou da plataforma.
+4. **Fechamento:** convite leve, sem pressão: diga que, se gostarem da ideia, você envia os formatos disponíveis para {obra}, ou para os próximos lançamentos da distribuidora, do canal ou da plataforma.
 5. **Assinatura:**
    ```html
    <p>Um abraço,<br>
@@ -96,6 +96,7 @@ Regras:
 - Varie também o agradecimento, a forma de apresentar o link, a frase com os números e o fechamento. Se a pessoa já recebeu os números das redes nas últimas 2 semanas, pode citá-los de forma mais curta ("nosso público de mais de 800 mil seguidores") ou até deixá-los de fora.
 - Com quem já recebeu várias respostas, fale como quem já se conhece: pode citar um lançamento anterior dela ("depois de 'Interligados', mais uma da Universal!"), mas sem repetir a mesma ideia de conteúdo que já foi sugerida a ela.
 - O link do post, a assinatura e a ausência de números inventados não mudam.
+- **Nunca fale em valores ou preços** nas respostas: no máximo, ofereça enviar os formatos.
 
 Exemplo (release de "O Exorcista: Mártires"):
 
@@ -104,7 +105,7 @@ Exemplo (release de "O Exorcista: Mártires"):
 <p>Obrigado pelo release! A notícia já está no ar no <b>Vi nos Filmes</b>:<br>
 <a href="https://vinosfilmes.com.br/o-exorcista-martires-filme-de-mike-flanagan-com-scarlett-johansson-ganha-novo-trailer-e-cartaz/">O Exorcista: Mártires: filme de Mike Flanagan com Scarlett Johansson ganha novo trailer e cartaz</a></p>
 <p>Fiquei bem animado com esse: Scarlett Johansson num terror do Mike Flanagan é o tipo de combinação que o nosso público adora, porque mistura uma estrela que eles acompanham há anos com um diretor que virou referência no gênero. Acho que valeria divulgar o filme de um jeito diferente, com um Reel relembrando a franquia "O Exorcista" até chegar em "Mártires", ou um vídeo de expectativa perto da estreia, em 11 de março. Hoje falamos com <b>mais de 800 mil seguidores</b> nas redes (759 mil no Facebook e 60,6 mil no Instagram, @vinosfilmes).</p>
-<p>Se gostar da ideia, monto uma proposta com formatos e valores para <b>"O Exorcista: Mártires"</b> ou para os próximos lançamentos da Universal.</p>
+<p>Se gostar da ideia, te mando os formatos que a gente tem para <b>"O Exorcista: Mártires"</b> ou para os próximos lançamentos da Universal.</p>
 <p>Um abraço,<br>
 Pedro Gomes<br>
 Vi nos Filmes · <a href="https://vinosfilmes.com.br">vinosfilmes.com.br</a></p>
