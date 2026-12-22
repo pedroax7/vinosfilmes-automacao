@@ -66,7 +66,7 @@ O objetivo é que o assessor sinta que o Pedro **leu o release, se interessou pe
 
 Estrutura (HTML simples, 4 parágrafos curtos + assinatura):
 
-1. **Cumprimento:** `<p>Olá, {primeiro nome}, tudo bem?</p>`
+1. **Cumprimento:** informal e variado, com o primeiro nome (ex.: `<p>Oi, {primeiro nome}, tudo joia?</p>`). Veja as regras de variação abaixo.
 2. **Agradecimento + link:** agradeça o release e diga que a notícia já está no ar no **Vi nos Filmes**, com o link do post (o título do post como texto do link).
 3. **O "verde" (o coração do email):** em 2 a 4 frases, com tom humano e entusiasmado (sem exagero), mostre que você se importou com o assunto e sugira uma forma de divulgar aquele lançamento nas redes do Vi nos Filmes. Puxe o gancho mais forte do release: o astro ou a estrela, o diretor, a franquia, o gênero, o tema brasileiro, a data de estreia. Proponha uma ideia **concreta** de conteúdo, por exemplo:
    - um Reel relembrando a franquia ou a carreira do diretor até chegar ao novo filme;
@@ -92,7 +92,8 @@ Regras:
 **Mesma pessoa, vários emails: varie o texto.** Assessores que mandam muitos releases vão receber muitas respostas, e elas não podem parecer copiadas e coladas.
 - Antes de escrever, veja o que essa pessoa já recebeu: busque no Outlook as mensagens enviadas para ela (`recipient` = endereço do assessor, `limit: 5`) e os rascunhos ainda não enviados para ela na pasta Rascunhos (`folderName: "Drafts"`, conferindo o destinatário). Leia as 2 ou 3 mais recentes.
 - Na mesma rodada, se houver mais de um release da mesma pessoa, cada resposta precisa ser diferente das outras.
-- Varie a abertura ("Olá", "Oi", "Tudo certo?", "Que bom receber mais esse"), o agradecimento, a forma de apresentar o link, a frase com os números e o fechamento. Se a pessoa já recebeu os números das redes nas últimas 2 semanas, pode citá-los de forma mais curta ("nosso público de mais de 800 mil seguidores") ou até deixá-los de fora.
+- **Cumprimento informal e variado.** O dono prefere um tom leve e próximo, não "Olá, Fulana" toda vez. Alterne entre opções como: "E aí, {nome}, como vai? Tudo bem?", "Oi, {nome}, tudo joia?", "Oi, {nome}! Tudo certo por aí?", "Fala, {nome}, tudo bem?", "{nome}, tudo bom?", "Oi, {nome}, como estão as coisas?", "Opa, {nome}, tudo tranquilo?". Não use o mesmo cumprimento de nenhuma das últimas 3 respostas para aquela pessoa. "Olá" só no primeiro contato com alguém novo, e mesmo assim pode ser "Oi". Assessores que mandam muito (ex.: Milena Casaca, da Weber Shandwick) devem sentir uma conversa contínua, não um formulário.
+- Varie também o agradecimento, a forma de apresentar o link, a frase com os números e o fechamento. Se a pessoa já recebeu os números das redes nas últimas 2 semanas, pode citá-los de forma mais curta ("nosso público de mais de 800 mil seguidores") ou até deixá-los de fora.
 - Com quem já recebeu várias respostas, fale como quem já se conhece: pode citar um lançamento anterior dela ("depois de 'Interligados', mais uma da Universal!"), mas sem repetir a mesma ideia de conteúdo que já foi sugerida a ela.
 - O link do post, a assinatura e a ausência de números inventados não mudam.
 
