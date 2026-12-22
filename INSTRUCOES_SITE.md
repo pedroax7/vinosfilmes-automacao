@@ -62,17 +62,41 @@ Se nada servir, o post sai sem capa: avise no resumo final para o dono colocar u
 
 ## Resposta ao assessor (rascunho)
 
-Use exatamente este texto, trocando só o que está entre chaves:
-- `{nome}`: primeiro nome de quem enviou o email (campo `sender.name`);
-- `{link}` e `{titulo}`: o link e o título do post publicado;
-- `{obra}`: o assunto do release, por exemplo `"Tigre de Papel"` (com aspas), `a nova temporada de "The Pitt"`, `os projetos do Paulo Henrique`;
-- `{cliente}`: de quem são os próximos lançamentos, por exemplo `da Diamond Films`, `da HBO Max`, `da Universal`, `da plataforma`, `dos seus clientes` (quando a assessoria atende várias empresas).
+O objetivo é que o assessor sinta que o Pedro **leu o release, se interessou pelo assunto e teve uma ideia** para ele, e fique com vontade de contratar conteúdo pago. Nada de texto genérico de "agora fazemos vídeos": cada email tem uma ideia pensada para AQUELE lançamento.
+
+Estrutura (HTML simples, 4 parágrafos curtos + assinatura):
+
+1. **Cumprimento:** `<p>Olá, {primeiro nome}, tudo bem?</p>`
+2. **Agradecimento + link:** agradeça o release e diga que a notícia já está no ar no **Vi nos Filmes**, com o link do post (o título do post como texto do link).
+3. **O "verde" (o coração do email):** em 2 a 4 frases, com tom humano e entusiasmado (sem exagero), mostre que você se importou com o assunto e sugira uma forma de divulgar aquele lançamento nas redes do Vi nos Filmes. Puxe o gancho mais forte do release: o astro ou a estrela, o diretor, a franquia, o gênero, o tema brasileiro, a data de estreia. Proponha uma ideia **concreta** de conteúdo, por exemplo:
+   - um Reel relembrando a franquia ou a carreira do diretor até chegar ao novo filme;
+   - um vídeo de reação ao trailer ou de expectativa antes da estreia;
+   - uma série de posts ou stories em contagem regressiva;
+   - um vídeo de crítica ou de bastidores na pré-estreia ou na cabine;
+   - uma conversa em vídeo com o cineasta (para filmes e séries nacionais e documentários).
+   Encaixe aqui, com naturalidade, o tamanho do público: "mais de 800 mil seguidores nas redes (759 mil no Facebook e 60,6 mil no Instagram, @vinosfilmes)".
+4. **Fechamento:** convite leve, sem pressão: diga que, se gostarem da ideia, você monta uma proposta com formatos e valores para {obra}, ou para os próximos lançamentos da distribuidora, do canal ou da plataforma.
+5. **Assinatura:**
+   ```html
+   <p>Um abraço,<br>
+   Pedro Gomes<br>
+   Vi nos Filmes · <a href="https://vinosfilmes.com.br">vinosfilmes.com.br</a></p>
+   ```
+
+Regras:
+- Escreva como o Pedro escreveria para alguém com quem quer construir parceria: primeira pessoa do plural ("nosso público", "a gente"), caloroso, direto, até umas 120 palavras no total.
+- Pode afirmar que o público do Vi nos Filmes é apaixonado por cinema e acompanha de perto os grandes lançamentos, estrelas e franquias. **Não invente números** de engajamento, visualizações ou resultados de campanhas passadas, e não cite parcerias que não existem.
+- Use `<b>` com moderação, só para os números e o nome da obra.
+- Não repita a mesma ideia de conteúdo em todos os emails da rodada: varie conforme o lançamento.
+
+Exemplo (release de "O Exorcista: Mártires"):
 
 ```html
-<p>Olá, {nome}, tudo bem?</p>
-<p>Obrigado pelo envio do release! A notícia já está no ar no <b>Vi nos Filmes</b>:<br>
-<a href="{link}">{titulo}</a></p>
-<p>Aproveito para contar que também produzimos conteúdo sob demanda para lançamentos. Hoje o Vi nos Filmes fala com <b>mais de 800 mil seguidores</b> nas redes (<b>759 mil no Facebook</b> e <b>60,6 mil no Instagram</b>, @vinosfilmes), e criamos <b>posts, Reels e campanhas em vídeo</b> sob medida para o nosso público de cinéfilos. Se fizer sentido para {obra} ou para os próximos lançamentos {cliente}, me avise que envio uma proposta com formatos e valores.</p>
+<p>Olá, Milena, tudo bem?</p>
+<p>Obrigado pelo release! A notícia já está no ar no <b>Vi nos Filmes</b>:<br>
+<a href="https://vinosfilmes.com.br/o-exorcista-martires-filme-de-mike-flanagan-com-scarlett-johansson-ganha-novo-trailer-e-cartaz/">O Exorcista: Mártires: filme de Mike Flanagan com Scarlett Johansson ganha novo trailer e cartaz</a></p>
+<p>Fiquei bem animado com esse: Scarlett Johansson num terror do Mike Flanagan é o tipo de combinação que o nosso público adora, porque mistura uma estrela que eles acompanham há anos com um diretor que virou referência no gênero. Acho que valeria divulgar o filme de um jeito diferente, com um Reel relembrando a franquia "O Exorcista" até chegar em "Mártires", ou um vídeo de expectativa perto da estreia, em 11 de março. Hoje falamos com <b>mais de 800 mil seguidores</b> nas redes (759 mil no Facebook e 60,6 mil no Instagram, @vinosfilmes).</p>
+<p>Se gostar da ideia, monto uma proposta com formatos e valores para <b>"O Exorcista: Mártires"</b> ou para os próximos lançamentos da Universal.</p>
 <p>Um abraço,<br>
 Pedro Gomes<br>
 Vi nos Filmes · <a href="https://vinosfilmes.com.br">vinosfilmes.com.br</a></p>
