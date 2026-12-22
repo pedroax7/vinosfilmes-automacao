@@ -68,6 +68,15 @@ Estas regras prevalecem sobre a estrutura padrão de resposta. Identifique o rem
 - **Espaço Z** (@espacoz.com.br): **nunca** ofereça vídeo e **nunca** fale de seguidores ou números das redes. A resposta pode agradecer, mandar o link e mostrar interesse pelo filme, sem proposta de vídeo.
 - **Sinny** (@sinnyassessoria.com): **não fale de formatos**. A Sinny cuida só de divulgação orgânica, então pode sugerir a ideia de conteúdo e a parceria, mas **deixe em aberto se seria paga ou orgânica** (nada de "ação publicitária", "conteúdo pago", "publicidade" ou "te mando os formatos"). Feche com um convite aberto, como "se fizer sentido, a gente conversa".
 
+## Livros de autores brasileiros (vale para TODAS as pastas)
+
+Livro de autor ou autora **brasileira** só recebe divulgação **publicitária (paga)**, a não ser que a pessoa seja **absurdamente famosa** (nível **Raphael Montes**). Na dúvida, trate como não famosa.
+
+- **Pastas SITE e Redes Sociais:** não publique o post nem crie card. Crie um rascunho de resposta oferecendo a divulgação do livro como **ação publicitária** (destaque no site ou vídeo nas redes, sem valores; ofereça enviar os formatos), registre o email como tratado com `python postar_site.py publicidade_registrar site|redes "<internetMessageId>" "Título do livro"` (e inclua o arquivo de registro no commit) e cite no resumo final, para o dono decidir se quer publicar mesmo assim.
+- **Pastas Fora da Pauta e Eventos:** trate como tipo A (publicidade paga) ou, em evento de lançamento, tipo 4 (em BH) ou 3 (fora de BH). Não peça press kit nem proponha permuta.
+- Autor muito famoso: siga o fluxo normal da pasta.
+- As "Regras por remetente" (Espaço Z, Sinny, Weber Shandwick) continuam valendo: por exemplo, para a Sinny, deixe em aberto se seria pago ou orgânico.
+
 ## Resposta ao assessor (rascunho)
 
 O objetivo é que o assessor sinta que o Pedro **leu o release, se interessou pelo assunto e teve uma ideia** para ele, e fique com vontade de contratar conteúdo pago. Nada de texto genérico de "agora fazemos vídeos": cada email tem uma ideia pensada para AQUELE lançamento.

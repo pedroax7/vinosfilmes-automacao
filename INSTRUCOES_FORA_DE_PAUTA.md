@@ -28,7 +28,7 @@ O dono move para a pasta **Fora de Pauta** do Outlook as pautas que não têm a 
 
 Curta (até umas 120 palavras), cordial e sem tom de rejeição. Segue as mesmas regras de **cumprimento informal e variado** e de **variação de texto para quem recebe muitas respostas** da seção "Resposta ao assessor" de `INSTRUCOES_SITE.md`. **Nunca fale em valores ou preços**: no máximo, ofereça enviar os **formatos** disponíveis.
 
-**Antes de escrever, confira as "Regras por remetente" de `INSTRUCOES_SITE.md`** (Weber Shandwick, Espaço Z, Sinny): elas prevalecem sobre este arquivo.
+**Antes de escrever, confira as seções "Regras por remetente" (Weber Shandwick, Espaço Z, Sinny) e "Livros de autores brasileiros" de `INSTRUCOES_SITE.md`**: elas prevalecem sobre este arquivo.
 
 ### Primeiro, classifique a pauta
 

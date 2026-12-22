@@ -39,7 +39,7 @@ O dono move para a pasta **Redes Sociais** do Outlook os releases que quer ver c
 Nas rodadas automáticas, não responda a esses emails: a resposta só sai depois que o post estiver no ar (veja abaixo).
 
 ## Resposta ao assessor com os links das redes (quando o dono mandar os links)
-**Antes de escrever, confira as "Regras por remetente" de `INSTRUCOES_SITE.md`** (Weber Shandwick, Espaço Z, Sinny): elas prevalecem sobre este arquivo.
+**Antes de escrever, confira as seções "Regras por remetente" (Weber Shandwick, Espaço Z, Sinny) e "Livros de autores brasileiros" de `INSTRUCOES_SITE.md`**: elas prevalecem sobre este arquivo.
 
 Depois de postar, o dono manda na conversa os links do post no Instagram e/ou no Facebook, dizendo de qual release é (ex.: "Exorcista: https://www.instagram.com/p/... https://www.facebook.com/..."). Para cada release:
 

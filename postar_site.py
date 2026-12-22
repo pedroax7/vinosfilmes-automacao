@@ -10,6 +10,7 @@ Ferramentas que o Claude usa para postar releases da pasta SITE do Outlook no si
   python postar_site.py fora_registrar "<email_id>" "Assunto"  -> marca um email como respondido
   python postar_site.py eventos_listados              -> emails da pasta Eventos já respondidos
   python postar_site.py eventos_registrar "<email_id>" "Assunto"
+  python postar_site.py publicidade_registrar site|redes "<email_id>" "Título"  -> livro só publicitário: marca como tratado sem publicar
 """
 
 import io
@@ -111,6 +112,20 @@ def cmd_fora(args: list[str], arquivo: Path = FORA) -> None:
     print("Registrado.")
 
 
+def cmd_publicidade(args: list[str]) -> None:
+    """Registra um email tratado como só publicitário (ex.: livro de autor brasileiro), sem publicar."""
+    if len(args) < 2 or args[0] not in ("site", "redes"):
+        sys.exit('Uso: python postar_site.py publicidade_registrar site|redes "<email_id>" "Título"')
+    arquivo = REGISTRO if args[0] == "site" else Path(__file__).resolve().parent / "redes_postados.json"
+    lista = json.loads(arquivo.read_text(encoding="utf-8")) if arquivo.exists() else []
+    if any(e["email_id"] == args[1] for e in lista):
+        sys.exit("Esse email já está registrado.")
+    lista.append({"email_id": args[1], "titulo": "[publicidade] " + (args[2] if len(args) > 2 else ""),
+                  "link": "", "data": datetime.now().isoformat(timespec="minutes")})
+    arquivo.write_text(json.dumps(lista, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("Registrado como só publicitário (não publicado).")
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -127,6 +142,8 @@ if __name__ == "__main__":
         cmd_fora([], EVENTOS)
     elif cmd == "eventos_registrar" and args:
         cmd_fora(args, EVENTOS)
+    elif cmd == "publicidade_registrar":
+        cmd_publicidade(args)
     elif cmd == "postar" and args:
         cmd_postar(args[0])
     else:
