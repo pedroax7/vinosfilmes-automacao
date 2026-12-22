@@ -19,16 +19,31 @@ O dono move para a pasta **Fora de Pauta** do Outlook as pautas que não têm a 
 
 ## Como escrever a resposta
 
-Curta (até umas 110 palavras), cordial e sem tom de rejeição. Segue as mesmas regras de **cumprimento informal e variado** e de **variação de texto para quem recebe muitas respostas** da seção "Resposta ao assessor" de `INSTRUCOES_SITE.md`.
+Curta (até umas 120 palavras), cordial e sem tom de rejeição. Segue as mesmas regras de **cumprimento informal e variado** e de **variação de texto para quem recebe muitas respostas** da seção "Resposta ao assessor" de `INSTRUCOES_SITE.md`. **Nunca fale em valores ou preços**: no máximo, ofereça enviar os **formatos** disponíveis.
 
-Estrutura:
+### Primeiro, classifique a pauta
+
+| Tipo | Exemplos | O que oferecer |
+|---|---|---|
+| **A. Produto barato sem ligação com cinema/cultura pop** | porta-copos, cosmético, snack, acessório comum | Divulgação **paga** (publicidade) |
+| **B. Produto caro** | geladeira, TV, moto, celular, eletrodoméstico | **Permuta**: recebemos o produto e fazemos a divulgação |
+| **C. Serviço de viagem e experiência** | agência de viagem, companhia aérea, hotel, resort, cruzeiro | **Permuta em forma de parceria**: eles organizam a viagem ou a experiência e nós divulgamos a viagem e a marca |
+| **D. Produto de cultura pop** | colecionáveis, itens temáticos de filmes, séries, games, animes, livros e HQs | **Press kit físico pelo correio** em troca da divulgação, casando o produto com o nosso conteúdo |
+| **E. Outros** (não é produto: evento genérico, empresa, serviço comum) | lançamento de app, evento corporativo, banco | Publicidade paga, como no tipo A |
+
+Na dúvida entre A e B, pense: o produto custa mais ou menos o valor de uma campanha (centenas de reais ou mais)? Então é B. Na dúvida entre D e os outros, pergunte: dá para fazer um conteúdo de cinema, série ou cultura pop com ele de forma natural? Então é D.
+
+### Estrutura
+
 1. Cumprimento informal com o primeiro nome.
-2. Agradeça o envio e diga, com delicadeza, que a pauta foi analisada, mas não se encaixa no conteúdo orgânico do Vi nos Filmes, que é focado em cinema, séries e cultura pop. Cite a marca ou o produto para mostrar que leu.
-3. Abra a porta para publicidade, com duas opções:
-   - **no site**, com a marca ou o produto em **formato de destaque** (publieditorial);
-   - **nas redes sociais**, em **formato de vídeo**, conversando com o nosso público.
-   Se fizer sentido, encaixe o tamanho do público: mais de 800 mil seguidores nas redes (759 mil no Facebook e 60,6 mil no Instagram, @vinosfilmes). Se houver um gancho natural entre o produto e o cinema (ex.: uma geladeira e "a pipoca da sessão de cinema em casa"), use-o em uma frase para mostrar como a campanha poderia ficar; se não houver, não force.
-4. Convite leve: se tiverem interesse, você envia uma proposta com formatos e valores.
+2. Agradeça e mostre que leu (cite a marca ou o produto).
+3. O parágrafo da proposta, conforme o tipo:
+   - **A e E:** diga que a pauta não se encaixa no conteúdo orgânico do Vi nos Filmes (focado em cinema, séries e cultura pop), mas que você topa divulgar o produto ou a marca **como publicidade**: um conteúdo em **formato de destaque no site** ou um **vídeo nas redes sociais**. Deixe claro, com delicadeza, que esse tipo de divulgação é uma ação publicitária, e não só o envio do produto.
+   - **B:** diga que adoraria apresentar o produto ao público e proponha uma **permuta**: eles enviam o produto e você faz a divulgação (vídeo nas redes e/ou destaque no site). Se houver um gancho com cinema, use-o (ex.: geladeira + "a sessão de cinema em casa com pipoca e refrigerante gelado").
+   - **C:** proponha uma **parceria**: eles organizam a viagem ou a experiência e você registra e divulga tudo nas redes e no site, mostrando a marca. Se houver gancho (destino de filmagem, festival de cinema, parque temático), use-o.
+   - **D:** mostre empolgação com o produto e diga que ele combina com o público. Proponha **casar o produto com o nosso conteúdo** (ex.: um colecionável aparecendo num vídeo sobre o filme ou a série dele) e peça o envio de um **press kit físico pelo correio**, em troca da divulgação. Diga que passa o endereço de envio se toparem (não escreva endereço no email).
+   Quando fizer sentido, encaixe o tamanho do público: mais de 800 mil seguidores nas redes (759 mil no Facebook e 60,6 mil no Instagram, @vinosfilmes).
+4. Convite leve para seguir a conversa (ex.: "se fizer sentido, me avisa que te mando os formatos" ou "se topar, te passo o endereço").
 5. Assinatura:
    ```html
    <p>Um abraço,<br>
@@ -38,14 +53,9 @@ Estrutura:
 
 Não invente números de alcance ou engajamento além dos seguidores, nem campanhas que não existem.
 
-Exemplo (pauta de uma geladeira):
+### Exemplos (só o parágrafo da proposta)
 
-```html
-<p>Oi, Ricardo, tudo joia?</p>
-<p>Obrigado por pensar na gente! Analisamos a pauta da nova geladeira da Marca X com carinho, mas ela não se encaixa no conteúdo orgânico do Vi nos Filmes, que é todo focado em cinema, séries e cultura pop.</p>
-<p>Agora, se fizer sentido para a marca, dá para pensar numa ação de publicidade: um conteúdo em <b>formato de destaque no site</b> ou um <b>vídeo nas nossas redes</b>, que somam <b>mais de 800 mil seguidores</b>. Uma ideia seria ligar o produto à experiência de ver um filme em casa, com aquela pipoca e o refrigerante gelado.</p>
-<p>Se tiver interesse, me avisa que envio uma proposta com formatos e valores.</p>
-<p>Um abraço,<br>
-Pedro Gomes<br>
-Vi nos Filmes · <a href="https://vinosfilmes.com.br">vinosfilmes.com.br</a></p>
-```
+- **A (porta-copos):** "A pauta não se encaixa no nosso conteúdo orgânico, que é todo de cinema, séries e cultura pop, mas a gente topa divulgar os porta-copos da Marca X como uma ação de publicidade: pode ser um conteúdo em formato de destaque no site ou um vídeo nas nossas redes, que somam mais de 800 mil seguidores. Só para alinhar: nesse caso a divulgação é publicitária, não apenas o envio do produto."
+- **B (geladeira):** "Adoraríamos apresentar a nova geladeira da Marca X para o nosso público! Que tal uma permuta? Vocês enviam o produto e a gente faz um vídeo nas redes, ligando a geladeira à experiência de ver um filme em casa, com pipoca e refrigerante gelado, além de um destaque no site."
+- **C (companhia aérea):** "Que tal uma parceria? Vocês organizam a viagem e a gente registra tudo, do embarque ao destino, com vídeos nas redes e um destaque no site mostrando a experiência com a Companhia Y. Se o destino tiver algum festival ou locação de filme famosa, melhor ainda."
+- **D (colecionável de série):** "Esse colecionável é a cara do nosso público! Dá para casar com o nosso conteúdo, por exemplo, num vídeo sobre a nova temporada da série. Se toparem enviar um press kit físico pelo correio, a gente faz a divulgação, é só me avisar que passo o endereço."
