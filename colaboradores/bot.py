@@ -65,10 +65,10 @@ def receber_pedido(pedidos: list[dict], msg: dict) -> None:
     pedidos.append(pedido)
     if foto:
         aviso = ("📥 Print recebido! Antes de virar post, vou conferir se a notícia é verdadeira em fontes "
-                 "confiáveis. Te mando aqui o resultado (normalmente na próxima rodada do Claude).")
+                 "confiáveis. Te mando aqui o resultado (em até 1 hora, entre 8h e 1h).")
     else:
         aviso = ("📥 Recebido! Vou preparar a arte e a legenda e te mando aqui assim que ficarem prontas "
-                 "(normalmente na próxima rodada do Claude).")
+                 "(em até 1 hora, entre 8h e 1h).")
     telegram.mensagem(aviso, para=chat)
     if not na_conversa_principal:
         tipo = "um print" if foto else "uma notícia"

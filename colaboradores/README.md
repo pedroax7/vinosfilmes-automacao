@@ -6,7 +6,7 @@ Separada dos posts diários. Aqui você ou um colaborador mandam uma notícia pa
 
 1. Alguém manda a notícia para o bot (no grupo ou no privado do bot).
 2. O bot responde "📥 Recebido!" e guarda o pedido na fila (`fila.json`).
-3. Na rodada do Claude, o pedido vira post. **Prints são conferidos antes** em sites confiáveis.
+3. O Claude confere a fila **de hora em hora, das 8h à 1h** (horário de Brasília), e o pedido vira post. **Prints são conferidos antes** em sites confiáveis.
 4. O post pronto chega no Telegram, marcado "📥 Enviada por …". Se o Claude não confirmar a notícia, o bot responde "🔎 Não vou fazer o post desta notícia" com o motivo.
 5. Pedido que ficar 3 dias sem resposta expira, e o bot avisa.
 

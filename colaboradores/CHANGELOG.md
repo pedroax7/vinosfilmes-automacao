@@ -1,5 +1,9 @@
 # Versões do bot de colaboradores
 
+## v2.1 · 23/12/2026
+- Tarefa agendada própria: o Claude confere a fila **de hora em hora, das 8h à 1h**, numa sessão separada dos posts diários.
+- A tarefa da manhã agora também atualiza a aba `diarios/` (histórico, agenda e melhorias).
+
 ## v2.0 · 23/12/2026
 - Virou uma **aba separada** dos posts diários: pasta `colaboradores/` com código, fila, prints, rascunhos, instruções e documentação próprios.
 - A fila saiu do `estado.json` e foi para `colaboradores/fila.json` (pedidos antigos migram sozinhos).
