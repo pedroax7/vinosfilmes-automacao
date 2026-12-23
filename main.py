@@ -17,6 +17,10 @@ COLABORADORES (segredo TELEGRAM_COLABORADORES no GitHub, chat ids separados por 
 mandam o link de uma notícia para o bot. O pedido entra numa fila, o Claude transforma em
 post na próxima rodada dele e o bot devolve a arte + legenda para o colaborador (e manda o
 rascunho para você também, com os botões de sempre).
+
+GRUPO: se TELEGRAM_CHAT_ID for o id de um grupo (número negativo), tudo acontece nele. Quem
+mandar um link no grupo cria um pedido, e o post pronto chega uma vez só, no próprio grupo.
+No grupo, o bot precisa ver as mensagens: no @BotFather, /setprivacy -> Disable.
 """
 
 import os
@@ -41,7 +45,10 @@ def receber_pedido(estado: dict, msg: dict, texto: str) -> None:
     from bot import telegram
 
     chat = str(msg["chat"]["id"])
+    na_conversa_principal = chat == telegram.chat_id()  # seu privado ou o grupo
     links = re.findall(r"https?://\S+", texto)
+    if na_conversa_principal and not links:
+        return  # no grupo, só links viram pedido; o resto é conversa normal
     if not links and len(texto) < 40:
         telegram.mensagem(
             "Me mande o link da notícia (ou o texto dela) que eu preparo a arte e a legenda para postar. 🎬",
@@ -64,7 +71,8 @@ def receber_pedido(estado: dict, msg: dict, texto: str) -> None:
         "(normalmente na próxima rodada da manhã).",
         para=chat,
     )
-    telegram.mensagem(f"📥 {nome} mandou uma notícia para virar post:\n{texto[:500]}")
+    if not na_conversa_principal:
+        telegram.mensagem(f"📥 {nome} mandou uma notícia para virar post:\n{texto[:500]}")
 
 
 def expirar_pedidos(estado: dict) -> None:
@@ -75,7 +83,8 @@ def expirar_pedidos(estado: dict) -> None:
         if p["status"] == "pendente" and p["criado_em"] < limite:
             p["status"] = "expirado"
             aviso = f"😕 Não consegui transformar esta notícia em post:\n{p['texto'][:300]}"
-            telegram.mensagem(aviso, para=p["chat"])
+            if p["chat"] != telegram.chat_id():
+                telegram.mensagem(aviso, para=p["chat"])
             telegram.mensagem(f"{aviso}\n(enviada por {p['nome']})")
 
 
@@ -113,14 +122,14 @@ def entregar_ao_colaborador(estado: dict, r: dict, legenda: str) -> None:
 
     pedido = next((p for p in estado["pedidos"] if p["id"] == r["pedido"]), None)
     chat = (pedido or {}).get("chat") or r.get("colaborador_chat")
-    if not chat:
-        return
+    if pedido:
+        pedido["status"] = "atendido"
+    if not chat or chat == telegram.chat_id():
+        return  # pedido feito no grupo (ou no seu privado): o rascunho já chegou lá
     telegram.enviar_pronto(
         chat, est.imagem_do_rascunho(r), legenda,
         "✅ Post pronto! Segure a imagem para salvar e copie a legenda da próxima mensagem.",
     )
-    if pedido:
-        pedido["status"] = "atendido"
 
 
 def publicar(estado: dict, rascunho: dict) -> None:
@@ -174,6 +183,8 @@ def processar_telegram(estado: dict) -> None:
                         estado["legendas_editadas"][id_r] = texto
                         telegram.mensagem("✏️ Legenda atualizada. Agora é só tocar em ✅ Publicar na mensagem original.")
                         break
+            elif texto or msg.get("caption"):
+                receber_pedido(estado, msg, texto or msg["caption"].strip())
             continue
 
         if "callback_query" in upd:

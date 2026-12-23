@@ -26,6 +26,18 @@ Outras coisas que você pode fazer:
 
 Rascunhos com mais de 7 dias são apagados automaticamente.
 
+### Grupo com colaboradores (recomendado)
+
+Em vez de cada um falar com o bot no privado, dá para usar um grupo com você, o colaborador e o bot. Tudo chega uma vez só, no grupo, e vocês dois veem.
+
+1. Crie o grupo no Telegram com você e o colaborador.
+2. No **@BotFather**, mande `/setprivacy`, escolha o bot e toque em **Disable** (assim o bot consegue ler os links mandados no grupo).
+3. Adicione o bot ao grupo (se ele já estava lá, tire e adicione de novo depois do passo 2).
+4. Mande `/start` no grupo. O bot responde com o chat id do grupo (um número negativo, como `-1001234567890`).
+5. No GitHub, troque o segredo **`TELEGRAM_CHAT_ID`** por esse número. O `TELEGRAM_COLABORADORES` não é necessário no grupo.
+
+A partir daí, os 5 rascunhos diários chegam no grupo, e qualquer link mandado no grupo vira pedido de post. Mensagens sem link são conversa normal, e o bot ignora. Os dois podem tocar nos botões e editar a legenda.
+
 ### Colaboradores mandando notícias
 
 Um colaborador pode mandar links de notícias para o bot, que devolve a arte e a legenda prontas, no mesmo layout dos posts diários.
