@@ -116,6 +116,7 @@ def cmd_gerar(arquivo: str) -> None:
             "motivo": post.get("motivo", ""),
             "formato": post.get("formato", "card"),
             "sugestao_foto": post.get("sugestao_foto", ""),
+            "aviso": post.get("aviso", ""),
         }
         if pedido:
             rascunho |= {"pedido": pedido["id"], "colaborador_chat": pedido["chat"], "colaborador_nome": pedido["nome"]}

@@ -1,5 +1,11 @@
 # Versões do bot de colaboradores
 
+## v2.2 · 23/12/2026
+- Notícia que não deu para confirmar **vira post do mesmo jeito**, com o aviso "⚠️ Não consegui confirmar a veracidade…" no Telegram (fora da legenda).
+- Link que não abre não é mais motivo para recusar: o Claude procura em outro site ou usa o texto da mensagem.
+- Liberados na rede do Claude: ingresso.com, Omelete, AdoroCinema, CinePOP, Jovem Nerd, g1, Papelpop, Legião dos Heróis, Screen Rant, Empire e Rotten Tomatoes.
+- Recusa só para notícia comprovadamente falsa, mensagem sem informação ou assunto fora de cinema e séries.
+
 ## v2.1 · 23/12/2026
 - Tarefa agendada própria: o Claude confere a fila **de hora em hora, das 8h à 1h**, numa sessão separada dos posts diários.
 - A tarefa da manhã agora também atualiza a aba `diarios/` (histórico, agenda e melhorias).

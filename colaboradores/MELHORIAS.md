@@ -5,6 +5,8 @@
 - [ ] **Testar no Telegram de verdade.** Até agora tudo foi testado só com o Telegram simulado.
 
 ## Pode melhorar
+- **Sites bloqueados na rede do Claude:** só abrem os sites da lista liberada no ambiente. Se um link de outro site não abrir, o post sai com aviso; para liberar mais sites, peça ao Claude (o dono aprova num cartão). O ign.com não pode ser liberado por esse caminho.
+- **O GitHub atrasa as rodadas do bot:** o workflow pede 15 em 15 minutos, mas na prática sai de 45 em 45 ou mais, então o "Recebido!" pode demorar. Dá para rodar à mão em Actions → Run workflow.
 - **Resposta mais rápida:** hoje o Claude confere a fila de hora em hora (tarefa agendada "Vinos Filmes: pedidos dos colaboradores"). Para sair em minutos, o bot precisaria de uma IA própria (chave da API do Claude, paga por uso).
 - Cada rodada de hora em hora gasta um pouco do limite do Pro mesmo sem pedidos. Se pesar, dá para espaçar (ex.: de 2 em 2 horas).
 - **Bot separado no Telegram:** dá para ter um bot só para colaboradores, com outro token criado no @BotFather.

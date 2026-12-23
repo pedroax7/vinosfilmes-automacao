@@ -97,7 +97,8 @@ def entregar(pedidos: list[dict], r: dict, legenda: str) -> None:
         return  # pedido feito no grupo (ou no seu privado): o rascunho já chegou lá
     telegram.enviar_pronto(
         chat, est.imagem_do_rascunho(r), legenda,
-        "✅ Post pronto! Segure a imagem para salvar e copie a legenda da próxima mensagem.",
+        (f"⚠️ {r['aviso']}\n\n" if r.get("aviso") else "")
+        + "✅ Post pronto! Segure a imagem para salvar e copie a legenda da próxima mensagem.",
     )
 
 

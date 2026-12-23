@@ -40,7 +40,8 @@ def enviar_novos(estado: dict, pedidos: list[dict], reenviar: bool = False) -> N
             continue
         primeira_vez = id_r not in estado["enviados"]
         cabecalho = (
-            (f"📥 Enviada por {r['colaborador_nome']}\n" if r.get("colaborador_nome") else "")
+            (f"⚠️ {r['aviso']}\n\n" if r.get("aviso") else "")
+            + (f"📥 Enviada por {r['colaborador_nome']}\n" if r.get("colaborador_nome") else "")
             + f"📰 {r['chapeu']} · Fonte: {r['fonte']}\n{r['titulo_original']}\n{r['link']}"
             + (f"\n\nPor que escolhi: {r['motivo']}" if r.get("motivo") else "")
             + (f"\n\n📸 Foto em destaque. Se achar uma foto melhor: {r['sugestao_foto']}"
