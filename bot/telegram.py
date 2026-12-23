@@ -58,6 +58,14 @@ def enviar_pronto(para: str, imagem: Path, legenda: str, cabecalho: str) -> None
     _chamar("sendMessage", data={"chat_id": para, "text": legenda[:4000]})
 
 
+def baixar_arquivo(file_id: str) -> bytes:
+    """Baixa uma foto/arquivo que alguém mandou para o bot."""
+    caminho = _chamar("getFile", data={"file_id": file_id})["file_path"]
+    r = requests.get(f"https://api.telegram.org/file/bot{os.environ['TELEGRAM_BOT_TOKEN']}/{caminho}", timeout=60)
+    r.raise_for_status()
+    return r.content
+
+
 def buscar_atualizacoes(offset: int) -> list[dict]:
     return _chamar("getUpdates", data={"offset": offset, "timeout": 0})
 

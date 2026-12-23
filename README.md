@@ -36,7 +36,7 @@ Em vez de cada um falar com o bot no privado, dá para usar um grupo com você, 
 4. Mande `/start` no grupo. O bot responde com o chat id do grupo (um número negativo, como `-1001234567890`).
 5. No GitHub, troque o segredo **`TELEGRAM_CHAT_ID`** por esse número. O `TELEGRAM_COLABORADORES` não é necessário no grupo.
 
-A partir daí, os 5 rascunhos diários chegam no grupo, e qualquer link mandado no grupo vira pedido de post. Mensagens sem link são conversa normal, e o bot ignora. Os dois podem tocar nos botões e editar a legenda.
+A partir daí, os 5 rascunhos diários chegam no grupo, e qualquer link ou print mandado no grupo vira pedido de post. Mensagens só de texto são conversa normal, e o bot ignora. Os dois podem tocar nos botões e editar a legenda.
 
 ### Colaboradores mandando notícias
 
@@ -48,6 +48,8 @@ Um colaborador pode mandar links de notícias para o bot, que devolve a arte e a
 4. Na próxima rodada do Claude (de manhã), a notícia vira post. O colaborador recebe a arte e a legenda, e você recebe o rascunho com os botões de sempre, marcado "📥 Enviada por …".
 
 Se em 3 dias não der para fazer o post (link quebrado, assunto fora de cinema), o bot avisa os dois.
+
+**Prints:** também dá para mandar um print (foto ou imagem) da notícia, no grupo ou no privado. Nesse caso o Claude primeiro confere se a notícia é verdadeira em sites confiáveis. Se confirmar, faz o post usando o site confiável como fonte. Se não confirmar, o bot responde "🔎 Não vou fazer o post desta notícia" com o motivo.
 
 ---
 
