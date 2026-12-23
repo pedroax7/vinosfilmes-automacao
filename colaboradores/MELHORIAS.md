@@ -9,3 +9,5 @@
 - Cada rodada de hora em hora gasta um pouco do limite do Pro mesmo sem pedidos. Se pesar, dá para espaçar (ex.: de 2 em 2 horas).
 - **Bot separado no Telegram:** dá para ter um bot só para colaboradores, com outro token criado no @BotFather.
 - O bot verifica o Telegram a cada 15 minutos (GitHub Actions), então até o "Recebido!" pode levar alguns minutos.
+
+- 23/12/2026: www.ingresso.com está bloqueado na rede da sessão do Claude, então prints de matérias do ingresso.com não podem ser conferidos direto na fonte. Liberar esse host no ambiente (ou pedir aos colaboradores que mandem o link em vez do print) evita recusas desnecessárias.
