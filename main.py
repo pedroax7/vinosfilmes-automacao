@@ -12,13 +12,71 @@ Comandos no Telegram:
   /start      -> mostra o seu "chat id" (usado na configuração)
   /pendentes  -> reenvia os rascunhos que ainda esperam resposta
 Para EDITAR a legenda: use "Responder" na mensagem da legenda e mande o texto novo.
+
+COLABORADORES (segredo TELEGRAM_COLABORADORES no GitHub, chat ids separados por vírgula):
+mandam o link de uma notícia para o bot. O pedido entra numa fila, o Claude transforma em
+post na próxima rodada dele e o bot devolve a arte + legenda para o colaborador (e manda o
+rascunho para você também, com os botões de sempre).
 """
 
 import os
+import re
+import time
 import traceback
+import uuid
 from datetime import datetime
 
 from bot import estado as est
+
+
+DIAS_PARA_EXPIRAR_PEDIDO = 3
+
+
+def colaboradores() -> set[str]:
+    return {c.strip() for c in os.environ.get("TELEGRAM_COLABORADORES", "").split(",") if c.strip()}
+
+
+def receber_pedido(estado: dict, msg: dict, texto: str) -> None:
+    """Um colaborador mandou uma notícia: guarda na fila para o Claude."""
+    from bot import telegram
+
+    chat = str(msg["chat"]["id"])
+    links = re.findall(r"https?://\S+", texto)
+    if not links and len(texto) < 40:
+        telegram.mensagem(
+            "Me mande o link da notícia (ou o texto dela) que eu preparo a arte e a legenda para postar. 🎬",
+            para=chat,
+        )
+        return
+    remetente = msg.get("from", {})
+    nome = " ".join(filter(None, [remetente.get("first_name"), remetente.get("last_name")])) or chat
+    estado["pedidos"].append({
+        "id": uuid.uuid4().hex[:8],
+        "chat": chat,
+        "nome": nome,
+        "texto": texto[:3000],
+        "link": links[0] if links else "",
+        "criado_em": time.time(),
+        "status": "pendente",
+    })
+    telegram.mensagem(
+        "📥 Recebido! Vou preparar a arte e a legenda e te mando aqui assim que ficarem prontas "
+        "(normalmente na próxima rodada da manhã).",
+        para=chat,
+    )
+    telegram.mensagem(f"📥 {nome} mandou uma notícia para virar post:\n{texto[:500]}")
+
+
+def expirar_pedidos(estado: dict) -> None:
+    from bot import telegram
+
+    limite = time.time() - DIAS_PARA_EXPIRAR_PEDIDO * 24 * 3600
+    for p in estado["pedidos"]:
+        if p["status"] == "pendente" and p["criado_em"] < limite:
+            p["status"] = "expirado"
+            aviso = f"😕 Não consegui transformar esta notícia em post:\n{p['texto'][:300]}"
+            telegram.mensagem(aviso, para=p["chat"])
+            telegram.mensagem(f"{aviso}\n(enviada por {p['nome']})")
 
 
 def modo_manual() -> bool:
@@ -34,8 +92,10 @@ def enviar_novos(estado: dict, reenviar: bool = False) -> None:
             continue
         if id_r in estado["enviados"] and not reenviar:
             continue
+        primeira_vez = id_r not in estado["enviados"]
         cabecalho = (
-            f"📰 {r['chapeu']} · Fonte: {r['fonte']}\n{r['titulo_original']}\n{r['link']}"
+            (f"📥 Enviada por {r['colaborador_nome']}\n" if r.get("colaborador_nome") else "")
+            + f"📰 {r['chapeu']} · Fonte: {r['fonte']}\n{r['titulo_original']}\n{r['link']}"
             + (f"\n\nPor que escolhi: {r['motivo']}" if r.get("motivo") else "")
             + (f"\n\n📸 Foto em destaque. Se achar uma foto melhor: {r['sugestao_foto']}"
                if r.get("formato") == "destaque" and r.get("sugestao_foto") else "")
@@ -44,6 +104,23 @@ def enviar_novos(estado: dict, reenviar: bool = False) -> None:
         estado["enviados"][id_r] = telegram.enviar_rascunho(
             id_r, est.imagem_do_rascunho(r), legenda, cabecalho, manual=modo_manual()
         )
+        if r.get("pedido") and primeira_vez:
+            entregar_ao_colaborador(estado, r, legenda)
+
+
+def entregar_ao_colaborador(estado: dict, r: dict, legenda: str) -> None:
+    from bot import telegram
+
+    pedido = next((p for p in estado["pedidos"] if p["id"] == r["pedido"]), None)
+    chat = (pedido or {}).get("chat") or r.get("colaborador_chat")
+    if not chat:
+        return
+    telegram.enviar_pronto(
+        chat, est.imagem_do_rascunho(r), legenda,
+        "✅ Post pronto! Segure a imagem para salvar e copie a legenda da próxima mensagem.",
+    )
+    if pedido:
+        pedido["status"] = "atendido"
 
 
 def publicar(estado: dict, rascunho: dict) -> None:
@@ -76,10 +153,18 @@ def processar_telegram(estado: dict) -> None:
             chat = str(msg["chat"]["id"])
             texto = (msg.get("text") or "").strip()
             if texto.startswith("/start"):
-                telegram.mensagem(f"Oi! O seu chat id é: {chat}\nColoque esse número no GitHub como TELEGRAM_CHAT_ID.", para=chat)
+                telegram.mensagem(
+                    f"Oi! O seu chat id é: {chat}\n"
+                    "Dono da página: coloque esse número no GitHub como TELEGRAM_CHAT_ID.\n"
+                    "Colaborador: passe esse número para o dono da página te liberar.",
+                    para=chat,
+                )
+                continue
+            if chat in colaboradores() and chat != meu_chat:
+                receber_pedido(estado, msg, texto or (msg.get("caption") or "").strip())
                 continue
             if chat != meu_chat:
-                continue  # ignora qualquer pessoa que não seja você
+                continue  # ignora qualquer pessoa que não seja você ou um colaborador
             if texto.startswith("/pendentes"):
                 enviar_novos(estado, reenviar=True)
             elif msg.get("reply_to_message") and texto:
@@ -135,6 +220,7 @@ def rodar() -> None:
             return
         processar_telegram(estado)
         enviar_novos(estado)
+        expirar_pedidos(estado)
         est.apagar_velhos()
     except Exception:
         erro = traceback.format_exc()

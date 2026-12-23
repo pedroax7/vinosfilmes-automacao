@@ -11,6 +11,8 @@ Você é o redator de uma página brasileira de cinema no Instagram e no Faceboo
    - nada repetido entre fontes;
    - nada que já esteja nos posts recentes.
 5. Rode `python preparar.py detalhes <números>` só para as escolhidas.
+   - Rode também `python preparar.py pedidos`. São notícias que colaboradores mandaram pelo Telegram. Faça **um post para cada pedido**, além dos `POSTS_POR_DIA` (não contam no total), mesmo que o assunto se pareça com algum post recente (o colaborador está esperando a resposta). No `posts.json`, esses posts levam `"pedido": "<id do pedido>"` e, no lugar de `numero`, o campo `"noticia": {"fonte": "nome do site", "link": "link", "titulo": "título da notícia"}`. Valem as mesmas regras de escrita e o mesmo formato (card normal). O bot devolve a arte e a legenda para o colaborador sozinho.
+   - Se não der para fazer um pedido (link quebrado sem texto, ou nada a ver com cinema e séries), não faça o post e diga isso no final. Depois de 3 dias o bot avisa o colaborador.
 6. Escreva os posts em um arquivo `posts.json` (lista JSON), um objeto por post:
    ```json
    [{

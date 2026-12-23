@@ -21,6 +21,7 @@ PADRAO = {
     "status": {},             # id -> publicado / descartado / erro
     "legendas_editadas": {},  # id -> legenda nova que você mandou
     "publicados": [],         # histórico
+    "pedidos": [],            # notícias mandadas por colaboradores (fila para o Claude)
 }
 
 
@@ -33,6 +34,9 @@ def carregar() -> dict:
 
 def salvar(estado: dict) -> None:
     estado["publicados"] = estado["publicados"][-300:]
+    pendentes = [p for p in estado["pedidos"] if p.get("status") == "pendente"]
+    resolvidos = [p for p in estado["pedidos"] if p.get("status") != "pendente"]
+    estado["pedidos"] = resolvidos[-50:] + pendentes
     existentes = {r["id"] for r in listar_rascunhos()}
     for chave in ("enviados", "status", "legendas_editadas"):
         estado[chave] = {k: v for k, v in estado[chave].items() if k in existentes}

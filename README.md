@@ -26,6 +26,17 @@ Outras coisas que você pode fazer:
 
 Rascunhos com mais de 7 dias são apagados automaticamente.
 
+### Colaboradores mandando notícias
+
+Um colaborador pode mandar links de notícias para o bot, que devolve a arte e a legenda prontas, no mesmo layout dos posts diários.
+
+1. O colaborador abre o bot no Telegram e manda `/start`. O bot responde com o **chat id** dele.
+2. No GitHub, em *Settings → Secrets and variables → Actions*, crie (ou edite) o segredo **`TELEGRAM_COLABORADORES`** com esse número. Para mais de um colaborador, separe por vírgula: `111111,222222`.
+3. Pronto. Agora ele manda o link (ou o texto) da notícia e recebe "📥 Recebido!". Você recebe um aviso.
+4. Na próxima rodada do Claude (de manhã), a notícia vira post. O colaborador recebe a arte e a legenda, e você recebe o rascunho com os botões de sempre, marcado "📥 Enviada por …".
+
+Se em 3 dias não der para fazer o post (link quebrado, assunto fora de cinema), o bot avisa os dois.
+
 ---
 
 ## Configuração (uma vez só)

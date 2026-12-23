@@ -51,6 +51,13 @@ def enviar_rascunho(id_rascunho: str, imagem: Path, legenda: str, cabecalho: str
     return enviada["message_id"]
 
 
+def enviar_pronto(para: str, imagem: Path, legenda: str, cabecalho: str) -> None:
+    """Manda a arte e a legenda (sem botões) para um colaborador."""
+    with open(imagem, "rb") as f:
+        _chamar("sendPhoto", data={"chat_id": para, "caption": cabecalho[:1000]}, files={"photo": f})
+    _chamar("sendMessage", data={"chat_id": para, "text": legenda[:4000]})
+
+
 def buscar_atualizacoes(offset: int) -> list[dict]:
     return _chamar("getUpdates", data={"offset": offset, "timeout": 0})
 
