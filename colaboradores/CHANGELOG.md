@@ -1,0 +1,19 @@
+# Versões do bot de colaboradores
+
+## v2.0 · 23/12/2026
+- Virou uma **aba separada** dos posts diários: pasta `colaboradores/` com código, fila, prints, rascunhos, instruções e documentação próprios.
+- A fila saiu do `estado.json` e foi para `colaboradores/fila.json` (pedidos antigos migram sozinhos).
+- Os posts dos colaboradores ficam em `colaboradores/rascunhos/`, separados dos diários.
+- Comandos do Claude agora em `colaboradores/preparar.py`.
+
+## v1.2 · 23/12/2026
+- O bot aceita **prints** (foto ou imagem enviada como arquivo).
+- O Claude confere a notícia do print em fonte confiável antes de postar; se não confirmar, o bot avisa o motivo.
+- Novo comando para recusar um pedido com motivo (vale também para link quebrado ou assunto fora de cinema).
+
+## v1.1 · 23/12/2026
+- Funciona num **grupo do Telegram** com o dono e os colaboradores: links mandados no grupo viram pedidos e o post pronto chega uma vez só, no grupo.
+
+## v1.0 · 23/12/2026
+- Colaboradores (segredo `TELEGRAM_COLABORADORES`) mandam links ao bot; o Claude faz o post na rodada da manhã e o bot entrega arte + legenda ao colaborador e ao dono.
+- Pedidos sem resposta expiram em 3 dias, com aviso.

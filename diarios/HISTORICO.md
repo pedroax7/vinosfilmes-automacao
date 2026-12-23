@@ -1,0 +1,25 @@
+# Histórico dos posts diários
+
+O que o Claude preparou a cada dia. (Posts de outras rotinas, como eventos, redes e site, não entram aqui.)
+
+## 23/12/2026
+- (Destaque) Noah Jupe finge estar morto para sobreviver em "Play Dead"
+- Bilheteria dos EUA passa de US$ 10 bilhões pela 1ª vez desde 2019
+- Kevin Feige promete MCU com um universo só depois de "Guerras Secretas"
+- Guadagnino não culpa Amazon por largar filme sobre a OpenAI
+- Aos 81 anos, John Lithgow mudou de país para viver Dumbledore
+
+## 22/12/2026
+- (Destaque) Ian McKellen sussurrou "você é Aragorn" para Jamie Dornan no set
+- Cena pós-créditos de "Vingadores: Doomsday" vai passar em todas as salas
+- David Corenswet aposta que "Man of Tomorrow" será melhor que "Superman"
+- Liam Neeson descarta "Busca Implacável 4": "esgotamos a história"
+- Daniel Radcliffe não quer voltar a ser Harry: "Não tenho vontade"
+
+## 21/12/2026
+- "Vingadores: Doomsday" vai bater US$ 1 bilhão com a pior nota do público
+- Cidade de "O Poderoso Chefão" vai multar selfie em túmulo de mafioso
+- Morre Frankie Valli, a voz por trás de "Jersey Boys", aos 92 anos
+- Denis Villeneuve garante: não tem IA nenhuma em "Duna"
+- Nova McGonagall da série de "Harry Potter" defende a comunidade trans
+- Extra (pedido do dono, release do ANIQuim): 3ª temporada de "Frieren" é o anime mais aguardado de 2027 no Brasil

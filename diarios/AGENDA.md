@@ -1,0 +1,23 @@
+# Agenda de posts
+
+O Claude lê esta agenda toda manhã. Quando chega a data de um item, ele tenta incluir esse assunto entre os posts do dia (se houver notícia nova sobre ele) e muda o status. **Pode editar à vontade:** acrescente linhas, mude datas, risque o que não quiser.
+
+Status: 📌 planejado · ✅ postado · ⏭️ pulado
+
+## Próximas datas
+
+| Data | Assunto | Ideia de post | Status |
+|---|---|---|---|
+| 25/12/2026 | Estreia da série "Harry Potter" na HBO (2 episódios; o 3º só em janeiro) | Post no dia da estreia | 📌 |
+| 25/12/2026 | "Artificial", de Luca Guadagnino, estreia nos EUA | Repercussão da estreia e das críticas | 📌 |
+| 02/02/2027 | Rupert Grint volta como Rony em "Harry Potter e a Criança Amaldiçoada" na Broadway (até 30/05) | Primeiras fotos ou reações | 📌 |
+| 09/07/2027 | Estreia de "Man of Tomorrow" (continuação de "Superman") | Trailer e contagem regressiva | 📌 |
+| out/2027 | 3ª temporada de "Frieren" | Trailer e data exata | 📌 |
+| 17/12/2027 | Estreia de "O Senhor dos Anéis: The Hunt for Gollum" | Primeiras imagens de Jamie Dornan como Aragorn | 📌 |
+
+## Sem data definida (acompanhar)
+
+| Assunto | O que esperar | Status |
+|---|---|---|
+| "Vingadores: Guerras Secretas" (2027) | Trailer, data, elenco | 📌 |
+| "Play Dead" (Netflix, 2027) | Trailer e data de estreia | 📌 |

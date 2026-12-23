@@ -1,5 +1,9 @@
 # 🎬 Automação de notícias de cinema
 
+> **Abas do repositório**
+> - 📰 **Posts diários** → [`diarios/`](diarios/README.md): agenda do que vai ser postado, histórico e melhorias.
+> - 📥 **Bot de colaboradores** → [`colaboradores/`](colaboradores/README.md): notícias (links e prints) mandadas ao bot viram post. Configuração, versões e melhorias ficam lá.
+
 Todo dia de manhã, o **Claude (pelo seu plano Pro, sem chave paga)** lê as principais notícias de cinema (Deadline, The Hollywood Reporter, Variety, IndieWire, TheWrap e Collider), escolhe as 5 melhores, escreve as legendas em português e cria as imagens. Os rascunhos chegam no seu **Telegram**. Quando você toca em **✅ Publicar**, o post sai no **Facebook e no Instagram**.
 
 ## Quem faz o quê
@@ -26,30 +30,6 @@ Outras coisas que você pode fazer:
 
 Rascunhos com mais de 7 dias são apagados automaticamente.
 
-### Grupo com colaboradores (recomendado)
-
-Em vez de cada um falar com o bot no privado, dá para usar um grupo com você, o colaborador e o bot. Tudo chega uma vez só, no grupo, e vocês dois veem.
-
-1. Crie o grupo no Telegram com você e o colaborador.
-2. No **@BotFather**, mande `/setprivacy`, escolha o bot e toque em **Disable** (assim o bot consegue ler os links mandados no grupo).
-3. Adicione o bot ao grupo (se ele já estava lá, tire e adicione de novo depois do passo 2).
-4. Mande `/start` no grupo. O bot responde com o chat id do grupo (um número negativo, como `-1001234567890`).
-5. No GitHub, troque o segredo **`TELEGRAM_CHAT_ID`** por esse número. O `TELEGRAM_COLABORADORES` não é necessário no grupo.
-
-A partir daí, os 5 rascunhos diários chegam no grupo, e qualquer link ou print mandado no grupo vira pedido de post. Mensagens só de texto são conversa normal, e o bot ignora. Os dois podem tocar nos botões e editar a legenda.
-
-### Colaboradores mandando notícias
-
-Um colaborador pode mandar links de notícias para o bot, que devolve a arte e a legenda prontas, no mesmo layout dos posts diários.
-
-1. O colaborador abre o bot no Telegram e manda `/start`. O bot responde com o **chat id** dele.
-2. No GitHub, em *Settings → Secrets and variables → Actions*, crie (ou edite) o segredo **`TELEGRAM_COLABORADORES`** com esse número. Para mais de um colaborador, separe por vírgula: `111111,222222`.
-3. Pronto. Agora ele manda o link (ou o texto) da notícia e recebe "📥 Recebido!". Você recebe um aviso.
-4. Na próxima rodada do Claude (de manhã), a notícia vira post. O colaborador recebe a arte e a legenda, e você recebe o rascunho com os botões de sempre, marcado "📥 Enviada por …".
-
-Se em 3 dias não der para fazer o post (link quebrado, assunto fora de cinema), o bot avisa os dois.
-
-**Prints:** também dá para mandar um print (foto ou imagem) da notícia, no grupo ou no privado. Nesse caso o Claude primeiro confere se a notícia é verdadeira em sites confiáveis. Se confirmar, faz o post usando o site confiável como fonte. Se não confirmar, o bot responde "🔎 Não vou fazer o post desta notícia" com o motivo.
 
 ---
 

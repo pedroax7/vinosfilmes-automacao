@@ -14,6 +14,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 ARQUIVO = RAIZ / "estado.json"
 PASTA_RASCUNHOS = RAIZ / "rascunhos"
+PASTA_RASCUNHOS_COLAB = RAIZ / "colaboradores" / "rascunhos"  # posts pedidos por colaboradores
 
 PADRAO = {
     "telegram_offset": 0,
@@ -21,7 +22,6 @@ PADRAO = {
     "status": {},             # id -> publicado / descartado / erro
     "legendas_editadas": {},  # id -> legenda nova que você mandou
     "publicados": [],         # histórico
-    "pedidos": [],            # notícias mandadas por colaboradores (fila para o Claude)
 }
 
 
@@ -34,9 +34,6 @@ def carregar() -> dict:
 
 def salvar(estado: dict) -> None:
     estado["publicados"] = estado["publicados"][-300:]
-    pendentes = [p for p in estado["pedidos"] if p.get("status") == "pendente"]
-    resolvidos = [p for p in estado["pedidos"] if p.get("status") != "pendente"]
-    estado["pedidos"] = resolvidos[-50:] + pendentes
     existentes = {r["id"] for r in listar_rascunhos()}
     for chave in ("enviados", "status", "legendas_editadas"):
         estado[chave] = {k: v for k, v in estado[chave].items() if k in existentes}
@@ -44,9 +41,14 @@ def salvar(estado: dict) -> None:
 
 
 # ------------------------------------------------------------------
+def _pasta(rascunho: dict) -> Path:
+    return PASTA_RASCUNHOS_COLAB if rascunho.get("pedido") else PASTA_RASCUNHOS
+
+
 def listar_rascunhos() -> list[dict]:
+    """Rascunhos dos posts diários e dos pedidos de colaboradores."""
     rascunhos = []
-    for arquivo in PASTA_RASCUNHOS.glob("*.json"):
+    for arquivo in [*PASTA_RASCUNHOS.glob("*.json"), *PASTA_RASCUNHOS_COLAB.glob("*.json")]:
         try:
             rascunhos.append(json.loads(arquivo.read_text(encoding="utf-8")))
         except (json.JSONDecodeError, OSError):
@@ -56,19 +58,19 @@ def listar_rascunhos() -> list[dict]:
 
 
 def salvar_rascunho(rascunho: dict) -> None:
-    PASTA_RASCUNHOS.mkdir(exist_ok=True)
-    (PASTA_RASCUNHOS / f"{rascunho['id']}.json").write_text(
+    _pasta(rascunho).mkdir(parents=True, exist_ok=True)
+    (_pasta(rascunho) / f"{rascunho['id']}.json").write_text(
         json.dumps(rascunho, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 
 
 def imagem_do_rascunho(rascunho: dict) -> Path:
-    return PASTA_RASCUNHOS / f"{rascunho['id']}.jpg"
+    return _pasta(rascunho) / f"{rascunho['id']}.jpg"
 
 
 def apagar_velhos(dias: int = 7) -> None:
     limite = time.time() - dias * 24 * 3600
     for r in listar_rascunhos():
         if r.get("criado_em", 0) < limite:
-            (PASTA_RASCUNHOS / f"{r['id']}.json").unlink(missing_ok=True)
+            (_pasta(r) / f"{r['id']}.json").unlink(missing_ok=True)
             imagem_do_rascunho(r).unlink(missing_ok=True)
