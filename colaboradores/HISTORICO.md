@@ -6,3 +6,6 @@ Uma linha por pedido atendido ou recusado. O Claude atualiza a cada rodada.
 |---|---|---|---|
 | 23/12/2026 | Pedro Assis | Recusado | Print do ingresso.com sobre trailer de 'Tudo Menos Fantasmas': não confirmado em site confiável (ingresso.com bloqueado na rede da sessão). |
 | 23/12/2026 | Pedro Assis | Recusado | Link do ingresso.com (trailer de 'Tudo Menos Fantasmas'): site bloqueado na rede da sessão e trailer não encontrado em outro site confiável. |
+| 23/12/2026 | Felipe Martins | Atendido (com aviso) | Taylor Sheridan diz que não vai mais a estreias em Los Angeles |
+| 23/12/2026 | Felipe Martins | Atendido | Netflix edita cena de "Cliff Booth" acusada de usar IA |
+| 23/12/2026 | Felipe Martins | Atendido (com aviso) | Joe Russo sobre críticas a Doomsday: "são filmes para crianças" |

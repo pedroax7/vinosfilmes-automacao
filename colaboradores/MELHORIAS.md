@@ -14,3 +14,4 @@
 
 - 23/12/2026: www.ingresso.com está bloqueado na rede da sessão do Claude, então prints de matérias do ingresso.com não podem ser conferidos direto na fonte. Liberar esse host no ambiente (ou pedir aos colaboradores que mandem o link em vez do print) evita recusas desnecessárias.
 - 23/12/2026 (20h): segunda recusa seguida pelo mesmo motivo (link do ingresso.com, agora mandado como link). O preparar.py também não abre o ingresso.com. Sugestão ao dono: liberar www.ingresso.com nas configurações de rede do ambiente do Claude.
+- 23/12/2026 (noite): www.nytimes.com bloqueado na rede da sessão (pedido 73205f20 saiu com aviso). Wikimedia deu 429 para foto de pessoa; o card caiu no TMDB e ficou bom.
