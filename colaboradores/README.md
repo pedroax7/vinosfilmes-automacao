@@ -19,8 +19,7 @@ Separada dos posts diários. Aqui você ou um colaborador mandam uma notícia pa
 2. No **@BotFather**: `/setprivacy` → escolha o bot → **Disable** (para o bot ler os links e prints do grupo).
 3. Adicione o bot ao grupo (se já estava, tire e adicione de novo depois do passo 2).
 4. Mande `/start` no grupo. O bot responde com o chat id do grupo (número negativo).
-5. No GitHub (*Settings → Secrets and variables → Actions*), crie o segredo **`TELEGRAM_GRUPO_ID`** com esse número (com o `-`).
-6. Deixe o **`TELEGRAM_CHAT_ID`** com o número do **seu privado** com o bot (mande `/start` no privado para ver). Assim os posts diários continuam chegando no seu privado, e só os pedidos e posts dos colaboradores vão para o grupo.
+5. No GitHub (*Settings → Secrets and variables → Actions*), troque **`TELEGRAM_CHAT_ID`** por esse número.
 
 No grupo, links e prints viram pedidos. Mensagens só de texto são conversa normal, e o bot ignora.
 

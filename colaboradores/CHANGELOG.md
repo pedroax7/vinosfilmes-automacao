@@ -1,9 +1,5 @@
 # Versões do bot de colaboradores
 
-## v2.4 · 24/12/2026
-- **Posts diários e posts de colaboradores em conversas separadas:** novo segredo `TELEGRAM_GRUPO_ID`. Os diários vão para o privado do dono (`TELEGRAM_CHAT_ID`); os pedidos e os posts dos colaboradores, para o grupo. Os botões funcionam nos dois lugares.
-- Sem `TELEGRAM_GRUPO_ID`, tudo continua indo para a conversa do `TELEGRAM_CHAT_ID`, como antes.
-
 ## v2.2 · 23/12/2026
 - Notícia que não deu para confirmar **vira post do mesmo jeito**, com o aviso "⚠️ Não consegui confirmar a veracidade…" no Telegram (fora da legenda).
 - Link que não abre não é mais motivo para recusar: o Claude procura em outro site ou usa o texto da mensagem.

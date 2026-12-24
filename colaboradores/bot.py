@@ -36,7 +36,7 @@ def receber_pedido(pedidos: list[dict], msg: dict) -> None:
     chat = str(msg["chat"]["id"])
     texto = (msg.get("text") or msg.get("caption") or "").strip()
     foto = foto_da_mensagem(msg)
-    na_conversa_principal = chat in telegram.conversas_da_casa()  # seu privado ou o grupo
+    na_conversa_principal = chat == telegram.chat_id()  # seu privado ou o grupo
     links = re.findall(r"https?://\S+", texto)
     if na_conversa_principal and not links and not foto:
         return  # no grupo, só links e prints viram pedido; o resto é conversa normal
@@ -72,8 +72,7 @@ def receber_pedido(pedidos: list[dict], msg: dict) -> None:
     telegram.mensagem(aviso, para=chat)
     if not na_conversa_principal:
         tipo = "um print" if foto else "uma notícia"
-        telegram.mensagem(f"📥 {nome} mandou {tipo} para virar post:\n{texto[:500]}",
-                          para=telegram.grupo_id() or telegram.chat_id())
+        telegram.mensagem(f"📥 {nome} mandou {tipo} para virar post:\n{texto[:500]}")
 
 
 def _apagar_print(pedido: dict) -> None:
@@ -82,10 +81,9 @@ def _apagar_print(pedido: dict) -> None:
 
 
 def _avisar(pedido: dict, aviso: str) -> None:
-    telegram.mensagem(aviso, para=pedido["chat"])
-    if pedido["chat"] not in telegram.conversas_da_casa():
-        # colaborador no privado: o dono fica sabendo no grupo (ou no privado, se não houver grupo)
-        telegram.mensagem(f"{aviso}\n(enviada por {pedido['nome']})", para=telegram.grupo_id() or telegram.chat_id())
+    if pedido["chat"] != telegram.chat_id():
+        telegram.mensagem(aviso, para=pedido["chat"])
+    telegram.mensagem(f"{aviso}\n(enviada por {pedido['nome']})")
 
 
 def entregar(pedidos: list[dict], r: dict, legenda: str) -> None:
@@ -95,8 +93,8 @@ def entregar(pedidos: list[dict], r: dict, legenda: str) -> None:
     if pedido:
         pedido["status"] = "atendido"
         _apagar_print(pedido)
-    if not chat or chat == telegram.destino(r):
-        return  # pedido feito na mesma conversa que recebeu o rascunho: já chegou lá
+    if not chat or chat == telegram.chat_id():
+        return  # pedido feito no grupo (ou no seu privado): o rascunho já chegou lá
     telegram.enviar_pronto(
         chat, est.imagem_do_rascunho(r), legenda,
         (f"⚠️ {r['aviso']}\n\n" if r.get("aviso") else "")
