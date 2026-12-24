@@ -40,6 +40,9 @@ def cmd_pedidos() -> None:
         if p.get("link"):
             texto = noticias.texto_completo(p["link"])
             print(f"Texto do link: {texto[:4000] if texto else '(não consegui abrir o link; use a mensagem)'}")
+            imgs = noticias.imagens_da_materia(p["link"])
+            if imgs:
+                print("Imagens da matéria (a 1ª costuma ser a principal):\n" + "\n".join(f"  - {u}" for u in imgs))
 
 
 def cmd_gerar(arquivo: str) -> None:

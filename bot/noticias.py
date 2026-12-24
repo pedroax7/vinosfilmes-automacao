@@ -91,3 +91,41 @@ def texto_completo(link: str) -> str:
         return ""
     texto = trafilatura.extract(r.text, include_comments=False, include_tables=False) or ""
     return re.sub(r"\s+", " ", texto).strip()[:8000]
+
+
+def imagens_da_materia(link: str, limite: int = 8) -> list[str]:
+    """Links das imagens da matéria: primeiro a imagem principal (og:image), depois as do texto.
+    Serve para usar a imagem exata da notícia (pôster, primeira imagem, foto do set)."""
+    from urllib.parse import urljoin
+
+    try:
+        r = requests.get(link, headers={"User-Agent": "Mozilla/5.0 (compatible; CinemaNewsBot/1.0)"}, timeout=30)
+        r.raise_for_status()
+    except Exception:
+        return []
+    pagina = r.text
+    achadas = []
+    for padrao in (r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)(?::src)?["\'][^>]*content=["\']([^"\']+)',
+                   r'<meta[^>]+content=["\']([^"\']+)["\'][^>]*(?:property|name)=["\'](?:og:image|twitter:image)'):
+        achadas += re.findall(padrao, pagina, flags=re.I)
+    corpo = pagina[pagina.find("<article"):] if "<article" in pagina else pagina
+    for tag in re.findall(r"<img[^>]+>", corpo, flags=re.I):
+        srcset = re.search(r'(?:data-)?srcset=["\']([^"\']+)', tag)
+        src = re.search(r'(?:data-src|src)=["\']([^"\']+)', tag)
+        if srcset:  # pega a maior versão
+            achadas.append(srcset.group(1).split(",")[-1].strip().split(" ")[0])
+        elif src:
+            achadas.append(src.group(1))
+    vistas, saida = set(), []
+    for u in achadas:
+        u = urljoin(link, html.unescape(u.strip()))
+        base = u.split("?")[0].lower()
+        nome = base.rsplit("/", 1)[-1]
+        medidas = [int(v) for v in re.findall(r"[?&](?:w|h|width|height)=(\d+)", u)]
+        if not u.startswith("http") or base in vistas or base.endswith((".svg", ".gif")) \
+                or "/authors/" in base or any(x in nome for x in ("favicon", "avatar", "sprite", "placeholder")) \
+                or (medidas and min(medidas) < 300):  # miniaturas, fotos de autor, ícones
+            continue
+        vistas.add(base)
+        saida.append(u)
+    return saida[:limite]

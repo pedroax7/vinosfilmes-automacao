@@ -192,11 +192,21 @@ def _escurecer(base: Image.Image) -> Image.Image:
     return Image.composite(preto, base, sombra)
 
 
+def _inteira(foto: Image.Image) -> Image.Image:
+    """A imagem inteira, sem cortar nada (pôsteres, artes oficiais), sobre o fundo desfocado."""
+    base = _fundo_desfocado(foto)
+    escala = min(LARGURA / foto.width, ALTURA / foto.height)
+    f = foto.resize((max(1, int(foto.width * escala)), max(1, int(foto.height * escala))), Image.LANCZOS)
+    base.paste(f, ((LARGURA - f.width) // 2, (ALTURA - f.height) // 2))
+    return base
+
+
 def gerar_destaque(destino: Path, foto: Image.Image, credito: str | None = None,
-                   foco_topo: bool = False) -> Path:
+                   foco_topo: bool = False, inteira: bool = False) -> Path:
     """Formato "foto em destaque": a foto ocupa o card inteiro, sem título por cima.
-    Só a logo pequena no topo, o @ e o crédito da imagem embaixo."""
-    base = _com_foto(foto, foco_topo, limite_y=ALTURA - 160)
+    Só a logo pequena no topo, o @ e o crédito da imagem embaixo.
+    inteira=True: não corta a imagem (para pôsteres e artes oficiais)."""
+    base = _inteira(foto) if inteira else _com_foto(foto, foco_topo, limite_y=ALTURA - 160)
 
     # sombras suaves só no topo (logo) e na base (@ e crédito)
     sombra = Image.new("L", (LARGURA, ALTURA))

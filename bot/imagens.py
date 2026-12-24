@@ -151,6 +151,9 @@ def buscar(pedido: dict | None, evitar: list[str] = ()):
         if tipo == "arquivo":  # foto salva no computador (ex.: anexo de um email)
             foto = Image.open(pedido["busca"]).convert("RGB")
             return foto, pedido.get("credito") or None
+        if tipo == "url":  # a imagem exata da notícia (pôster, primeira imagem, foto do set)
+            ultima_origem = f"url:{pedido['busca']}"
+            return _baixar(pedido["busca"]), pedido.get("credito") or "Imagem: Divulgação"
         if tipo == "pessoa":
             return pessoa(pedido["busca"], evitar)
         return filme_ou_serie(pedido["busca"], tipo, pedido.get("ano"), evitar)

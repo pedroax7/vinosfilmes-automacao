@@ -71,6 +71,9 @@ def cmd_detalhes(numeros: list[str]) -> None:
         if len(texto) < 1500:
             texto = noticias.texto_completo(n["link"]) or texto
         print(f"Texto: {texto or '(não consegui o texto completo; use o título e o resumo)'}")
+        imgs = noticias.imagens_da_materia(n["link"])
+        if imgs:
+            print("Imagens da matéria (a 1ª costuma ser a principal):\n" + "\n".join(f"  - {u}" for u in imgs))
 
 
 def cmd_gerar(arquivo: str) -> None:
@@ -133,7 +136,8 @@ def cmd_gerar(arquivo: str) -> None:
             print(f"[aviso] post {ordem}: sem foto para o formato destaque; usei o card com título")
             rascunho["formato"] = "card"
         if rascunho["formato"] == "destaque":
-            card.gerar_destaque(est.imagem_do_rascunho(rascunho), foto, credito, foco_topo=foco_topo)
+            card.gerar_destaque(est.imagem_do_rascunho(rascunho), foto, credito, foco_topo=foco_topo,
+                                inteira=bool((post.get("imagem") or {}).get("inteira")))
         else:
             card.gerar(
                 rascunho["chapeu"], rascunho["titulo_card"], n["fonte"], est.imagem_do_rascunho(rascunho),
@@ -155,9 +159,10 @@ def cmd_gerar(arquivo: str) -> None:
 
 def cmd_imagem(args: list[str]) -> None:
     if len(args) < 2:
-        sys.exit('Uso: python preparar.py imagem filme|serie|pessoa "nome" [ano]')
-    destaque = "destaque" in args[2:]
-    resto = [a for a in args[2:] if a != "destaque"]
+        sys.exit('Uso: python preparar.py imagem filme|serie|pessoa|url "nome ou link" [ano] [destaque] [inteira]')
+    destaque = "destaque" in args[2:] or "inteira" in args[2:]
+    inteira = "inteira" in args[2:]
+    resto = [a for a in args[2:] if a not in ("destaque", "inteira")]
     pedido = {"tipo": args[0], "busca": args[1], "ano": int(resto[0]) if resto else None}
     achada = imagens.buscar(pedido, evitar=est.imagens_usadas())
     if not achada:
@@ -166,7 +171,7 @@ def cmd_imagem(args: list[str]) -> None:
     foto, credito = achada
     destino = Path(__file__).resolve().parent / "teste_imagem.jpg"
     if destaque:
-        card.gerar_destaque(destino, foto, credito, foco_topo=args[0] == "pessoa")
+        card.gerar_destaque(destino, foto, credito, foco_topo=args[0] == "pessoa", inteira=inteira)
     else:
         card.gerar("TESTE", args[1], "Teste", destino, foto=foto, credito=credito, foco_topo=args[0] == "pessoa")
     print(f"{credito} ({foto.width}x{foto.height}) -> card de teste em {destino}")

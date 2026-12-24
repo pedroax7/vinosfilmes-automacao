@@ -29,6 +29,7 @@ Informativo e direto, mas com personalidade de quem ama cinema. Pode ter um toqu
 Inspirado na página A SHOT: a foto é a notícia. Funciona para momentos emocionais ou visuais (despedidas, homenagens, reencontros, bastidores, primeiras imagens).
 
 - O card é só a foto, sem título.
+- Se a notícia é uma imagem nova (primeira imagem, pôster, foto do set), o card é ESSA imagem, nunca uma foto genérica. Pôster aparece inteiro, sem cortes.
 - A legenda tem 1 ou 2 linhas, direta, dizendo quem, onde e o momento. Exemplo de tom: "Patrick Stewart e Florence Pugh no último dia de gravação dele em 'Vingadores: Doomsday'."
 - Sem pergunta no fim, no máximo 1 emoji, depois a linha `Fonte: X` e 3 a 5 hashtags.
 
