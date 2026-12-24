@@ -12,3 +12,8 @@ Uma linha por pedido atendido ou recusado. O Claude atualiza a cada rodada.
 | 23/12/2026 | Felipe Martins | Refeito | Joe Russo sobre críticas a Doomsday (card a8b536b1 com outra foto; substitui 1c87e440) |
 | 24/12/2026 | Felipe Martins | Atendido | Card do Joe Russo refeito com a arte do Doomsday que ele mandou (1ba37852, substitui a8b536b1) |
 | 24/12/2026 | Felipe Martins | Atendido (com aviso) | De "o mais maduro da Marvel" a "filme para crianças": Joe Russo muda o tom |
+| 24/12/2026 | Felipe Martins | Atendido | "Superman" de James Gunn chega à Netflix na véspera de Natal |
+| 24/12/2026 | Felipe Martins | Atendido (com aviso) | "Liga da Justiça de Zack Snyder" em preto e branco pode ir aos cinemas IMAX |
+| 24/12/2026 | Felipe Martins | Atendido (com aviso) | Brad Bird: "animação não é gênero para crianças" |
+| 24/12/2026 | Felipe Martins | Atendido (com aviso) | Gabriel Leone pode viver Renato Russo nos cinemas |
+| 24/12/2026 | Felipe Martins | Atendido | "Ray Gunn": o projeto de 30 anos de Brad Bird enfim chega à Netflix |
