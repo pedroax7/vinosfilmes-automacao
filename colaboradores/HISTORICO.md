@@ -11,3 +11,4 @@ Uma linha por pedido atendido ou recusado. O Claude atualiza a cada rodada.
 | 23/12/2026 | Felipe Martins | Atendido (com aviso) | Joe Russo sobre críticas a Doomsday: "são filmes para crianças" |
 | 23/12/2026 | Felipe Martins | Refeito | Joe Russo sobre críticas a Doomsday (card a8b536b1 com outra foto; substitui 1c87e440) |
 | 24/12/2026 | Felipe Martins | Atendido | Card do Joe Russo refeito com a arte do Doomsday que ele mandou (1ba37852, substitui a8b536b1) |
+| 24/12/2026 | Felipe Martins | Atendido (com aviso) | De "o mais maduro da Marvel" a "filme para crianças": Joe Russo muda o tom |
