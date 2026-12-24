@@ -16,5 +16,10 @@
   "colaborador_chat": "-5542706336",
   "colaborador_nome": "Felipe Martins",
   "credito_imagem": "Imagem: TMDB",
-  "origem_imagem": "tmdb:/s4v0UX1anfXm0UvloLsTTJ4v222.jpg"
+  "origem_imagem": "tmdb:/s4v0UX1anfXm0UvloLsTTJ4v222.jpg",
+  "imagem_pedido": {
+    "tipo": "filme",
+    "busca": "Avengers: Doomsday",
+    "ano": 2026
+  }
 }

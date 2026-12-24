@@ -123,6 +123,8 @@ def cmd_gerar(arquivo: str) -> None:
         achada = imagens.buscar(post.get("imagem"), evitar=est.imagens_usadas())
         foto, credito = achada if achada else (None, None)
         rascunho["credito_imagem"] = credito
+        if post.get("imagem"):  # guarda a busca da foto para o comando "outra foto" do Telegram
+            rascunho["imagem_pedido"] = post["imagem"]
         if achada and imagens.ultima_origem:  # guarda a foto usada para não repeti-la em outro card
             rascunho["origem_imagem"] = imagens.ultima_origem
             est.registrar_imagem(rascunho, imagens.ultima_origem)

@@ -12,16 +12,50 @@ Comandos no Telegram:
   /start      -> mostra o seu "chat id" (usado na configuração)
   /pendentes  -> reenvia os rascunhos que ainda esperam resposta
 Para EDITAR a legenda: use "Responder" na mensagem da legenda e mande o texto novo.
+Para TROCAR A FOTO: use "Responder" no card (foto ou legenda) e mande "outra foto". O pedido
+entra na fila dos colaboradores; na rodada seguinte o Claude gera o card com outra imagem e o
+card novo substitui o antigo.
 
 COLABORADORES: a parte que atende links e prints mandados por colaboradores fica na aba
 colaboradores/ (veja colaboradores/README.md). Este arquivo só chama as funções de lá.
 """
 
 import os
+import re
+import time
 import traceback
+import unicodedata
+import uuid
 from datetime import datetime
 
 from bot import estado as est
+
+
+def pede_outra_foto(texto: str) -> bool:
+    t = unicodedata.normalize("NFKD", texto.lower()).encode("ascii", "ignore").decode()
+    return t.startswith("/foto") or bool(
+        re.search(r"\b(outra|nova|trocar?|mudar?)\s+(a\s+)?(foto|imagem)\b", t)) and len(t) < 120
+
+
+def pedir_outra_foto(estado: dict, pedidos: list[dict], alvo: int, meu_chat: str, rascunhos: dict) -> bool:
+    """Resposta "outra foto" num card: põe na fila um pedido para o Claude refazer o card."""
+    from bot import telegram
+
+    # a foto é enviada logo antes da legenda, então vale responder a qualquer uma das duas
+    id_r = next((i for i, m in estado["enviados"].items() if alvo in (m, m - 1) and i not in estado["status"]), None)
+    if not id_r or id_r not in rascunhos:
+        telegram.mensagem("Não achei esse card (ele já foi resolvido ou expirou).")
+        return True
+    if any(p.get("tipo") == "trocar_foto" and p.get("rascunho") == id_r and p["status"] == "pendente" for p in pedidos):
+        telegram.mensagem("Já pedi outra foto para esse card; logo ele chega. 🔄")
+        return True
+    pedidos.append({
+        "id": uuid.uuid4().hex[:8], "tipo": "trocar_foto", "rascunho": id_r, "chat": meu_chat,
+        "nome": "dono da página", "texto": f"Trocar a foto do card: {rascunhos[id_r]['titulo_card']}",
+        "link": "", "criado_em": time.time(), "status": "pendente",
+    })
+    telegram.mensagem("🔄 Combinado! Vou refazer esse card com outra foto e te mando aqui (em até 1 hora, entre 8h e 1h).")
+    return True
 
 
 def modo_manual() -> bool:
@@ -47,6 +81,18 @@ def enviar_novos(estado: dict, pedidos: list[dict], reenviar: bool = False) -> N
             + (f"\n\n📸 Foto em destaque. Se achar uma foto melhor: {r['sugestao_foto']}"
                if r.get("formato") == "destaque" and r.get("sugestao_foto") else "")
         )
+        antigo = r.get("substitui")
+        if antigo and primeira_vez and antigo not in estado["status"]:
+            # card refeito com outra foto: o antigo sai de cena e a legenda editada passa para o novo
+            if antigo in estado["legendas_editadas"]:
+                estado["legendas_editadas"][id_r] = estado["legendas_editadas"][antigo]
+            estado["status"][antigo] = "descartado"
+            if antigo in estado["enviados"]:
+                try:
+                    telegram.remover_botoes(estado["enviados"][antigo])
+                except Exception:
+                    pass
+            cabecalho = "🔄 Card refeito com outra foto (substitui o anterior)\n" + cabecalho
         legenda = estado["legendas_editadas"].get(id_r, r["legenda"])
         estado["enviados"][id_r] = telegram.enviar_rascunho(
             id_r, est.imagem_do_rascunho(r), legenda, cabecalho, manual=modo_manual()
@@ -100,6 +146,10 @@ def processar_telegram(estado: dict, pedidos: list[dict]) -> None:
                 continue  # ignora qualquer pessoa que não seja você ou um colaborador
             if texto.startswith("/pendentes"):
                 enviar_novos(estado, pedidos, reenviar=True)
+            elif msg.get("reply_to_message") and texto and pede_outra_foto(texto):
+                pedir_outra_foto(estado, pedidos, msg["reply_to_message"]["message_id"], meu_chat, rascunhos)
+            elif pede_outra_foto(texto):
+                telegram.mensagem('Para trocar a foto, use "Responder" na mensagem do card e escreva "outra foto".')
             elif msg.get("reply_to_message") and texto:
                 alvo = msg["reply_to_message"]["message_id"]
                 for id_r, msg_id in estado["enviados"].items():
