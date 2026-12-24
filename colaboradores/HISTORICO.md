@@ -18,3 +18,4 @@ Uma linha por pedido atendido ou recusado. O Claude atualiza a cada rodada.
 | 24/12/2026 | Felipe Martins | Atendido (com aviso) | Gabriel Leone pode viver Renato Russo nos cinemas |
 | 24/12/2026 | Felipe Martins | Atendido | "Ray Gunn": o projeto de 30 anos de Brad Bird enfim chega à Netflix |
 | 24/12/2026 | Felipe Martins | Recusado | Libertadores na HBO Max: assunto de futebol, fora de cinema e séries |
+| 24/12/2026 | Felipe Martins | Atendido (com aviso) | "Citadel" é cancelada pelo Prime Video após duas temporadas |
