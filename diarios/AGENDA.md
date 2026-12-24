@@ -11,6 +11,8 @@ Status: 📌 planejado · ✅ postado · ⏭️ pulado
 | 25/12/2026 | Estreia da série "Harry Potter" na HBO (2 episódios; o 3º só em janeiro) | Post no dia da estreia | 📌 |
 | 25/12/2026 | "Artificial", de Luca Guadagnino, estreia nos EUA | Repercussão da estreia e das críticas | 📌 |
 | 02/02/2027 | Rupert Grint volta como Rony em "Harry Potter e a Criança Amaldiçoada" na Broadway (até 30/05) | Primeiras fotos ou reações | 📌 |
+| 05/02/2027 | "Remain", de M. Night Shyamalan, com Jake Gyllenhaal e Phoebe Dynevor, estreia nos EUA | Trailer ou repercussão da estreia | 📌 |
+| 21/05/2027 | "The Revenge of La Llorona" (continuação de "A Maldição da Chorona") estreia nos EUA | Trailer | 📌 |
 | 09/07/2027 | Estreia de "Man of Tomorrow" (continuação de "Superman") | Trailer e contagem regressiva | 📌 |
 | out/2027 | 3ª temporada de "Frieren" | Trailer e data exata | 📌 |
 | 17/12/2027 | Estreia de "O Senhor dos Anéis: The Hunt for Gollum" | Primeiras imagens de Jamie Dornan como Aragorn | 📌 |

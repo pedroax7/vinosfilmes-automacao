@@ -2,6 +2,13 @@
 
 O que o Claude preparou a cada dia. (Posts de outras rotinas, como eventos, redes e site, não entram aqui.)
 
+## 24/12/2026
+- (Destaque) Meryl Streep se despede de Clint Eastwood: "um gigante americano"
+- "Werwulf", novo terror de Robert Eggers, divide a crítica
+- Scarlett Johansson sobre filme de Ari Aster: "não sei como vou terminar"
+- Shyamalan terá filme novo em 2028; "Animal Friends" perde data de novo
+- Taylor Sheridan devolveu o dinheiro da aula de Jennifer Lawrence aos 17 anos
+
 ## 23/12/2026
 - (Destaque) Noah Jupe finge estar morto para sobreviver em "Play Dead"
 - Bilheteria dos EUA passa de US$ 10 bilhões pela 1ª vez desde 2019
