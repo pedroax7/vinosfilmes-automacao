@@ -9,3 +9,4 @@ Uma linha por pedido atendido ou recusado. O Claude atualiza a cada rodada.
 | 23/12/2026 | Felipe Martins | Atendido (com aviso) | Taylor Sheridan diz que não vai mais a estreias em Los Angeles |
 | 23/12/2026 | Felipe Martins | Atendido | Netflix edita cena de "Cliff Booth" acusada de usar IA |
 | 23/12/2026 | Felipe Martins | Atendido (com aviso) | Joe Russo sobre críticas a Doomsday: "são filmes para crianças" |
+| 23/12/2026 | Felipe Martins | Refeito | Joe Russo sobre críticas a Doomsday (card a8b536b1 com outra foto; substitui 1c87e440) |
