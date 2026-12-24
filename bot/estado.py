@@ -74,3 +74,38 @@ def apagar_velhos(dias: int = 7) -> None:
         if r.get("criado_em", 0) < limite:
             (_pasta(r) / f"{r['id']}.json").unlink(missing_ok=True)
             imagem_do_rascunho(r).unlink(missing_ok=True)
+
+
+# ------------------------------------------------------------------
+# Fotos já usadas nos cards (para não repetir a mesma imagem no feed).
+# Um arquivo de texto em cada pasta de rascunhos, uma linha por card:
+#   <timestamp>\t<origem da imagem>\t<id do rascunho>
+# Fica separado dos .json porque os rascunhos são apagados depois de 7 dias.
+NOME_IMAGENS_USADAS = "imagens_usadas.txt"
+
+
+def imagens_usadas() -> list[str]:
+    """Origens das imagens já usadas, da mais recente para a mais antiga."""
+    linhas = []
+    for pasta in (PASTA_RASCUNHOS, PASTA_RASCUNHOS_COLAB):
+        arquivo = pasta / NOME_IMAGENS_USADAS
+        if arquivo.exists():
+            for linha in arquivo.read_text(encoding="utf-8").splitlines():
+                partes = linha.split("\t")
+                if len(partes) >= 2 and partes[1]:
+                    try:
+                        linhas.append((float(partes[0]), partes[1]))
+                    except ValueError:
+                        pass
+    for r in listar_rascunhos():
+        if r.get("origem_imagem"):
+            linhas.append((r.get("criado_em", 0), r["origem_imagem"]))
+    linhas.sort(key=lambda x: -x[0])
+    return [origem for _, origem in linhas]
+
+
+def registrar_imagem(rascunho: dict, origem: str) -> None:
+    pasta = _pasta(rascunho)
+    pasta.mkdir(parents=True, exist_ok=True)
+    with open(pasta / NOME_IMAGENS_USADAS, "a", encoding="utf-8") as f:
+        f.write(f"{time.time():.0f}\t{origem}\t{rascunho['id']}\n")

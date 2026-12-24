@@ -120,9 +120,12 @@ def cmd_gerar(arquivo: str) -> None:
         }
         if pedido:
             rascunho |= {"pedido": pedido["id"], "colaborador_chat": pedido["chat"], "colaborador_nome": pedido["nome"]}
-        achada = imagens.buscar(post.get("imagem"))
+        achada = imagens.buscar(post.get("imagem"), evitar=est.imagens_usadas())
         foto, credito = achada if achada else (None, None)
         rascunho["credito_imagem"] = credito
+        if achada and imagens.ultima_origem:  # guarda a foto usada para não repeti-la em outro card
+            rascunho["origem_imagem"] = imagens.ultima_origem
+            est.registrar_imagem(rascunho, imagens.ultima_origem)
         foco_topo = (post.get("imagem") or {}).get("tipo") == "pessoa"
         if rascunho["formato"] == "destaque" and foto is None:
             print(f"[aviso] post {ordem}: sem foto para o formato destaque; usei o card com título")
@@ -154,7 +157,7 @@ def cmd_imagem(args: list[str]) -> None:
     destaque = "destaque" in args[2:]
     resto = [a for a in args[2:] if a != "destaque"]
     pedido = {"tipo": args[0], "busca": args[1], "ano": int(resto[0]) if resto else None}
-    achada = imagens.buscar(pedido)
+    achada = imagens.buscar(pedido, evitar=est.imagens_usadas())
     if not achada:
         print("Nenhuma imagem encontrada.")
         return

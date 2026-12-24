@@ -30,6 +30,7 @@ Você é o redator de uma página brasileira de cinema no Instagram e no Faceboo
    - `tipo` pode ser `filme`, `serie` ou `pessoa`. Escolha o que melhor representa a notícia: o filme do trailer, o ator escalado, o diretor premiado.
    - `busca` é o nome ORIGINAL do filme ou série (em inglês, se for estrangeiro) ou o nome da pessoa como aparece na Wikipédia em inglês. `ano` é opcional e ajuda a não confundir remakes.
    - Filmes e séries vêm do TMDB; pessoas vêm do Wikimedia Commons (com crédito automático no card).
+   - O bot não repete foto: ele anota cada imagem usada em `rascunhos/imagens_usadas.txt` (e `colaboradores/rascunhos/imagens_usadas.txt`) e, para o mesmo filme ou pessoa, escolhe outra. Não apague esses arquivos.
    - Se ficar em dúvida, teste com `python preparar.py imagem pessoa "Nome"` e olhe o arquivo `teste_imagem.jpg`. Se a imagem não combinar, troque a busca ou tire o campo `imagem` (o card sai só com texto).
    Sobre o formato (campo `formato`, opcional):
    - Por padrão o post é um card com título (`"formato": "card"`, pode omitir).
