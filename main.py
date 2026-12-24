@@ -95,7 +95,7 @@ def enviar_novos(estado: dict, pedidos: list[dict], reenviar: bool = False) -> N
             cabecalho = "🔄 Card refeito com outra foto (substitui o anterior)\n" + cabecalho
         legenda = estado["legendas_editadas"].get(id_r, r["legenda"])
         estado["enviados"][id_r] = telegram.enviar_rascunho(
-            id_r, est.imagem_do_rascunho(r), legenda, cabecalho, manual=modo_manual()
+            id_r, est.imagem_do_rascunho(r), legenda, cabecalho, manual=modo_manual(), para=telegram.destino(r)
         )
         if r.get("pedido") and primeira_vez:
             colab.entregar(pedidos, r, legenda)
@@ -122,6 +122,7 @@ def processar_telegram(estado: dict, pedidos: list[dict]) -> None:
     from colaboradores import bot as colab
 
     meu_chat = telegram.chat_id()
+    da_casa = telegram.conversas_da_casa()  # seu privado e o grupo
     rascunhos = {r["id"]: r for r in est.listar_rascunhos()}
 
     for upd in telegram.buscar_atualizacoes(estado["telegram_offset"]):
@@ -134,16 +135,16 @@ def processar_telegram(estado: dict, pedidos: list[dict]) -> None:
             if texto.startswith("/start"):
                 telegram.mensagem(
                     f"Oi! O seu chat id é: {chat}\n"
-                    "Dono da página: coloque esse número no GitHub como TELEGRAM_CHAT_ID.\n"
+                    "Dono da página: no seu privado, esse é o TELEGRAM_CHAT_ID; no grupo, é o TELEGRAM_GRUPO_ID.\n"
                     "Colaborador: passe esse número para o dono da página te liberar.",
                     para=chat,
                 )
                 continue
-            if chat in colab.colaboradores() and chat != meu_chat:
+            if chat in colab.colaboradores() and chat not in da_casa:
                 colab.receber_pedido(pedidos, msg)
                 continue
-            if chat != meu_chat:
-                continue  # ignora qualquer pessoa que não seja você ou um colaborador
+            if chat not in da_casa:
+                continue  # ignora qualquer pessoa que não seja você, o grupo ou um colaborador
             if texto.startswith("/pendentes"):
                 enviar_novos(estado, pedidos, reenviar=True)
             elif msg.get("reply_to_message") and texto and pede_outra_foto(texto):
@@ -153,9 +154,10 @@ def processar_telegram(estado: dict, pedidos: list[dict]) -> None:
             elif msg.get("reply_to_message") and texto:
                 alvo = msg["reply_to_message"]["message_id"]
                 for id_r, msg_id in estado["enviados"].items():
-                    if msg_id == alvo and id_r not in estado["status"]:
+                    r = rascunhos.get(id_r)
+                    if msg_id == alvo and r and telegram.destino(r) == chat and id_r not in estado["status"]:
                         estado["legendas_editadas"][id_r] = texto
-                        telegram.mensagem("✏️ Legenda atualizada. Agora é só tocar em ✅ Publicar na mensagem original.")
+                        telegram.mensagem("✏️ Legenda atualizada. Agora é só tocar no ✅ da mensagem original.", para=chat)
                         break
             elif texto or msg.get("caption") or colab.foto_da_mensagem(msg):
                 colab.receber_pedido(pedidos, msg)
@@ -163,11 +165,12 @@ def processar_telegram(estado: dict, pedidos: list[dict]) -> None:
 
         if "callback_query" in upd:
             cq = upd["callback_query"]
-            if str(cq["message"]["chat"]["id"]) != meu_chat:
+            chat_botao = str(cq["message"]["chat"]["id"])
+            if chat_botao not in da_casa:
                 continue
             acao, _, id_r = cq.get("data", "").partition(":")
             rascunho = rascunhos.get(id_r)
-            telegram.remover_botoes(cq["message"]["message_id"])
+            telegram.remover_botoes(cq["message"]["message_id"], chat_botao)
             if not rascunho or id_r in estado["status"]:
                 telegram.responder_botao(cq["id"], "Esse rascunho já foi resolvido ou expirou.")
                 continue
