@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 168291098,
+  "telegram_offset": 168291099,
   "enviados": {
     "77c93f63": 4,
     "d4181f71": 6,
@@ -51,7 +51,8 @@
     "a52eb972": 141,
     "1a4aa0c3": 143,
     "36cc51d8": 145,
-    "b9c859f4": 147
+    "b9c859f4": 147,
+    "39bd8e33": 154
   },
   "status": {
     "fa57fe41": "publicado",
