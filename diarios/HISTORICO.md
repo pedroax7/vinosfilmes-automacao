@@ -2,6 +2,13 @@
 
 O que o Claude preparou a cada dia. (Posts de outras rotinas, como eventos, redes e site, não entram aqui.)
 
+## 25/12/2026
+- (Destaque) O novo trio de "Harry Potter" chega hoje à HBO
+- "Artificial", filme sobre a criação da OpenAI, estreia hoje nos EUA
+- Bruce Willis não consegue mais dizer a frase famosa de "Duro de Matar"
+- "Jumanji: Open World" estreia no Natal para tentar desbancar "Doomsday"
+- "Frankenstein" de Guillermo del Toro ganha versão estendida na Netflix
+
 ## 24/12/2026
 - (Destaque) Meryl Streep se despede de Clint Eastwood: "um gigante americano"
 - "Werwulf", novo terror de Robert Eggers, divide a crítica

@@ -6,3 +6,8 @@
 1798112410	tmdb:/mjReG6rR7NPMEIWb1T4YWtV11ty.jpg	50b4cec4
 1798112415	tmdb:/tOhFWjauKvJgjCVLJFnhbBCZuxZ.jpg	09cf220e
 1798112450	tmdb:/6WTY6HjXMGxnHilJRVC3eLnu43F.jpg	4274a91f
+1798198788	url:https://www.hollywoodreporter.com/wp-content/uploads/2026/12/FotoJet-2026-12-16T115842.911.jpg?w=1440&h=810&crop=1	689af628
+1798198789	url:https://deadline.com/wp-content/uploads/2026/12/Artificial.jpg?w=1024	a52eb972
+1798198824	tmdb:/w3aXr1e7gQCn8MSp1vW4sXHn99P.jpg	1a4aa0c3
+1798198825	url:https://www.hollywoodreporter.com/wp-content/uploads/2026/12/MCDJUOP_SP010-H-2026.jpg?w=1296&h=730&crop=1	36cc51d8
+1798198825	tmdb:/hpXBJxLD2SEf8l2CspmSeiHrBKX.jpg	b9c859f4

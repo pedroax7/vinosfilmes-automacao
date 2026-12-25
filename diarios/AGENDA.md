@@ -8,8 +8,10 @@ Status: 📌 planejado · ✅ postado · ⏭️ pulado
 
 | Data | Assunto | Ideia de post | Status |
 |---|---|---|---|
-| 25/12/2026 | Estreia da série "Harry Potter" na HBO (2 episódios; o 3º só em janeiro) | Post no dia da estreia | 📌 |
-| 25/12/2026 | "Artificial", de Luca Guadagnino, estreia nos EUA | Repercussão da estreia e das críticas | 📌 |
+| 25/12/2026 | Estreia da série "Harry Potter" na HBO (2 episódios; o 3º só em janeiro) | Post no dia da estreia | ✅ |
+| 25/12/2026 | "Artificial", de Luca Guadagnino, estreia nos EUA | Repercussão da estreia e das críticas | ✅ |
+| 01/01/2027 | "Frankenstein: The Reborn Cut", versão estendida do filme de Guillermo del Toro, chega à Netflix | Lembrete no dia | 📌 |
+| 08/01/2027 | "Artificial" entra em circuito amplo nos EUA | Bilheteria do fim de semana | 📌 |
 | 02/02/2027 | Rupert Grint volta como Rony em "Harry Potter e a Criança Amaldiçoada" na Broadway (até 30/05) | Primeiras fotos ou reações | 📌 |
 | 05/02/2027 | "Remain", de M. Night Shyamalan, com Jake Gyllenhaal e Phoebe Dynevor, estreia nos EUA | Trailer ou repercussão da estreia | 📌 |
 | 21/05/2027 | "The Revenge of La Llorona" (continuação de "A Maldição da Chorona") estreia nos EUA | Trailer | 📌 |
