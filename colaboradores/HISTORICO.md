@@ -19,3 +19,5 @@ Uma linha por pedido atendido ou recusado. O Claude atualiza a cada rodada.
 | 24/12/2026 | Felipe Martins | Atendido | "Ray Gunn": o projeto de 30 anos de Brad Bird enfim chega à Netflix |
 | 24/12/2026 | Felipe Martins | Recusado | Libertadores na HBO Max: assunto de futebol, fora de cinema e séries |
 | 24/12/2026 | Felipe Martins | Atendido (com aviso) | "Citadel" é cancelada pelo Prime Video após duas temporadas |
+| 25/12/2026 | Felipe Martins | Atendido (com aviso) | Rumor: Paapa Essiedu deixaria o papel de Snape após a 1ª temporada |
+| 25/12/2026 | Felipe Martins | Recusado | Print só com o logo de Harry Potter (HBO), sem notícia |
