@@ -25,3 +25,4 @@ Uma linha por pedido atendido ou recusado. O Claude atualiza a cada rodada.
 | 26/12/2026 | Felipe Martins | Atendido (com aviso) | Charlie Sheen prepara volta à TV com nova série de comédia |
 | 26/12/2026 | Felipe Martins | Atendido (com aviso) | Charlie Sheen tenta se reaproximar de Jon Cryer |
 | 26/12/2026 | Felipe Martins | Atendido (com aviso) | Próximos lançamentos digitais (Jogos Vorazes, Duna: Parte 3...) |
+| 26/12/2026 | Felipe Martins | Atendido | Charlie Sheen volta à TV em "Happy Jack", comédia com o pai, Martin Sheen (versão confirmada do a7f14944) |
