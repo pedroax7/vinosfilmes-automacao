@@ -213,5 +213,25 @@
     "criado_em": 1798287947.9027684,
     "status": "atendido",
     "imagem": "colaboradores/prints/f276cd1c.jpg"
+  },
+  {
+    "id": "9dd0286c",
+    "chat": "-5542706336",
+    "nome": "Felipe Martins",
+    "texto": "AVENGERS: DOOMSDAY está a caminho de uma queda de 70% no boletim, praticamente idêntica à da BATMAN v SUPERMAN.",
+    "link": "",
+    "criado_em": 1798314033.0658104,
+    "status": "pendente",
+    "imagem": "colaboradores/prints/9dd0286c.jpg"
+  },
+  {
+    "id": "8df5a2b5",
+    "chat": "-5542706336",
+    "nome": "Felipe Martins",
+    "texto": "‘Jumanji: Mundo Real’ teve a pior recepção da franquia pelo público nos EUA, com nota B+ no CinemaScore:\n\n(B+) • Jumanji: Mundo Real (2026)\n(A-) • Jumanji: Próxima Fase (2019)\n(A-) • Jumanji: Bem-Vindo à Selva (2017)\n(A-) • Jumanji (1995)",
+    "link": "",
+    "criado_em": 1798314035.3542724,
+    "status": "pendente",
+    "imagem": "colaboradores/prints/8df5a2b5.jpg"
   }
 ]
