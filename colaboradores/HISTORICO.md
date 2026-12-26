@@ -21,3 +21,7 @@ Uma linha por pedido atendido ou recusado. O Claude atualiza a cada rodada.
 | 24/12/2026 | Felipe Martins | Atendido (com aviso) | "Citadel" é cancelada pelo Prime Video após duas temporadas |
 | 25/12/2026 | Felipe Martins | Atendido (com aviso) | Rumor: Paapa Essiedu deixaria o papel de Snape após a 1ª temporada |
 | 25/12/2026 | Felipe Martins | Recusado | Print só com o logo de Harry Potter (HBO), sem notícia |
+| 26/12/2026 | Felipe Martins | Atendido | J.K. Rowling sobre a série da HBO: "Desta vez, fizemos do jeito certo" |
+| 26/12/2026 | Felipe Martins | Atendido (com aviso) | Charlie Sheen prepara volta à TV com nova série de comédia |
+| 26/12/2026 | Felipe Martins | Atendido (com aviso) | Charlie Sheen tenta se reaproximar de Jon Cryer |
+| 26/12/2026 | Felipe Martins | Atendido (com aviso) | Próximos lançamentos digitais (Jogos Vorazes, Duna: Parte 3...) |
