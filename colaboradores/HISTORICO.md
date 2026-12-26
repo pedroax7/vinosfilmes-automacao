@@ -26,3 +26,5 @@ Uma linha por pedido atendido ou recusado. O Claude atualiza a cada rodada.
 | 26/12/2026 | Felipe Martins | Atendido (com aviso) | Charlie Sheen tenta se reaproximar de Jon Cryer |
 | 26/12/2026 | Felipe Martins | Atendido (com aviso) | Próximos lançamentos digitais (Jogos Vorazes, Duna: Parte 3...) |
 | 26/12/2026 | Felipe Martins | Atendido | Charlie Sheen volta à TV em "Happy Jack", comédia com o pai, Martin Sheen (versão confirmada do a7f14944) |
+| 26/12/2026 | Felipe Martins | Atendido | "Vingadores: Doomsday" deve cair cerca de 67% no 2º fim de semana (print dizia 70%; corrigido pelo Deadline) |
+| 26/12/2026 | Felipe Martins | Atendido | "Jumanji: Mundo Real" tem a pior nota do público na franquia |
