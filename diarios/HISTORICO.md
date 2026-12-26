@@ -2,6 +2,13 @@
 
 O que o Claude preparou a cada dia. (Posts de outras rotinas, como eventos, redes e site, não entram aqui.)
 
+## 26/12/2026
+- (Destaque) "Como o Grinch Roubou o Natal", a animação, completa 60 anos
+- Série de "Harry Potter" estreia e divide a crítica
+- "Vingadores: Doomsday" chega a US$ 500 milhões nos EUA em tempo recorde
+- "Bridgerton" divulga data da 5ª temporada e primeiro teaser
+- Morre Ted Grossman, dublê de "Tubarão" e "Indiana Jones", aos 95 anos
+
 ## 25/12/2026
 - (Destaque) O novo trio de "Harry Potter" chega hoje à HBO
 - "Artificial", filme sobre a criação da OpenAI, estreia hoje nos EUA

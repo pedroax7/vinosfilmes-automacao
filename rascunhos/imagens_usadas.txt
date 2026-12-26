@@ -11,3 +11,8 @@
 1798198824	tmdb:/w3aXr1e7gQCn8MSp1vW4sXHn99P.jpg	1a4aa0c3
 1798198825	url:https://www.hollywoodreporter.com/wp-content/uploads/2026/12/MCDJUOP_SP010-H-2026.jpg?w=1296&h=730&crop=1	36cc51d8
 1798198825	tmdb:/hpXBJxLD2SEf8l2CspmSeiHrBKX.jpg	b9c859f4
+1798285194	tmdb:/1Q5b34cge5nClCpamxf3HkU18W1.jpg	8f4b8103
+1798285195	url:https://deadline.com/wp-content/uploads/2026/09/dominic-mclaughlin.jpg?w=1024	d5e13562
+1798285195	tmdb:/rObL4of4eFA8yWaN9pRFo9aOVNi.jpg	bed0b442
+1798285196	url:https://www.thewrap.com/wp-content/uploads/2026/12/BRIDGERTON_Unit_02001R.jpg?width=1200&height=800&fit=bounds	38c91d3a
+1798285197	url:https://deadline.com/wp-content/uploads/2026/12/Tom-Grossman-obit-1.jpg?w=1000	34df2a86

@@ -15,13 +15,14 @@ Status: 📌 planejado · ✅ postado · ⏭️ pulado
 | 02/02/2027 | Rupert Grint volta como Rony em "Harry Potter e a Criança Amaldiçoada" na Broadway (até 30/05) | Primeiras fotos ou reações | 📌 |
 | 05/02/2027 | "Remain", de M. Night Shyamalan, com Jake Gyllenhaal e Phoebe Dynevor, estreia nos EUA | Trailer ou repercussão da estreia | 📌 |
 | 21/05/2027 | "The Revenge of La Llorona" (continuação de "A Maldição da Chorona") estreia nos EUA | Trailer | 📌 |
+| 13/05/2027 | 5ª temporada de "Bridgerton" estreia na Netflix (8 episódios de uma vez) | Trailer e lembrete no dia | 📌 |
 | 09/07/2027 | Estreia de "Man of Tomorrow" (continuação de "Superman") | Trailer e contagem regressiva | 📌 |
 | out/2027 | 3ª temporada de "Frieren" | Trailer e data exata | 📌 |
+| 17/12/2027 | Estreia de "Vingadores: Guerras Secretas" (filmagens começam em 06/01/2027) | Primeiras imagens, elenco | 📌 |
 | 17/12/2027 | Estreia de "O Senhor dos Anéis: The Hunt for Gollum" | Primeiras imagens de Jamie Dornan como Aragorn | 📌 |
 
 ## Sem data definida (acompanhar)
 
 | Assunto | O que esperar | Status |
 |---|---|---|
-| "Vingadores: Guerras Secretas" (2027) | Trailer, data, elenco | 📌 |
 | "Play Dead" (Netflix, 2027) | Trailer e data de estreia | 📌 |
