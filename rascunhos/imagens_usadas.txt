@@ -16,3 +16,8 @@
 1798285195	tmdb:/rObL4of4eFA8yWaN9pRFo9aOVNi.jpg	bed0b442
 1798285196	url:https://www.thewrap.com/wp-content/uploads/2026/12/BRIDGERTON_Unit_02001R.jpg?width=1200&height=800&fit=bounds	38c91d3a
 1798285197	url:https://deadline.com/wp-content/uploads/2026/12/Tom-Grossman-obit-1.jpg?w=1000	34df2a86
+1798371596	url:https://www.thewrap.com/wp-content/uploads/2026/12/CMS_Dafoe_and_Eggers_The_Wrap_LG-27302_VF.jpg	cc70707b
+1798371604	tmdb:/A9n74Q8UvDZJkGo04KCC0oER6Qx.jpg	5d2eff7b
+1798371604	url:https://variety.com/wp-content/uploads/2026/12/The-Fashion-Awards-2024-Presented-by-Pandora-Arrivals-Primetime-Screening-The-70th-BFI-London-Film-Festival-Primetime-Photocall-The-83rd-Venice-International-Film-Festival-1000.jpg?w=1000&h=563&crop=1	0354ff80
+1798371604	url:https://www.hollywoodreporter.com/wp-content/uploads/2026/12/GettyImages-537125579.jpg?w=1440&h=810&crop=1	bcee51d1
+1798371605	url:https://deadline.com/wp-content/uploads/2021/08/Emmy-Grammy-Oscar-Tony.jpg?w=1000	a71e1fe9

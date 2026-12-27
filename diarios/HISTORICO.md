@@ -2,6 +2,14 @@
 
 O que o Claude preparou a cada dia. (Posts de outras rotinas, como eventos, redes e site, não entram aqui.)
 
+## 27/12/2026
+- Robert Eggers ia fazer "Um Conto de Natal", mas Johnny Depp chegou antes
+- Luca Guadagnino admite: a IA pode substituir cineastas
+- Jamie Dornan perguntou a Robert Pattinson: "Por que você não fez Grey?"
+- Assassinato de Pasolini volta a ser investigado 51 anos depois
+- Globo de Ouro, Oscar e mais: as datas da temporada de prêmios
+- (Sem destaque hoje: nenhuma notícia emocional ou visual que não repetisse assunto recente.)
+
 ## 26/12/2026
 - (Destaque) "Como o Grinch Roubou o Natal", a animação, completa 60 anos
 - Série de "Harry Potter" estreia e divide a crítica
