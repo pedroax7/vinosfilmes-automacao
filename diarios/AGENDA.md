@@ -23,6 +23,7 @@ Status: 📌 planejado · ✅ postado · ⏭️ pulado
 | 13/05/2027 | 5ª temporada de "Bridgerton" estreia na Netflix (8 episódios de uma vez) | Trailer e lembrete no dia | 📌 |
 | 21/05/2027 | "The Revenge of La Llorona" (continuação de "A Maldição da Chorona") estreia nos EUA | Trailer | 📌 |
 | 09/07/2027 | Estreia de "Man of Tomorrow" (continuação de "Superman") | Trailer e contagem regressiva | 📌 |
+| 15/10/2027 | Estreia de "The Mummy: Book of the Dead", com Brendan Fraser e Rachel Weisz | Trailer e primeiras imagens | 📌 |
 | out/2027 | 3ª temporada de "Frieren" | Trailer e data exata | 📌 |
 | 17/12/2027 | Estreia de "Vingadores: Guerras Secretas" (filmagens começam em 06/01/2027) | Primeiras imagens, elenco | 📌 |
 | 17/12/2027 | Estreia de "O Senhor dos Anéis: The Hunt for Gollum" | Primeiras imagens de Jamie Dornan como Aragorn | 📌 |

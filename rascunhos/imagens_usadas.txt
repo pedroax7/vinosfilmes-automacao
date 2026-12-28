@@ -21,3 +21,8 @@
 1798371604	url:https://variety.com/wp-content/uploads/2026/12/The-Fashion-Awards-2024-Presented-by-Pandora-Arrivals-Primetime-Screening-The-70th-BFI-London-Film-Festival-Primetime-Photocall-The-83rd-Venice-International-Film-Festival-1000.jpg?w=1000&h=563&crop=1	0354ff80
 1798371604	url:https://www.hollywoodreporter.com/wp-content/uploads/2026/12/GettyImages-537125579.jpg?w=1440&h=810&crop=1	bcee51d1
 1798371605	url:https://deadline.com/wp-content/uploads/2021/08/Emmy-Grammy-Oscar-Tony.jpg?w=1000	a71e1fe9
+1798457985	url:https://deadline.com/wp-content/uploads/2026/12/GettyImages-1457110072.jpg?w=1024	baa09a63
+1798457985	url:https://deadline.com/wp-content/uploads/2026/12/Avengers-Doomsday-Dune-Part-Three-Jumanji-Open-World_c59690.jpg?w=1024	2cec712c
+1798458021	tmdb:/mf0OANvWYSzU1d8yggrhyw8IbIz.jpg	a05d980c
+1798458021	tmdb:/8zLS8p1tRyWFLRFfmgQq0j5WE6z.jpg	f6891d61
+1798458022	url:https://www.thewrap.com/wp-content/uploads/2025/04/donald-trump-home-alone-2.jpg	462b9094

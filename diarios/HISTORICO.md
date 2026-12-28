@@ -2,6 +2,13 @@
 
 O que o Claude preparou a cada dia. (Posts de outras rotinas, como eventos, redes e site, não entram aqui.)
 
+## 28/12/2026
+- (Destaque) Billie Lourd lembra a mãe, Carrie Fisher, 10 anos depois
+- "Vingadores: Doomsday" passa de US$ 1,5 bilhão no mundo
+- Emma Watson conclui mestrado em Oxford e lança newsletter de poesia
+- Ator esqueceu as falas vendo Brendan Fraser no set de "A Múmia"
+- Macaulay Culkin conta o bastidor da ponta de Trump em "Esqueceram de Mim 2"
+
 ## 27/12/2026
 - Robert Eggers ia fazer "Um Conto de Natal", mas Johnny Depp chegou antes
 - Luca Guadagnino admite: a IA pode substituir cineastas
