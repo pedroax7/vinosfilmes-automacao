@@ -28,3 +28,4 @@ Uma linha por pedido atendido ou recusado. O Claude atualiza a cada rodada.
 | 26/12/2026 | Felipe Martins | Atendido | Charlie Sheen volta à TV em "Happy Jack", comédia com o pai, Martin Sheen (versão confirmada do a7f14944) |
 | 26/12/2026 | Felipe Martins | Atendido | "Vingadores: Doomsday" deve cair cerca de 67% no 2º fim de semana (print dizia 70%; corrigido pelo Deadline) |
 | 26/12/2026 | Felipe Martins | Atendido | "Jumanji: Mundo Real" tem a pior nota do público na franquia |
+| 28/12/2026 | Felipe Martins | Atendido (com aviso) | Rumor: Margot Robbie seria a favorita para o novo 007, ao lado de Robert Pattinson |
