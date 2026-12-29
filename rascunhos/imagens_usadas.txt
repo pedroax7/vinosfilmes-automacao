@@ -26,3 +26,8 @@
 1798458021	tmdb:/mf0OANvWYSzU1d8yggrhyw8IbIz.jpg	a05d980c
 1798458021	tmdb:/8zLS8p1tRyWFLRFfmgQq0j5WE6z.jpg	f6891d61
 1798458022	url:https://www.thewrap.com/wp-content/uploads/2025/04/donald-trump-home-alone-2.jpg	462b9094
+1798544384	url:https://variety.com/wp-content/uploads/2026/12/Macaulay-Culkin-Honored-with-Star-on-The-Hollywood-Walk-of-Fame-1000.jpg?w=1000&h=563&crop=1	146901e8
+1798544384	url:https://www.thewrap.com/wp-content/uploads/2026/12/harry-potter-dominic-mclaughlin-aidan-monaghan-hbo.jpg	fe653943
+1798544385	tmdb:/nTvM4mhqNlHIvUkI1gVnW6XP7GG.jpg	4cc242dd
+1798544385	url:https://variety.com/wp-content/uploads/2026/08/ahsoka.jpg?w=1000&h=563&crop=1	3c9f8993
+1798544421	tmdb:/bVZRMlpjTAO2pJK6v90buFgVbSW.jpg	81f2908d

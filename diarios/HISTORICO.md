@@ -2,6 +2,13 @@
 
 O que o Claude preparou a cada dia. (Posts de outras rotinas, como eventos, redes e site, não entram aqui.)
 
+## 29/12/2026
+- (Destaque) Macaulay Culkin lembra o reencontro com Catherine O'Hara
+- "Harry Potter" bate recorde e tem a maior estreia da história da HBO
+- Filme de "Demon Slayer" feito por IA é derrubado por direitos autorais
+- Chefe de "Star Wars" rebate críticas de que recicla personagens
+- As despedidas de 2026: as lendas que o cinema perdeu este ano
+
 ## 28/12/2026
 - (Destaque) Billie Lourd lembra a mãe, Carrie Fisher, 10 anos depois
 - "Vingadores: Doomsday" passa de US$ 1,5 bilhão no mundo
