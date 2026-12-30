@@ -2,6 +2,14 @@
 
 O que o Claude preparou a cada dia. (Posts de outras rotinas, como eventos, redes e site, não entram aqui.)
 
+## 30/12/2026
+- O primeiro Doutor Destino pede o lançamento do "Quarteto Fantástico" de 1994
+- "Duna: Parte Três" vai estrear na China mesmo após polêmica com o Dalai Lama
+- Sequência de "Era Uma Vez em Hollywood" estreia no topo da Netflix
+- Conan O'Brien pede desculpas a Willem Dafoe por "briga" que nunca existiu
+- Marvel cria "Canon Map" para roteiristas não se perderem no MCU
+- (Sem destaque hoje: nenhuma notícia emocional ou visual com imagem própria.)
+
 ## 29/12/2026
 - (Destaque) Macaulay Culkin lembra o reencontro com Catherine O'Hara
 - "Harry Potter" bate recorde e tem a maior estreia da história da HBO

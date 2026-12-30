@@ -5,6 +5,8 @@
 - **Foto do formato destaque nem sempre é a foto da notícia** (ex.: 23/12, foto de tapete vermelho em vez da primeira imagem oficial de "Play Dead"). O Telegram mostra uma sugestão de foto para troca manual.
 - A geração dos cards às vezes demora (23/12: cerca de 3 minutos).
 
+- **Cuidado com contexto que não está na matéria:** em 29/12 e 30/12 o Claude acrescentou à legenda explicações de conhecimento geral (ex.: quem é o Dalai Lama) e precisou corrigir antes de enviar. Regra reforçada: só fatos da notícia.
+
 ## Pendente (depende do dono)
 - [ ] Chaves da Meta não configuradas: os posts ainda são publicados à mão (modo manual).
 - [ ] Exemplos de legendas no `ESTILO.md` ainda estão em branco.

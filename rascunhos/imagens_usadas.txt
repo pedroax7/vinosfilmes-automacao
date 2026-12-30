@@ -31,3 +31,8 @@
 1798544385	tmdb:/nTvM4mhqNlHIvUkI1gVnW6XP7GG.jpg	4cc242dd
 1798544385	url:https://variety.com/wp-content/uploads/2026/08/ahsoka.jpg?w=1000&h=563&crop=1	3c9f8993
 1798544421	tmdb:/bVZRMlpjTAO2pJK6v90buFgVbSW.jpg	81f2908d
+1798630787	tmdb:/2uCDSV7t4qyKyENzS0mipE6CYbc.jpg	496dd8cf
+1798630788	url:https://variety.com/wp-content/uploads/2026/12/MCDDUPA_WB127.jpg?w=1000&h=563&crop=1	cb3c65dd
+1798630788	url:https://www.thewrap.com/wp-content/uploads/2026/12/cliff-booth-brad-pitt-netflix.jpg	7699033a
+1798630789	url:https://www.hollywoodreporter.com/wp-content/uploads/2026/12/willem_dafoe_conan_split.jpg?w=1296&h=730&crop=1	5cde35a6
+1798630789	url:https://variety.com/wp-content/uploads/2026/12/MCDAVDO_WD042.jpg?w=1000&h=563&crop=1	1a31278e
