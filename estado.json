@@ -1,8 +1,6 @@
 {
   "telegram_offset": 168291113,
   "enviados": {
-    "a8b536b1": 88,
-    "1ba37852": 93,
     "2aad0180": 105,
     "fe79aedb": 111,
     "392b4346": 113,
@@ -56,7 +54,6 @@
     "1a31278e": 243
   },
   "status": {
-    "a8b536b1": "descartado",
     "392b4346": "publicado"
   },
   "legendas_editadas": {},
