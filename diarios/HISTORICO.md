@@ -2,6 +2,13 @@
 
 O que o Claude preparou a cada dia. (Posts de outras rotinas, como eventos, redes e site, não entram aqui.)
 
+## 31/12/2026
+- (Destaque) Marvel homenageia a Viúva Negra e fãs pedem a volta de Scarlett
+- Bilheteria de 2027 deve ser menor que a de 2026, prevê o Deadline
+- Juiz rejeita parte de processo de atriz que diz ter inspirado a Neytiri
+- Susan Boyle quer cantar o tema do próximo 007: "Meu nome é Boyle"
+- Amanda Seyfried quase recusou "Mamma Mia! 2" logo após virar mãe
+
 ## 30/12/2026
 - O primeiro Doutor Destino pede o lançamento do "Quarteto Fantástico" de 1994
 - "Duna: Parte Três" vai estrear na China mesmo após polêmica com o Dalai Lama

@@ -36,3 +36,8 @@
 1798630788	url:https://www.thewrap.com/wp-content/uploads/2026/12/cliff-booth-brad-pitt-netflix.jpg	7699033a
 1798630789	url:https://www.hollywoodreporter.com/wp-content/uploads/2026/12/willem_dafoe_conan_split.jpg?w=1296&h=730&crop=1	5cde35a6
 1798630789	url:https://variety.com/wp-content/uploads/2026/12/MCDAVDO_WD042.jpg?w=1000&h=563&crop=1	1a31278e
+1798717201	url:https://variety.com/wp-content/uploads/2026/12/MCDCAAM_EC232.jpg?w=1000&h=563&crop=1	bfe9fbc5
+1798717201	url:https://deadline.com/wp-content/uploads/2026/12/2027-A-Look-Ahead-Box-Office.jpg?w=1024	affec727
+1798717202	url:https://www.thewrap.com/wp-content/uploads/2026/12/Qorianka-Kilcher-in-2004-and-2024.jpg?width=1200&height=675&fit=bounds	374aa422
+1798717202	url:https://variety.com/wp-content/uploads/2026/12/GettyImages-2309884217.jpg?w=1000&h=563&crop=1	cb8ead80
+1798717203	url:https://www.hollywoodreporter.com/wp-content/uploads/2026/12/MCDMAMI_EC269-H-2026.jpg?w=1296&h=730&crop=1	c4bd933d
