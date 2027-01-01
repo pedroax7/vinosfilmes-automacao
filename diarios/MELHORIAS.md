@@ -7,6 +7,8 @@
 
 - **Cuidado com contexto que não está na matéria:** em 29/12 e 30/12 o Claude acrescentou à legenda explicações de conhecimento geral (ex.: quem é o Dalai Lama) e precisou corrigir antes de enviar. Regra reforçada: só fatos da notícia.
 
+- **Imagens do Collider não abrem:** o servidor de imagens `static0.colliderimages.com` é bloqueado na rede do Claude (01/01). Quando a matéria for do Collider, usar imagem do TMDB. Se quiser, o dono pode pedir para liberar esse endereço.
+
 ## Pendente (depende do dono)
 - [ ] Chaves da Meta não configuradas: os posts ainda são publicados à mão (modo manual).
 - [ ] Exemplos de legendas no `ESTILO.md` ainda estão em branco.

@@ -2,6 +2,13 @@
 
 O que o Claude preparou a cada dia. (Posts de outras rotinas, como eventos, redes e site, não entram aqui.)
 
+## 01/01/2027
+- (Destaque) Morre Caroline Thompson, roteirista de "Edward Mãos de Tesoura"
+- Diretor de "Donnie Darko" quer reunir todo o elenco numa continuação
+- Bob Iger deixa a Disney de vez após 52 anos: "Uma viagem inesquecível"
+- Elon Musk promete "Odisseia" feita por IA até o fim do ano e não entrega
+- Kiefer Sutherland, de "24 Horas", é acusado de agressão a motorista
+
 ## 31/12/2026
 - (Destaque) Marvel homenageia a Viúva Negra e fãs pedem a volta de Scarlett
 - Bilheteria de 2027 deve ser menor que a de 2026, prevê o Deadline

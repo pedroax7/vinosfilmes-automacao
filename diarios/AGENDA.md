@@ -10,7 +10,7 @@ Status: 📌 planejado · ✅ postado · ⏭️ pulado
 |---|---|---|---|
 | 25/12/2026 | Estreia da série "Harry Potter" na HBO (2 episódios; o 3º só em janeiro) | Post no dia da estreia | ✅ |
 | 25/12/2026 | "Artificial", de Luca Guadagnino, estreia nos EUA | Repercussão da estreia e das críticas | ✅ |
-| 01/01/2027 | "Frankenstein: The Reborn Cut", versão estendida do filme de Guillermo del Toro, chega à Netflix | Lembrete no dia | 📌 |
+| 01/01/2027 | "Frankenstein: The Reborn Cut", versão estendida do filme de Guillermo del Toro, chega à Netflix | Lembrete no dia | ⏭️ (já anunciado em 25/12; sem notícia nova) |
 | 03/01/2027 | Critics Choice Awards | Vencedores | 📌 |
 | 08/01/2027 | "Artificial" entra em circuito amplo nos EUA | Bilheteria do fim de semana | 📌 |
 | 10/01/2027 | Globo de Ouro | Vencedores e melhores momentos | 📌 |

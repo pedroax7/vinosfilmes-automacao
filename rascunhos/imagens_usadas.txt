@@ -41,3 +41,8 @@
 1798717202	url:https://www.thewrap.com/wp-content/uploads/2026/12/Qorianka-Kilcher-in-2004-and-2024.jpg?width=1200&height=675&fit=bounds	374aa422
 1798717202	url:https://variety.com/wp-content/uploads/2026/12/GettyImages-2309884217.jpg?w=1000&h=563&crop=1	cb8ead80
 1798717203	url:https://www.hollywoodreporter.com/wp-content/uploads/2026/12/MCDMAMI_EC269-H-2026.jpg?w=1296&h=730&crop=1	c4bd933d
+1798803588	url:https://deadline.com/wp-content/uploads/2026/12/MCDEDSC-FE006-1500.jpg?w=1024	09d7d718
+1798803588	url:https://deadline.com/wp-content/uploads/2026/08/Iger-NBA.jpg?w=1024	d4edd3bd
+1798803589	url:https://www.hollywoodreporter.com/wp-content/uploads/2026/10/AI-Odyessyy.png?crop=0px%2C0px%2C3445px%2C1928px&resize=1440%2C810	a4db3c83
+1798803604	tmdb:/tK5zjdvao2NELns3bqT7PPqPeJI.jpg	a26936f1
+1798803613	tmdb:/npVlvuV5UkUGcnjErXJ9AiUfECR.jpg	6f8b521c
