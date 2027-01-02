@@ -46,3 +46,8 @@
 1798803589	url:https://www.hollywoodreporter.com/wp-content/uploads/2026/10/AI-Odyessyy.png?crop=0px%2C0px%2C3445px%2C1928px&resize=1440%2C810	a4db3c83
 1798803604	tmdb:/tK5zjdvao2NELns3bqT7PPqPeJI.jpg	a26936f1
 1798803613	tmdb:/npVlvuV5UkUGcnjErXJ9AiUfECR.jpg	6f8b521c
+1798889992	url:https://www.hollywoodreporter.com/wp-content/uploads/2026/12/The-Summer-I-Turned-Pretty-Spider-Man-Beyond-the-Spider-Verse-The-Thomas-Crown-Affair-and-Spaceballs-The-New-One-Split-Publicity-H-2026.jpg?w=1296&h=730&crop=1	aebac644
+1798890028	tmdb:/grFx0Bdmk8iGN4n1xqpKqBiCIZM.jpg	896adda8
+1798890028	url:https://variety.com/wp-content/uploads/2026/12/anne-hathaway-2026-movies.jpg?crop=0px%2C1px%2C1000px%2C562px&resize=1000%2C563	6ebf2ce1
+1798890029	url:https://deadline.com/wp-content/uploads/2016/08/brendan-dassey-making-a-murderer.jpg?w=740	555ffa5c
+1798890029	tmdb:/6yeVcxFR0j08vlv2OlL6zbewm4D.jpg	eb11383c

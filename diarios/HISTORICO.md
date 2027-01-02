@@ -2,6 +2,14 @@
 
 O que o Claude preparou a cada dia. (Posts de outras rotinas, como eventos, redes e site, não entram aqui.)
 
+## 02/01/2027
+- Zelda, Godzilla, Star Wars e mais: os filmes mais aguardados de 2027
+- Fernando Meirelles junta Robert Pattinson e Denzel Washington na Netflix
+- Anne Hathaway soma quase US$ 3 bilhões em bilheteria em 2026
+- Brendan Dassey, de "Making a Murderer", tem pena de prisão perpétua reduzida
+- "War Machine", com Alan Ritchson, foi um dos filmes mais vistos da Netflix em 2026
+- (Sem destaque hoje: nenhuma notícia emocional ou visual.)
+
 ## 01/01/2027
 - (Destaque) Morre Caroline Thompson, roteirista de "Edward Mãos de Tesoura"
 - Diretor de "Donnie Darko" quer reunir todo o elenco numa continuação
